@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Retry after fixing OGA adapter device buffers. Reuse cached EuroSAT CLIP ViT-B/16 features, run zero-shot and OGA for 10 streams, evaluate scores.json, and validate comparison."
+test: false
+milestone: core_claim
+notes: "Run the EuroSAT CLIP ViT-B/16 OGA experiment with the paper's 100 shuffled streams using cached features, then evaluate and compare scores."
