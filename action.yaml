@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke job: encode EuroSAT with CLIP ViT-B/16, run zero-shot and OGA for 10 online streams, evaluate scores.json, and validate comparison."
+notes: "Retry after fixing OGA adapter device buffers. Reuse cached EuroSAT CLIP ViT-B/16 features, run zero-shot and OGA for 10 streams, evaluate scores.json, and validate comparison."
