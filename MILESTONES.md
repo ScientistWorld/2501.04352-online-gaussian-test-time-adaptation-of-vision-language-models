@@ -15,4 +15,9 @@
 - Reworked the core benchmark target to EuroSAT with CLIP ViT-B/16 and verified
   the required public download URLs before job submission.
 
+### [2026-06-06 09:06] - none
+- Reviewed failed job `33c0c0b2-44e`: EuroSAT feature extraction completed, but
+  OGA failed before producing scores due to mixed CPU/CUDA adapter buffers.
+- Patched adapter buffer initialization to follow the text feature device.
+
 ## Stop Justification

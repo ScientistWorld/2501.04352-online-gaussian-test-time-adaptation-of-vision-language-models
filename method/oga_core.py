@@ -21,18 +21,19 @@ class OnlineGaussianAdapter(torch.nn.Module):
         if precision not in {"ridge_moore_penrose", "ridge", "moore_penrose"}:
             raise ValueError(f"Unknown precision estimator: {precision}")
         num_classes, dim = text_features.shape
+        device = text_features.device
         self.num_classes = num_classes
         self.dim = dim
         self.cache_size = cache_size
         self.precision = precision
 
         self.register_buffer("means", text_features.float().clone())
-        self.register_buffer("covariance", torch.eye(dim, dtype=torch.float32) / dim)
-        self.register_buffer("precision_matrix", torch.eye(dim, dtype=torch.float32) * dim)
-        self.register_buffer("memory", torch.zeros(num_classes, cache_size, dim, dtype=torch.float16))
-        self.register_buffer("memory_state", torch.zeros(num_classes, cache_size, dtype=torch.bool))
-        max_entropy = -torch.log(torch.tensor(1.0 / num_classes))
-        self.register_buffer("memory_entropy", torch.full((num_classes, cache_size), max_entropy, dtype=torch.float32))
+        self.register_buffer("covariance", torch.eye(dim, dtype=torch.float32, device=device) / dim)
+        self.register_buffer("precision_matrix", torch.eye(dim, dtype=torch.float32, device=device) * dim)
+        self.register_buffer("memory", torch.zeros(num_classes, cache_size, dim, dtype=torch.float16, device=device))
+        self.register_buffer("memory_state", torch.zeros(num_classes, cache_size, dtype=torch.bool, device=device))
+        max_entropy = -torch.log(torch.tensor(1.0 / num_classes, device=device))
+        self.register_buffer("memory_entropy", torch.full((num_classes, cache_size), max_entropy, dtype=torch.float32, device=device))
 
     @staticmethod
     def entropy(probs: torch.Tensor) -> torch.Tensor:

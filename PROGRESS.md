@@ -13,13 +13,15 @@
 
 ## Results
 
-- No compute-node result yet after the EuroSAT correction. The next submitted
-  job runs zero-shot CLIP and OGA over 10 shuffled EuroSAT streams and writes
-  `scoring/scores.json`.
+- Job `33c0c0b2-44e` encoded EuroSAT with CLIP ViT-B/16 successfully and wrote
+  `checkpoints/features/eurosat_clip_vit_b16.npz`.
+- The same job failed before scoring because OGA adapter buffers were split
+  across CPU and CUDA after moving cached features to the GPU. This is fixed in
+  `method/oga_core.py`.
 
 ## Remaining
 
-- Submit the EuroSAT smoke reproduction job and inspect the resulting scores.
+- Resubmit the EuroSAT smoke reproduction job and inspect the resulting scores.
 - If OGA does not improve over zero-shot or the job fails, fix the pipeline and
   resubmit before claiming `core_claim`.
 - Increase the stream count toward the paper's 100-run protocol if the smoke
@@ -31,6 +33,8 @@
   EuroSAT and CLIP ViT-B/16 were downloaded into `data/downloads/`. The
   committed `scripts/download.sh` contains the verified public fetches needed
   to repopulate those files on a fresh clone.
+- Job `33c0c0b2-44e` exposed a device-placement bug in the adapter state. The
+  feature cache from that job is valid and will be reused by the next job.
 
 ## Deviations from Paper
 
