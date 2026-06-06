@@ -17,4 +17,9 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python -m method.run_oga \
+  --method zero_shot \
+  --runs 1 \
+  --output outputs/cifar10_otta/zero_shot_results.json
+
+bash scripts/evaluate.sh outputs/cifar10_otta/zero_shot_results.json

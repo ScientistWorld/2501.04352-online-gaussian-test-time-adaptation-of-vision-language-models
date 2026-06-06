@@ -2,19 +2,27 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Implemented OGA's cache update, Gaussian precision estimation, and MAP
+  posterior in `method/oga_core.py`.
+- Implemented a scaled CLIP ViT-B/32 + CIFAR-10 OTTA benchmark that writes a
+  reusable method artifact to `outputs/cifar10_otta/results.json`.
+- Implemented method-independent evaluation in `eval/evaluate_otta.py`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No compute-node result yet. The next submitted job runs zero-shot CLIP and
+  OGA over 20 shuffled CIFAR-10 test streams and writes `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Submit the smoke reproduction job and inspect the resulting scores.
+- If OGA does not improve over zero-shot or the job fails, fix the pipeline and
+  resubmit before claiming `core_claim`.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The full paper benchmark uses 11 larger datasets and CLIP ViT-B/16. To fit the
+  first reproduction pass, this workspace uses CIFAR-10 and ViT-B/32.
 
 ## Deviations from Paper
 
@@ -32,6 +40,9 @@
        - Wrote a generic model trained to approximate the method's outputs
          instead of implementing the method's computational steps
 
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Paper: CLIP ViT-B/16 on ImageNet, SUN397, Aircraft, EuroSAT, StanfordCars,
+  Food101, Oxford Pets, Flower102, Caltech101, DTD, and UCF101 with 100
+  streams. Substitution: CLIP ViT-B/32 on CIFAR-10 with 20 streams for the first
+  job. Reason: accessible shared resources and a fast first compute-node
+  validation. The OGA algorithmic steps, fixed `nu`, cache size, batch size, and
+  ETA evaluation are preserved.

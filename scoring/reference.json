@@ -1,0 +1,31 @@
+{
+  "experiments": {
+    "cifar10_otta_vit_b32": {
+      "description": "Scaled reproduction benchmark using the paper's OTTA protocol with CLIP ViT-B/32 on CIFAR-10. The paper reference values listed here are the closest reported ViT-B/32 standard-prompt averages from Supplementary Table 8a; reproduced scores are on the accessible CIFAR-10 substitute and are documented as a scale/data deviation.",
+      "weight": 1.0,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "eta10": {"higher_is_better": true, "coefficient": 0.6},
+        "cache_size_per_class": {"higher_is_better": false, "coefficient": -0.05},
+        "hyperparameter_search_runs": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "zero_shot": {
+          "type": "baseline",
+          "accuracy": 61.9,
+          "eta10": 61.9,
+          "cache_size_per_class": 0,
+          "hyperparameter_search_runs": 0
+        },
+        "oga": {
+          "type": "proposed",
+          "accuracy": 62.9,
+          "eta10": 62.9,
+          "cache_size_per_class": 8,
+          "hyperparameter_search_runs": 0
+        }
+      }
+    }
+  }
+}

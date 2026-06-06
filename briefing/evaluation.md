@@ -13,3 +13,26 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 ## Evaluation Protocol
 
 <!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+# Evaluation Protocol
+
+The evaluator reads method artifacts from `outputs/cifar10_otta/results.json`.
+It does not import or run code from `method/`.
+
+Metrics:
+
+- `accuracy`: mean top-1 classification accuracy across random online streams.
+- `eta10`: Expected Tail Accuracy, computed as the mean accuracy of the worst
+  10 percent of stream runs.
+- `cache_size_per_class`: retained as a resource constraint for cache-based
+  online adaptation methods.
+- `hyperparameter_search_runs`: must remain zero for the fixed-hyperparameter
+  OTTA setting.
+
+The standard command is:
+
+```bash
+bash scripts/evaluate.sh outputs/cifar10_otta/results.json
+```
+
+This writes `scoring/scores.json` with the same experiment key used in
+`scoring/reference.json`.

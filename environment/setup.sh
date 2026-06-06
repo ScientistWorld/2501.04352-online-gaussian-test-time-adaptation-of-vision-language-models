@@ -16,4 +16,11 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  numpy \
+  pillow \
+  torchvision==0.18.1 \
+  tqdm \
+  ftfy \
+  regex \
+  git+https://github.com/openai/CLIP.git
