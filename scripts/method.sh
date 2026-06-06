@@ -13,7 +13,7 @@ cd /home/user
 python -m method.run_oga \
   --dataset eurosat \
   --method both \
-  --runs "${OGA_RUNS:-10}" \
+  --runs "${OGA_RUNS:-100}" \
   --batch-size 32 \
   --cache-size 8 \
   --nu 0.05 \

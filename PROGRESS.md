@@ -18,14 +18,19 @@
 - The same job failed before scoring because OGA adapter buffers were split
   across CPU and CUDA after moving cached features to the GPU. This is fixed in
   `method/oga_core.py`.
+- Job `72fda3a9-cc2` completed the EuroSAT core experiment over 10 shuffled
+  streams. Zero-shot CLIP scored 44.77% accuracy / 44.77 ETA10. OGA scored
+  58.57% accuracy / 56.79 ETA10 with cache size 8 and zero hyperparameter
+  search runs. This supports the paper's core claim that OGA improves zero-shot
+  online test-time classification under the fixed-cache, no-label setting.
 
 ## Remaining
 
-- Resubmit the EuroSAT smoke reproduction job and inspect the resulting scores.
-- If OGA does not improve over zero-shot or the job fails, fix the pipeline and
-  resubmit before claiming `core_claim`.
-- Increase the stream count toward the paper's 100-run protocol if the smoke
-  job succeeds and budget remains.
+- Run the same EuroSAT experiment with the paper's 100 stream count to reduce
+  variance and make the packaged `scripts/reproduce.sh` closer to the reported
+  protocol.
+- If the 100-stream job fails or shows a regression, diagnose and fix before
+  wrapping up.
 
 ## Issues
 
@@ -38,8 +43,7 @@
 
 ## Deviations from Paper
 
-- Paper: EuroSAT results are averaged over 100 shuffled streams. Current job:
-  10 streams for the first compute-node validation. Reason: smoke-test the
-  corrected environment before spending more GPU time. The dataset, CLIP
-  backbone, prompt, cache size, batch size, fixed `nu`, and OGA algorithmic
-  steps match the paper's EuroSAT setting.
+- Paper: EuroSAT results are averaged over 100 shuffled streams. Completed
+  smoke result: 10 streams. Next job: 100 streams. The dataset, CLIP backbone,
+  prompt, cache size, batch size, fixed `nu`, and OGA algorithmic steps match
+  the paper's EuroSAT setting.

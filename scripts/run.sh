@@ -13,6 +13,6 @@ set -e
 
 cd /home/user
 
-export OGA_RUNS="${OGA_RUNS:-10}"
+export OGA_RUNS="${OGA_RUNS:-100}"
 bash scripts/method.sh
 python validate.py --compare

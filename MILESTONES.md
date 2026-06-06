@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -19,5 +19,11 @@
 - Reviewed failed job `33c0c0b2-44e`: EuroSAT feature extraction completed, but
   OGA failed before producing scores due to mixed CPU/CUDA adapter buffers.
 - Patched adapter buffer initialization to follow the text feature device.
+
+### [2026-06-06 09:14] - core_claim
+- Job `72fda3a9-cc2` completed zero-shot CLIP and OGA on EuroSAT with CLIP
+  ViT-B/16 over 10 shuffled online streams.
+- OGA improved accuracy from 44.77% to 58.57% and ETA10 from 44.77 to 56.79
+  while using cache size 8 and zero target-label hyperparameter search.
 
 ## Stop Justification
