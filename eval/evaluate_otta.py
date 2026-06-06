@@ -22,8 +22,6 @@ def main() -> None:
             "cache_size_per_class": float(artifact["cache_size"] if method_name == "oga" else 0),
             "hyperparameter_search_runs": 0.0,
         }
-        if "std" in metrics:
-            results[method_name]["std"] = 100.0 * float(metrics["std"])
 
     scores = {
         "experiments": {

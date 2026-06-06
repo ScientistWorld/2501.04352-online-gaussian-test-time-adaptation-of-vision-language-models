@@ -10,7 +10,7 @@
 #
 # OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
 # a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
+#   {"experiments": {"eurosat_otta_vit_b16": {"results": {"oga": {"accuracy": 64.5}}}}}
 # Experiment and metric names must match the keys in scoring/reference.json.
 # This file is read by the system for automated comparison.
 #
@@ -26,7 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-INPUT="${1:-outputs/cifar10_otta/results.json}"
+INPUT="${1:-outputs/eurosat_otta/results.json}"
 OUTPUT="${2:-scoring/scores.json}"
 
 python -m eval.evaluate_otta --input "$INPUT" --output "$OUTPUT"

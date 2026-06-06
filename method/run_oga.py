@@ -8,26 +8,54 @@ import clip
 import numpy as np
 import torch
 from PIL import Image
-from torch.utils.data import DataLoader, TensorDataset
+from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
 
 from data.cifar10 import load_cifar10_test
+from data.eurosat import load_eurosat
 from method.oga_core import OnlineGaussianAdapter
 
 
-PROMPT = "a photo of a {}."
+PROMPTS = {
+    "cifar10": "a photo of a {}.",
+    "eurosat": "a centered satellite photo of {}.",
+}
 
 
 def _device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def encode_text(model: torch.nn.Module, classnames: list[str], device: torch.device) -> torch.Tensor:
-    prompts = [PROMPT.format(name) for name in classnames]
+class ImageSourceDataset(Dataset):
+    def __init__(self, sources: list[Path] | np.ndarray, preprocess) -> None:
+        self.sources = sources
+        self.preprocess = preprocess
+
+    def __len__(self) -> int:
+        return len(self.sources)
+
+    def __getitem__(self, index: int) -> torch.Tensor:
+        source = self.sources[index]
+        if isinstance(source, (str, Path)):
+            with Image.open(source) as image:
+                return self.preprocess(image.convert("RGB"))
+        return self.preprocess(Image.fromarray(source))
+
+
+def encode_text(model: torch.nn.Module, classnames: list[str], prompt: str, device: torch.device) -> torch.Tensor:
+    prompts = [prompt.format(name) for name in classnames]
     tokens = clip.tokenize(prompts).to(device)
     with torch.no_grad():
         text_features = model.encode_text(tokens).float()
     return text_features / text_features.norm(dim=-1, keepdim=True)
+
+
+def load_dataset(args: argparse.Namespace) -> tuple[list[Path] | np.ndarray, np.ndarray, list[str], str, str]:
+    if args.dataset == "eurosat":
+        image_sources, labels_np, classnames = load_eurosat(args.data_root)
+        return image_sources, labels_np, classnames, "EuroSAT RGB", PROMPTS["eurosat"]
+    images, labels_np, classnames = load_cifar10_test(args.data_root)
+    return images, labels_np, classnames, "CIFAR-10 test", PROMPTS["cifar10"]
 
 
 def compute_or_load_features(args: argparse.Namespace, device: torch.device) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
@@ -40,17 +68,16 @@ def compute_or_load_features(args: argparse.Namespace, device: torch.device) -> 
             torch.from_numpy(data["text_features"]).float(),
         )
 
-    images, labels_np, classnames = load_cifar10_test(args.data_root)
+    image_sources, labels_np, classnames, _, prompt = load_dataset(args)
     model, preprocess = clip.load(args.clip_arch, device=device, download_root=args.clip_download_root)
     model.eval()
-    text_features = encode_text(model, classnames, device)
+    text_features = encode_text(model, classnames, prompt, device)
 
-    pil_images = [preprocess(Image.fromarray(image)) for image in images]
-    image_tensor = torch.stack(pil_images)
-    loader = DataLoader(TensorDataset(image_tensor), batch_size=args.feature_batch_size, shuffle=False, num_workers=args.num_workers)
+    dataset = ImageSourceDataset(image_sources, preprocess)
+    loader = DataLoader(dataset, batch_size=args.feature_batch_size, shuffle=False, num_workers=args.num_workers)
     encoded = []
     with torch.no_grad():
-        for (batch,) in tqdm(loader, desc="Encoding CIFAR-10 test images"):
+        for batch in tqdm(loader, desc=f"Encoding {args.dataset} images"):
             feats = model.encode_image(batch.to(device)).float()
             feats = feats / feats.norm(dim=-1, keepdim=True)
             encoded.append(feats.cpu())
@@ -63,8 +90,9 @@ def compute_or_load_features(args: argparse.Namespace, device: torch.device) -> 
         labels=labels.numpy(),
         text_features=text_features.cpu().numpy(),
         classnames=np.asarray(classnames),
-        prompt=PROMPT,
+        prompt=prompt,
         clip_arch=args.clip_arch,
+        dataset=args.dataset,
     )
     return image_features, labels, text_features.cpu()
 
@@ -135,16 +163,17 @@ def run_oga(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset", choices=["eurosat", "cifar10"], default="eurosat")
     parser.add_argument("--method", choices=["zero_shot", "oga", "both"], default="both")
-    parser.add_argument("--data-root", default="data/downloads/cifar-10-batches-py")
+    parser.add_argument("--data-root", default=None)
     parser.add_argument("--clip-download-root", default="data/downloads/clip")
-    parser.add_argument("--clip-arch", default="ViT-B/32")
-    parser.add_argument("--feature-cache", default="checkpoints/features/cifar10_clip_vit_b32.npz")
-    parser.add_argument("--output", default="outputs/cifar10_otta/results.json")
+    parser.add_argument("--clip-arch", default="ViT-B/16")
+    parser.add_argument("--feature-cache", default=None)
+    parser.add_argument("--output", default=None)
     parser.add_argument("--refresh-features", action="store_true")
     parser.add_argument("--feature-batch-size", type=int, default=256)
     parser.add_argument("--num-workers", type=int, default=2)
-    parser.add_argument("--runs", type=int, default=20)
+    parser.add_argument("--runs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--cache-size", type=int, default=8)
     parser.add_argument("--nu", type=float, default=0.05)
@@ -152,14 +181,28 @@ def main() -> None:
     parser.add_argument("--precision", choices=["ridge_moore_penrose", "ridge", "moore_penrose"], default="ridge_moore_penrose")
     parser.add_argument("--master-seed", type=int, default=42)
     args = parser.parse_args()
+    if args.data_root is None:
+        args.data_root = "data/downloads/eurosat" if args.dataset == "eurosat" else "data/downloads/cifar-10-batches-py"
+    if args.feature_cache is None:
+        args.feature_cache = (
+            "checkpoints/features/eurosat_clip_vit_b16.npz"
+            if args.dataset == "eurosat"
+            else "checkpoints/features/cifar10_clip_vit_b32.npz"
+        )
+    if args.output is None:
+        args.output = "outputs/eurosat_otta/results.json" if args.dataset == "eurosat" else "outputs/cifar10_otta/results.json"
 
     device = _device()
+    _, _, _, dataset_name, prompt = load_dataset(args)
     image_features, labels, text_features = compute_or_load_features(args, device)
+    image_features = image_features.to(device)
+    labels = labels.to(device)
+    text_features = text_features.to(device)
     results = {
-        "experiment": "cifar10_otta_vit_b32",
-        "dataset": "CIFAR-10 test",
+        "experiment": "eurosat_otta_vit_b16" if args.dataset == "eurosat" else "cifar10_otta_vit_b32",
+        "dataset": dataset_name,
         "clip_arch": args.clip_arch,
-        "prompt": PROMPT,
+        "prompt": prompt,
         "batch_size": args.batch_size,
         "cache_size": args.cache_size,
         "nu": args.nu,

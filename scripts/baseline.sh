@@ -18,8 +18,10 @@ set -e
 cd /home/user
 
 python -m method.run_oga \
+  --dataset eurosat \
   --method zero_shot \
   --runs 1 \
-  --output outputs/cifar10_otta/zero_shot_results.json
+  --clip-arch "ViT-B/16" \
+  --output outputs/eurosat_otta/zero_shot_results.json
 
-bash scripts/evaluate.sh outputs/cifar10_otta/zero_shot_results.json
+bash scripts/evaluate.sh outputs/eurosat_otta/zero_shot_results.json

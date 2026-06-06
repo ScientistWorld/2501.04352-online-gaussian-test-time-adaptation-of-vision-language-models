@@ -11,12 +11,14 @@ set -e
 cd /home/user
 
 python -m method.run_oga \
+  --dataset eurosat \
   --method both \
-  --runs "${OGA_RUNS:-20}" \
+  --runs "${OGA_RUNS:-10}" \
   --batch-size 32 \
   --cache-size 8 \
   --nu 0.05 \
   --precision ridge_moore_penrose \
-  --output outputs/cifar10_otta/results.json
+  --clip-arch "ViT-B/16" \
+  --output outputs/eurosat_otta/results.json
 
-bash scripts/evaluate.sh outputs/cifar10_otta/results.json
+bash scripts/evaluate.sh outputs/eurosat_otta/results.json
