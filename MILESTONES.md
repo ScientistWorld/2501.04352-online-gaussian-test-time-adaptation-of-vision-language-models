@@ -27,3 +27,4 @@
   while using cache size 8 and zero target-label hyperparameter search.
 
 ## Stop Justification
+- Completed at milestone `core_claim`.
