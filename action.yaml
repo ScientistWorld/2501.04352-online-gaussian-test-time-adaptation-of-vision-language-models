@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Verified regenerated current-code EuroSAT ViT-B/16 standard/custom OGA scores after the Eq. 10 precision fix; workspace ready for gym use."
+notes: "Final audit confirmed faithful OGA implementation, validated EuroSAT ViT-B/16 standard/custom scores, constraint metrics, and reusable gym packaging at core_claim_plus."
