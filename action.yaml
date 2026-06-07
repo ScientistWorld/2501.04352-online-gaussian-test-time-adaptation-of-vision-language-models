@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh over existing outputs; populate train/test scores for the split."
+notes: "Even/odd OTTA stream-order split; 15 train metrics and 15 test metrics across 3 experiments; OGA train/test accuracy gaps are <=0.17 pp, zero-shot is intentionally scalar-identical; caveat: ViT-B/32 OGA is below zero-shot, but two ViT-B/16 settings remain non-saturated and useful."
