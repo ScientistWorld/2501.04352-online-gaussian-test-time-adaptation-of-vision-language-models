@@ -1,6 +1,6 @@
 # Overview
 
-This workspace reproduces the core claim of "Online Gaussian Test-Time
+This workspace targets `core_claim_plus` for "Online Gaussian Test-Time
 Adaptation of Vision-Language Models": a fixed zero-shot CLIP classifier can be
 improved during unlabeled online inference by retaining confident stream
 features and combining Gaussian feature likelihoods with CLIP priors.

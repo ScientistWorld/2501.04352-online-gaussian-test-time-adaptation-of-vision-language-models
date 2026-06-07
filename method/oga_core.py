@@ -27,7 +27,8 @@ class OnlineGaussianAdapter(torch.nn.Module):
         self.cache_size = cache_size
         self.precision = precision
 
-        self.register_buffer("means", text_features.float().clone())
+        self.register_buffer("means", torch.zeros(num_classes, dim, dtype=torch.float32, device=device))
+        self.register_buffer("class_counts", torch.zeros(num_classes, dtype=torch.long, device=device))
         self.register_buffer("covariance", torch.eye(dim, dtype=torch.float32, device=device) / dim)
         self.register_buffer("precision_matrix", torch.eye(dim, dtype=torch.float32, device=device) * dim)
         self.register_buffer("memory", torch.zeros(num_classes, cache_size, dim, dtype=torch.float16, device=device))
@@ -65,6 +66,7 @@ class OnlineGaussianAdapter(torch.nn.Module):
     @torch.no_grad()
     def _update_means(self) -> None:
         counts = self.memory_state.sum(dim=1)
+        self.class_counts.copy_(counts)
         summed = (self.memory_state[..., None] * self.memory).sum(dim=1).float()
         mask = counts > 0
         if torch.any(mask):
@@ -107,9 +109,14 @@ class OnlineGaussianAdapter(torch.nn.Module):
         w = means @ precision
         b = -0.5 * torch.einsum("kd,dc,kc->k", means, precision, means)
         q = -0.5 * torch.einsum("nd,dc,nc->n", features.float(), precision, features.float())
-        return features.float() @ w.T + b[None, :] + q[:, None]
+        log_probs = features.float() @ w.T + b[None, :] + q[:, None]
+        valid = self.class_counts > 0
+        if torch.any(valid):
+            centered = log_probs[:, valid]
+            log_probs[:, valid] = centered - centered.mean(dim=-1, keepdim=True)
+        log_probs[:, ~valid] = 0.0
+        return log_probs
 
     def map_probs(self, zero_shot_probs: torch.Tensor, gaussian_log_probs: torch.Tensor, nu: float = 0.05) -> torch.Tensor:
-        likelihood_probs = (nu * gaussian_log_probs).softmax(dim=-1)
-        posterior = zero_shot_probs * likelihood_probs
-        return posterior / posterior.sum(dim=-1, keepdim=True).clamp_min(1e-12)
+        log_prior = torch.log(zero_shot_probs.clamp_min(1e-12))
+        return (log_prior + nu * gaussian_log_probs).softmax(dim=-1)

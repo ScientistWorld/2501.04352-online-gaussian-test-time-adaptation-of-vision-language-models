@@ -224,7 +224,7 @@ def main() -> None:
     parser.add_argument("--refresh-features", action="store_true")
     parser.add_argument("--feature-batch-size", type=int, default=256)
     parser.add_argument("--num-workers", type=int, default=2)
-    parser.add_argument("--runs", type=int, default=10)
+    parser.add_argument("--runs", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--cache-size", type=int, default=8)
     parser.add_argument("--nu", type=float, default=0.05)
