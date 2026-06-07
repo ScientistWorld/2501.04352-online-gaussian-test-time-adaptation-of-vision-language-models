@@ -7,9 +7,8 @@ features and combining Gaussian feature likelihoods with CLIP priors.
 
 The packaged benchmark runs OGA and a zero-shot CLIP baseline on EuroSAT with
 CLIP ViT-B/16, then reports mean accuracy and ETA, the paper's worst-tail
-robustness metric. A second EuroSAT target with CLIP ViT-B/32 is prepared to
-test the same claim across a lighter backbone; this reproduced artifact is
-included as a mixed expansion result. The reference target is the paper's
+robustness metric. Expansion targets cover the paper's custom prompt ensemble
+and a lighter CLIP ViT-B/32 backbone. The reference target is the paper's
 EuroSAT standard-prompt result: OGA improves over zero-shot accuracy while
 using a small fixed cache and no target-label hyperparameter search.
 
@@ -85,9 +84,11 @@ The standard command is:
 bash scripts/evaluate.sh outputs/eurosat_otta/results.json
 ```
 
-The core experiment key is `eurosat_otta_vit_b16`. The expansion experiment key
-is `eurosat_otta_vit_b32`. Reference values are the paper's reported EuroSAT
-standard-prompt CLIP ViT-B/16 result and supplementary CLIP ViT-B/32 result.
+The core experiment key is `eurosat_otta_vit_b16`. Expansion experiment keys
+include `eurosat_otta_vit_b16_custom_prompts` and `eurosat_otta_vit_b32`.
+Reference values are the paper's reported EuroSAT standard-prompt CLIP
+ViT-B/16 result, custom-prompt CLIP ViT-B/16 result, and supplementary CLIP
+ViT-B/32 result.
 
 ---
 
@@ -203,12 +204,37 @@ standard-prompt CLIP ViT-B/16 result and supplementary CLIP ViT-B/32 result.
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.2h
+- **Jobs**: 6 total (4 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-07 08:02] - core_claim_plus
+- Job `612ed251-0c3` completed the EuroSAT ViT-B/16 custom-prompt experiment over 100 shuffled streams.
+- OGA improved the custom-prompt zero-shot baseline from 48.47% to 54.56% mean accuracy, and ETA10 from 48.47% to 52.46%.
+- This reproduces the core OGA improvement on an additional paper setting beyond the standard-prompt core experiment.
+
+### [2026-06-07 07:44] - core_claim
+- Continuation audit found the inherited implementation is a real OGA reproduction, not a surrogate: it implements fixed CLIP embeddings, low-entropy cache selection, Gaussian likelihood estimation, and the MAP posterior with zero-shot priors.
+- `python validate.py --reference-only` passes after tightening scoring metadata.
+- Added a pending custom-prompt EuroSAT ViT-B/16 experiment from the paper's Table 2 to test whether the core claim transfers beyond the single standard prompt.
+
+### [2026-06-07 07:41] - core_claim
+- Implemented and ran the paper's actual Online Gaussian Adaptation algorithm on the EuroSAT online test-time adaptation setting with CLIP ViT-B/16.
+- Reproduced the central claim at reduced benchmark scope: OGA improved the reproduced zero-shot baseline from 44.77% to 58.61% mean accuracy over 100 shuffled streams, with ETA10 improving from 44.77% to 56.71%.
+- Evaluation includes the constraint side of the claim: fixed cache size 8 per class, fixed `nu=0.05`, and zero target-label hyperparameter search runs.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.

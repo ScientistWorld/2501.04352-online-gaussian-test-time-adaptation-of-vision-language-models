@@ -20,4 +20,4 @@
 - Evaluation includes the constraint side of the claim: fixed cache size 8 per class, fixed `nu=0.05`, and zero target-label hyperparameter search runs.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The core claim is reproduced in the standard-prompt EuroSAT ViT-B/16 setting and again in the paper's custom-prompt EuroSAT ViT-B/16 setting.
+- Completed at milestone `core_claim_plus`.
