@@ -14,6 +14,8 @@
   than a surrogate. It also flagged early-stream Gaussian update details where
   the previous code followed the released repository behavior but not the paper
   text exactly.
+- `python validate.py --compare` passes: scoring structure, method-independent
+  evaluation, import separation, and portable path checks are all valid.
 
 ## Results
 
@@ -49,6 +51,10 @@
   additional artifact and is kept in `scoring/scores.json`, but it is not a
   positive second setting for the core claim because OGA underperformed the
   reproduced zero-shot baseline on this backbone.
+- Final milestone is `core_claim`: the EuroSAT ViT-B/16 reproduction implements
+  the paper's actual online Gaussian MAP adaptation and demonstrates a clear
+  benefit over the reproduced zero-shot baseline under the paper's fixed
+  hyperparameter and bounded-memory constraints.
 
 ## Remaining
 

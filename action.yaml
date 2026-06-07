@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: ""
+milestone: core_claim
+notes: "Core claim reproduced and validated: OGA improves EuroSAT CLIP ViT-B/16 zero-shot accuracy over 100 online streams with fixed cache size, fixed nu=0.05, and no target-label hyperparameter search."
