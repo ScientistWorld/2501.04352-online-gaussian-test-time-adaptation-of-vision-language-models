@@ -1,8 +1,14 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
+
+### [2026-06-07 09:02] - core_claim
+- Audited the inherited workspace against the paper's OGA equations and evaluation protocol.
+- Verified the implementation is the actual online Gaussian MAP adaptation method: entropy-filtered per-class cache, cached-feature centroids, shared covariance/precision update, and fixed-`nu` posterior with CLIP zero-shot priors.
+- Confirmed the existing 100-stream EuroSAT artifacts support the core claim, but their timestamps predate the stricter empty-class patch.
+- Keeping the current milestone at `core_claim` while a job regenerates the ViT-B/16 standard and custom-prompt artifacts from the current code.
 
 ### [2026-06-07 08:34] - method_runs
 - Tightened the OGA implementation to avoid assigning Gaussian likelihoods to classes with no cached visual samples, matching the paper text more strictly.
@@ -16,4 +22,4 @@
 - Packaged reusable evaluation via `scripts/evaluate.sh`; `python validate.py --compare` passes.
 
 ## Stop Justification
-- Not stopped. A job is being submitted to regenerate scores after the stricter OGA patch.
+- Not stopped. A job is being submitted to regenerate the core and custom-prompt artifacts from the current patched OGA code.

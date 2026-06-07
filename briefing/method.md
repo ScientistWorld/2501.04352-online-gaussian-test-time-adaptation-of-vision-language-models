@@ -12,7 +12,8 @@ This implementation follows the paper's computational steps:
 - zero-shot entropy selection into a bounded per-class cache;
 - replacement of the highest-entropy cached sample when a more confident sample
   arrives for the same pseudo-class;
-- class means estimated from cached features and initialized by text features;
+- class means estimated from cached visual features, with empty classes treated
+  as neutral until a stream sample is cached for that pseudo-class;
 - a shared covariance and the paper's ridge-to-Moore-Penrose precision rule;
 - MAP posterior proportional to zero-shot prior times Gaussian likelihood with
   fixed `nu = 0.05`;
