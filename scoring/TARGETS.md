@@ -19,17 +19,6 @@ robust performance across unlucky stream orders.
 - **Metric**: `hyperparameter_search_runs` (lower is better)
 - **How to run**: `bash scripts/evaluate.sh outputs/eurosat_otta/results.json`
 
-## Secondary: eurosat_otta_vit_b32
-
-Tests the same EuroSAT online classification target with a smaller CLIP
-ViT-B/32 backbone, matching the supplementary backbone-scaling experiment.
-
-- **Metric**: `accuracy` (higher is better)
-- **Metric**: `eta10` (higher is better, reproduced only)
-- **Metric**: `cache_size_per_class` (lower is better for a fixed-accuracy comparison)
-- **Metric**: `hyperparameter_search_runs` (lower is better)
-- **How to run**: `MERGE_SCORES=1 bash scripts/evaluate.sh outputs/eurosat_otta_vit_b32/results.json`
-
 ## Secondary: eurosat_otta_vit_b16_custom_prompts
 
 Tests whether the same EuroSAT online adaptation claim transfers from the

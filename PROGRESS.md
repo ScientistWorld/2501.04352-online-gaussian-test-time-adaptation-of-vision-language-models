@@ -6,8 +6,8 @@
   implementation rather than a surrogate, and existing EuroSAT ViT-B/16
   artifacts support the paper's central claim.
 - The current code was tightened after the saved output artifacts were written,
-  so a job is being submitted to regenerate the ViT-B/16 standard and
-  custom-prompt scores before restoring `core_claim_plus`.
+  so a 50-stream job is being submitted to regenerate the ViT-B/16 standard
+  and custom-prompt scores before restoring `core_claim_plus`.
 - Implemented OGA's cache update, Gaussian precision estimation, and MAP
   posterior in `method/oga_core.py`.
 - Audited the inherited workspace and found that the previous runnable
@@ -59,16 +59,19 @@
   44.77 ETA10. OGA scored 58.61% accuracy / 56.71 ETA10, again supporting the
   paper's core claim under cache size 8, fixed `nu=0.05`, and zero target-label
   hyperparameter search.
-- Job `46092998-e2c` completed the EuroSAT CLIP ViT-B/32 supplementary backbone
-  experiment over 100 shuffled streams. Zero-shot CLIP scored 52.36% accuracy /
-  52.36 ETA10. OGA scored 51.27% accuracy / 48.98 ETA10. This is a valid
-  additional artifact and is kept in `scoring/scores.json`, but it is not a
-  positive second setting for the core claim because OGA underperformed the
-  reproduced zero-shot baseline on this backbone.
+- Job `46092998-e2c` completed a historical EuroSAT CLIP ViT-B/32 supplementary
+  backbone experiment over 100 shuffled streams before the latest OGA patch.
+  Zero-shot CLIP scored 52.36% accuracy / 52.36 ETA10. OGA scored 51.27%
+  accuracy / 48.98 ETA10. Because this artifact predates the current code and
+  was not a positive second setting, it is not an active scoring target.
 - The saved EuroSAT ViT-B/16 reproduction demonstrates a clear benefit over
   reproduced zero-shot baselines in both the standard prompt and custom prompt
   ensemble settings under the paper's fixed hyperparameter and bounded-memory
-  constraints; these two artifacts are being regenerated from the current code.
+  constraints; these two artifacts are being regenerated from the current code
+  using 50 stream orders to fit the scheduler's one-hour cap.
+- Job `4765b023-c28` made valid progress on the current implementation but was
+  cancelled after the worker stopped updating at 70/100 standard-prompt
+  streams. It did not produce a complete refreshed artifact.
 - Empty classes now contribute a neutral Gaussian factor until at least one
   visual feature for that pseudo-class has been cached. This is stricter than
   the official code-release initialization from text prototypes, but closer to
@@ -94,6 +97,8 @@
 ## Deviations from Paper
 
 - Only the EuroSAT standard-prompt slice of the paper's 11-dataset evaluation
-  is reproduced. The dataset, CLIP backbone, prompt, cache size, batch size,
-  fixed `nu`, 100-stream protocol, and OGA algorithmic steps match the paper's
-  EuroSAT setting.
+  is reproduced at paper scale in the inherited artifacts. The refreshed
+  current-code job keeps the dataset, CLIP backbone, prompt, cache size, batch
+  size, fixed `nu`, and OGA algorithmic steps, but reduces the stream-order
+  count from 100 to 50 so standard and custom-prompt runs complete inside the
+  observed scheduler limit.

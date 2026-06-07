@@ -16,7 +16,7 @@ cd /home/user
 python -m method.run_oga \
   --dataset eurosat \
   --method both \
-  --runs 100 \
+  --runs 50 \
   --batch-size 32 \
   --cache-size 8 \
   --nu 0.05 \
@@ -29,7 +29,7 @@ MERGE_SCORES=0 bash scripts/evaluate.sh outputs/eurosat_otta/results.json
 python -m method.run_oga \
   --dataset eurosat \
   --method both \
-  --runs 100 \
+  --runs 50 \
   --batch-size 32 \
   --cache-size 8 \
   --nu 0.05 \
