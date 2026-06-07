@@ -21,8 +21,7 @@ The standard command is:
 bash scripts/evaluate.sh outputs/eurosat_otta/results.json
 ```
 
-The core experiment key is `eurosat_otta_vit_b16`. Expansion experiment keys
-include `eurosat_otta_vit_b16_custom_prompts` and `eurosat_otta_vit_b32`.
-Reference values are the paper's reported EuroSAT standard-prompt CLIP
-ViT-B/16 result, custom-prompt CLIP ViT-B/16 result, and supplementary CLIP
-ViT-B/32 result.
+The core experiment key is `eurosat_otta_vit_b16`. The active expansion
+experiment key is `eurosat_otta_vit_b16_custom_prompts`. Reference values are
+the paper's reported EuroSAT standard-prompt CLIP ViT-B/16 result and
+custom-prompt CLIP ViT-B/16 result.

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -14,6 +14,12 @@
 - Job `4765b023-c28` was cancelled after the worker stopped updating at 70/100 standard-prompt streams; it did not write a complete refreshed artifact.
 - The next regeneration job uses 50 stream orders for the two ViT-B/16 settings so both current-code artifacts can finish within the observed one-hour scheduler cap.
 
+### [2026-06-07 09:39] - core_claim_plus
+- Job `c26ecbe9-d47` completed with the current empty-class-neutral OGA implementation.
+- Reproduced the core EuroSAT ViT-B/16 standard-prompt claim over 50 streams: zero-shot 44.77 accuracy / 44.77 ETA10, OGA 59.00 accuracy / 57.29 ETA10.
+- Reproduced an additional current-code custom-prompt setting over 50 streams: zero-shot 48.47 accuracy / 48.47 ETA10, OGA 54.49 accuracy / 53.06 ETA10.
+- `python validate.py --compare` passed after scoring both active experiments.
+
 ### [2026-06-07 08:34] - method_runs
 - Tightened the OGA implementation to avoid assigning Gaussian likelihoods to classes with no cached visual samples, matching the paper text more strictly.
 - Updated the default run count to the paper's 100-stream protocol.
@@ -26,4 +32,4 @@
 - Packaged reusable evaluation via `scripts/evaluate.sh`; `python validate.py --compare` passes.
 
 ## Stop Justification
-- Not stopped. A job is being submitted to regenerate the core and custom-prompt artifacts from the current patched OGA code.
+- Not stopped. A follow-up job is being submitted to rerun the core standard-prompt setting at the paper's 100-stream protocol with the current patched OGA code.

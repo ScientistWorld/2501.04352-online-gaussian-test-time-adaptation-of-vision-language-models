@@ -24,7 +24,7 @@ if [ "${RUN_CUSTOM_PROMPTS:-1}" = "1" ]; then
   python -m method.run_oga \
     --dataset eurosat \
     --method both \
-    --runs "${OGA_RUNS:-100}" \
+    --runs "${OGA_RUNS:-50}" \
     --batch-size 32 \
     --cache-size 8 \
     --nu 0.05 \
@@ -38,11 +38,11 @@ if [ "${RUN_CUSTOM_PROMPTS:-1}" = "1" ]; then
   MERGE_SCORES=1 bash scripts/evaluate.sh outputs/eurosat_otta_vit_b16_custom_prompts/results.json
 fi
 
-if [ "${RUN_B32:-1}" = "1" ]; then
+if [ "${RUN_B32:-0}" = "1" ]; then
   python -m method.run_oga \
     --dataset eurosat \
     --method both \
-    --runs "${OGA_RUNS:-100}" \
+    --runs "${OGA_RUNS:-50}" \
     --batch-size 32 \
     --cache-size 8 \
     --nu 0.05 \

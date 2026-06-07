@@ -2,12 +2,9 @@
 
 ## What Works
 
-- Current milestone is `core_claim`: the implementation is a faithful OGA
-  implementation rather than a surrogate, and existing EuroSAT ViT-B/16
-  artifacts support the paper's central claim.
-- The current code was tightened after the saved output artifacts were written,
-  so a 50-stream job is being submitted to regenerate the ViT-B/16 standard
-  and custom-prompt scores before restoring `core_claim_plus`.
+- Current milestone is `core_claim_plus`: the implementation is a faithful OGA
+  implementation rather than a surrogate, and current-code EuroSAT ViT-B/16
+  artifacts support the paper's central claim plus a custom-prompt expansion.
 - Implemented OGA's cache update, Gaussian precision estimation, and MAP
   posterior in `method/oga_core.py`.
 - Audited the inherited workspace and found that the previous runnable
@@ -72,6 +69,14 @@
 - Job `4765b023-c28` made valid progress on the current implementation but was
   cancelled after the worker stopped updating at 70/100 standard-prompt
   streams. It did not produce a complete refreshed artifact.
+- Job `c26ecbe9-d47` completed both current-code ViT-B/16 active targets over
+  50 shuffled streams. Standard prompt: zero-shot 44.77% accuracy / 44.77 ETA10,
+  OGA 59.00% accuracy / 57.29 ETA10. Custom prompt ensemble: zero-shot 48.47%
+  accuracy / 48.47 ETA10, OGA 54.49% accuracy / 53.06 ETA10. The evaluator
+  wrote `scoring/scores.json`, and `python validate.py --compare` passed.
+- A follow-up job is being submitted to rerun the standard-prompt core target
+  at the paper's 100-stream protocol with the current patched code while
+  preserving the successful custom-prompt score.
 - Empty classes now contribute a neutral Gaussian factor until at least one
   visual feature for that pseudo-class has been cached. This is stricter than
   the official code-release initialization from text prototypes, but closer to
