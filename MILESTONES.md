@@ -50,6 +50,4 @@
 - `python validate.py --compare` passed with both B/16 and B/32 experiments.
 
 ## Stop Justification
-- Core claim reproduced and validated on the paper's EuroSAT CLIP ViT-B/16
-  setting. A supplementary CLIP ViT-B/32 run was added as an honest mixed
-  result, but it does not support `core_claim_plus`.
+- Completed at milestone `core_claim`.
