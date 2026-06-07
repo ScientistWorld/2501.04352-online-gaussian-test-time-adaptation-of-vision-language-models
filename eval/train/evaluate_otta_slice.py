@@ -12,12 +12,36 @@ SLICE_OFFSET = 0
 SCALAR_OK_METHODS = {"zero_shot", "zero-shot", "baseline"}
 
 
+def active_experiments(scores_path: Path = Path("scoring/scores.json")) -> set[str]:
+    if not scores_path.exists():
+        return set()
+    with scores_path.open() as f:
+        scores = json.load(f)
+    experiments = scores.get("experiments", {})
+    if not isinstance(experiments, dict):
+        return set()
+    return {str(name) for name in experiments}
+
+
+def filter_to_active(artifacts: list[Path]) -> list[Path]:
+    active = active_experiments()
+    if not active:
+        return artifacts
+    filtered = []
+    for artifact_path in artifacts:
+        with artifact_path.open() as f:
+            artifact = json.load(f)
+        if str(artifact.get("experiment")) in active:
+            filtered.append(artifact_path)
+    return filtered
+
+
 def discover_artifacts(input_path: str) -> list[Path]:
     path = Path(input_path)
     if path.is_file():
         return [path]
     if path.is_dir():
-        return sorted(path.glob("*/results.json"))
+        return filter_to_active(sorted(path.glob("*/results.json")))
     matches = sorted(Path().glob(input_path))
     return [match for match in matches if match.is_file()]
 

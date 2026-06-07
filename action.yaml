@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Regenerate EuroSAT ViT-B/16 standard and custom-prompt OGA artifacts after the Eq. 10 Bayes-Ridge precision fix, then refresh canonical and train/test scores."
+notes: "Final verification found scores predate the Eq. 10 precision fix; regenerate active EuroSAT ViT-B/16 standard/custom artifacts and refresh canonical plus train/test scores."

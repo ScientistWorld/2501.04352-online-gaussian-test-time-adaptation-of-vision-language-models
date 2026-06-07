@@ -55,34 +55,6 @@
         ],
         "source_artifact": "outputs/eurosat_otta_vit_b16_custom_prompts/results.json"
       }
-    },
-    "eurosat_otta_vit_b32": {
-      "results": {
-        "oga": {
-          "accuracy": 51.34874010086059,
-          "eta10": 48.91481399536133,
-          "worst_run_accuracy": 48.39629530906677,
-          "cache_size_per_class": 8.0,
-          "hyperparameter_search_runs": 0.0
-        },
-        "zero_shot": {
-          "accuracy": 52.35555171966553,
-          "eta10": 52.35555171966553,
-          "worst_run_accuracy": 52.35555171966553,
-          "cache_size_per_class": 0.0,
-          "hyperparameter_search_runs": 0.0
-        }
-      },
-      "metadata": {
-        "slice": "train",
-        "split_rule": "even-indexed stream-order runs from per_run_accuracy",
-        "scalar_accuracy_allowed_only_for": [
-          "baseline",
-          "zero-shot",
-          "zero_shot"
-        ],
-        "source_artifact": "outputs/eurosat_otta_vit_b32/results.json"
-      }
     }
   }
 }
