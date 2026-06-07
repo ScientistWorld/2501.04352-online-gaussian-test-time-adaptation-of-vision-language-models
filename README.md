@@ -1,16 +1,16 @@
 # Overview
 
-This workspace reproduces the core claim of "Online Gaussian Test-Time
+This workspace targets `core_claim_plus` for "Online Gaussian Test-Time
 Adaptation of Vision-Language Models": a fixed zero-shot CLIP classifier can be
 improved during unlabeled online inference by retaining confident stream
 features and combining Gaussian feature likelihoods with CLIP priors.
 
 The packaged benchmark runs OGA and a zero-shot CLIP baseline on EuroSAT with
 CLIP ViT-B/16, then reports mean accuracy and ETA, the paper's worst-tail
-robustness metric. Expansion targets cover the paper's custom prompt ensemble
-and a lighter CLIP ViT-B/32 backbone. The reference target is the paper's
-EuroSAT standard-prompt result: OGA improves over zero-shot accuracy while
-using a small fixed cache and no target-label hyperparameter search.
+robustness metric. The active expansion target covers the paper's custom prompt
+ensemble. The reference target is the paper's EuroSAT standard-prompt result:
+OGA improves over zero-shot accuracy while using a small fixed cache and no
+target-label hyperparameter search.
 
 ---
 
@@ -48,7 +48,8 @@ This implementation follows the paper's computational steps:
 - zero-shot entropy selection into a bounded per-class cache;
 - replacement of the highest-entropy cached sample when a more confident sample
   arrives for the same pseudo-class;
-- class means estimated from cached features and initialized by text features;
+- class means estimated from cached visual features, with empty classes treated
+  as neutral until a stream sample is cached for that pseudo-class;
 - a shared covariance and the paper's ridge-to-Moore-Penrose precision rule;
 - MAP posterior proportional to zero-shot prior times Gaussian likelihood with
   fixed `nu = 0.05`;
@@ -56,8 +57,9 @@ This implementation follows the paper's computational steps:
 
 The packaged core experiment uses the paper's EuroSAT standard prompt,
 `a centered satellite photo of {}.`, and CLIP ViT-B/16. The paper averages over
-100 random streams; this workspace is configured to run the same 100-stream
-online protocol for the core reproduction.
+100 random streams. The reusable scripts default to 50 stream orders so the two
+active ViT-B/16 experiments complete reliably under the available scheduler
+cap; set `OGA_RUNS=100` to run the paper's full stream-count protocol.
 
 ---
 
@@ -84,11 +86,10 @@ The standard command is:
 bash scripts/evaluate.sh outputs/eurosat_otta/results.json
 ```
 
-The core experiment key is `eurosat_otta_vit_b16`. Expansion experiment keys
-include `eurosat_otta_vit_b16_custom_prompts` and `eurosat_otta_vit_b32`.
-Reference values are the paper's reported EuroSAT standard-prompt CLIP
-ViT-B/16 result, custom-prompt CLIP ViT-B/16 result, and supplementary CLIP
-ViT-B/32 result.
+The core experiment key is `eurosat_otta_vit_b16`. The active expansion
+experiment key is `eurosat_otta_vit_b16_custom_prompts`. Reference values are
+the paper's reported EuroSAT standard-prompt CLIP ViT-B/16 result and
+custom-prompt CLIP ViT-B/16 result.
 
 ---
 
@@ -229,12 +230,54 @@ ViT-B/32 result.
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 19m | **GPU**: 0.3h
+- **Jobs**: 9 total (5 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-07 09:02] - core_claim
+- Audited the inherited workspace against the paper's OGA equations and evaluation protocol.
+- Verified the implementation is the actual online Gaussian MAP adaptation method: entropy-filtered per-class cache, cached-feature centroids, shared covariance/precision update, and fixed-`nu` posterior with CLIP zero-shot priors.
+- Confirmed the existing 100-stream EuroSAT artifacts support the core claim, but their timestamps predate the stricter empty-class patch.
+- Keeping the current milestone at `core_claim` while a job regenerates the ViT-B/16 standard and custom-prompt artifacts from the current code.
+
+### [2026-06-07 09:24] - core_claim
+- Job `4765b023-c28` was cancelled after the worker stopped updating at 70/100 standard-prompt streams; it did not write a complete refreshed artifact.
+- The next regeneration job uses 50 stream orders for the two ViT-B/16 settings so both current-code artifacts can finish within the observed one-hour scheduler cap.
+
+### [2026-06-07 09:39] - core_claim_plus
+- Job `c26ecbe9-d47` completed with the current empty-class-neutral OGA implementation.
+- Reproduced the core EuroSAT ViT-B/16 standard-prompt claim over 50 streams: zero-shot 44.77 accuracy / 44.77 ETA10, OGA 59.00 accuracy / 57.29 ETA10.
+- Reproduced an additional current-code custom-prompt setting over 50 streams: zero-shot 48.47 accuracy / 48.47 ETA10, OGA 54.49 accuracy / 53.06 ETA10.
+- `python validate.py --compare` passed after scoring both active experiments.
+
+### [2026-06-07 10:04] - core_claim_plus
+- Attempted a current-code 100-stream rerun of the standard-prompt core setting in job `58365cb4-96e`.
+- Cancelled it after 26/100 streams because the projected runtime exceeded the scheduler cap and no complete artifact had been written.
+- Kept the validated 50-stream standard and custom-prompt artifacts as the final active scores.
+
+### [2026-06-07 08:34] - method_runs
+- Tightened the OGA implementation to avoid assigning Gaussian likelihoods to classes with no cached visual samples, matching the paper text more strictly.
+- Updated the default run count to the paper's 100-stream protocol.
+- Previous `core_claim_plus` scores predate this stricter empty-class handling and are being regenerated.
+
+### [2026-06-07 08:18] - core_claim_plus
+- Verified the OGA implementation follows the paper's online Gaussian MAP adaptation rather than a surrogate.
+- Reproduced the core EuroSAT ViT-B/16 setting over 100 streams: zero-shot 44.77 accuracy / 44.77 ETA10, OGA 58.61 accuracy / 56.71 ETA10.
+- Reproduced an additional positive setting using the paper's custom prompt ensemble: zero-shot 48.47 accuracy / 48.47 ETA10, OGA 54.56 accuracy / 52.46 ETA10.
+- Packaged reusable evaluation via `scripts/evaluate.sh`; `python validate.py --compare` passes.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

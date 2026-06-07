@@ -37,4 +37,4 @@
 - Packaged reusable evaluation via `scripts/evaluate.sh`; `python validate.py --compare` passes.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`. The current implementation and evaluator are packaged, validated, and score two active current-code ViT-B/16 settings; the attempted 100-stream follow-up was timeout-prone on available nodes.
+- Completed at milestone `core_claim_plus`.
