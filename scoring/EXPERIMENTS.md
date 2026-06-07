@@ -10,6 +10,7 @@ streams.
 
 ## eurosat_otta_vit_b16_custom_prompts
 
-Repeats the EuroSAT online-stream evaluation with the paper's prompt ensemble.
-This checks whether a method's benefit depends on one hand-written prompt or
-persists when zero-shot class priors are produced from multiple text templates.
+Repeats the EuroSAT online-stream evaluation with an alternate multi-template
+text-prompt setting. This checks whether a method's benefit depends on one
+hand-written class description template or persists when the fixed classifier
+is initialized from several descriptions per class.

@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final audit confirmed faithful OGA implementation, validated EuroSAT ViT-B/16 standard/custom scores, constraint metrics, and reusable gym packaging at core_claim_plus."
+notes: "Final verification passed; method-agnostic docs, scoring, downloads, and canonical/train/test evaluators are ready at core_claim_plus."

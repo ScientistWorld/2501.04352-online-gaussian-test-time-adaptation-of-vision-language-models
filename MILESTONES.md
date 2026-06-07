@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-07 10:47] - core_claim_plus
+- Final verification confirmed the `core_claim_plus` milestone remains justified.
+- Re-ran lightweight scoring and structure validation, standalone canonical/train/test evaluators, and verified all `scripts/download.sh` URLs resolve.
+- Reworded secondary experiment documentation to keep method-agnostic files suitable for from-scratch scientist agents.
+
 ### [2026-06-07 09:02] - core_claim
 - Audited the inherited workspace against the paper's OGA equations and evaluation protocol.
 - Verified the implementation is the actual online Gaussian MAP adaptation method: entropy-filtered per-class cache, cached-feature centroids, shared covariance/precision update, and fixed-`nu` posterior with CLIP zero-shot priors.

@@ -10,7 +10,7 @@ classification on unlabeled EuroSAT streams using CLIP ViT-B/16.
 
 ## Constraint: eurosat_otta_vit_b16
 
-Tests whether gains are achieved under the paper's practical constraints:
+Tests whether gains are achieved under the online benchmark constraints:
 fixed hyperparameters, no labeled target validation search, bounded memory, and
 robust performance across unlucky stream orders.
 
@@ -22,7 +22,7 @@ robust performance across unlucky stream orders.
 ## Secondary: eurosat_otta_vit_b16_custom_prompts
 
 Tests whether the same EuroSAT online adaptation claim transfers from the
-single handcrafted prompt to the paper's custom prompt ensemble.
+single handcrafted prompt to an alternate multi-template prompt setting.
 
 - **Metric**: `accuracy` (higher is better)
 - **Metric**: `eta10` (higher is better, reproduced only)
