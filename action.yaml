@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Custom-prompt EuroSAT ViT-B/16 run completed: OGA improves zero-shot from 48.47% to 54.56% accuracy and from 48.47 to 52.46 ETA10. Validation schema fixed and reproduction is complete at core_claim_plus."
+milestone: core_claim
+notes: ""
