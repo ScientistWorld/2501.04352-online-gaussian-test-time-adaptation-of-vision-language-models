@@ -9,8 +9,8 @@
           "hyperparameter_search_runs": 0.0
         },
         "oga": {
-          "accuracy": 58.60403561592102,
-          "eta10": 56.70222043991089,
+          "accuracy": 58.608442902565,
+          "eta10": 56.70592367649079,
           "cache_size_per_class": 8.0,
           "hyperparameter_search_runs": 0.0
         }
