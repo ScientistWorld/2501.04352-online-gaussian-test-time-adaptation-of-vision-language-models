@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-07 08:02] - core_claim_plus
+- Job `612ed251-0c3` completed the EuroSAT ViT-B/16 custom-prompt experiment over 100 shuffled streams.
+- OGA improved the custom-prompt zero-shot baseline from 48.47% to 54.56% mean accuracy, and ETA10 from 48.47% to 52.46%.
+- This reproduces the core OGA improvement on an additional paper setting beyond the standard-prompt core experiment.
 
 ### [2026-06-07 07:44] - core_claim
 - Continuation audit found the inherited implementation is a real OGA reproduction, not a surrogate: it implements fixed CLIP embeddings, low-entropy cache selection, Gaussian likelihood estimation, and the MAP posterior with zero-shot priors.
@@ -15,4 +20,4 @@
 - Evaluation includes the constraint side of the claim: fixed cache size 8 per class, fixed `nu=0.05`, and zero target-label hyperparameter search runs.
 
 ## Stop Justification
-- Not stopped. A custom-prompt EuroSAT ViT-B/16 job is being submitted to test whether the reproduction can advance to `core_claim_plus`.
+- Completed at milestone `core_claim_plus`. The core claim is reproduced in the standard-prompt EuroSAT ViT-B/16 setting and again in the paper's custom-prompt EuroSAT ViT-B/16 setting.

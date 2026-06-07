@@ -25,6 +25,12 @@
 
 ## Results
 
+- Job `612ed251-0c3` completed the EuroSAT CLIP ViT-B/16 custom-prompt
+  experiment over 100 shuffled streams. Zero-shot CLIP scored 48.47% accuracy /
+  48.47 ETA10. OGA scored 54.56% accuracy / 52.46 ETA10. The run failed only
+  at the final validation step because `eta10` was omitted from the secondary
+  experiment metric declarations; the scores themselves were written and the
+  schema issue is fixed.
 - Job `33c0c0b2-44e` encoded EuroSAT with CLIP ViT-B/16 successfully and wrote
   `checkpoints/features/eurosat_clip_vit_b16.npz`.
 - The same job failed before scoring because OGA adapter buffers were split
@@ -57,19 +63,16 @@
   additional artifact and is kept in `scoring/scores.json`, but it is not a
   positive second setting for the core claim because OGA underperformed the
   reproduced zero-shot baseline on this backbone.
-- Final milestone is `core_claim`: the EuroSAT ViT-B/16 reproduction implements
-  the paper's actual online Gaussian MAP adaptation and demonstrates a clear
-  benefit over the reproduced zero-shot baseline under the paper's fixed
+- Final milestone is `core_claim_plus`: the EuroSAT ViT-B/16 reproduction
+  implements the paper's actual online Gaussian MAP adaptation and demonstrates
+  a clear benefit over reproduced zero-shot baselines in both the standard
+  prompt and custom prompt ensemble settings under the paper's fixed
   hyperparameter and bounded-memory constraints.
 
 ## Remaining
 
-- Submitted next job to run the EuroSAT ViT-B/16 custom-prompt experiment over
-  100 shuffled streams. If OGA improves over the reproduced custom-prompt
-  zero-shot baseline, this should raise the milestone to `core_claim_plus`.
-- Higher milestones would require reproducing more paper axes that produce a
-  second positive core-claim setting, such as more of the 11-dataset table,
-  custom prompt ensemble, few-shot atop CoOp/TaskRes, or ablations for cache
+- Higher milestones would require reproducing more paper axes, such as more of
+  the 11-dataset table, few-shot atop CoOp/TaskRes, or ablations for cache
   size, precision estimator, and batch size.
 
 ## Issues
