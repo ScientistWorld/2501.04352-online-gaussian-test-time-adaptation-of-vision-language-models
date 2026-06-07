@@ -2,6 +2,9 @@
 
 ## What Works
 
+- Continuation audit restored the current milestone to `core_claim`: the
+  inherited implementation is a faithful OGA implementation rather than a
+  surrogate, and the EuroSAT ViT-B/16 core result is real.
 - Implemented OGA's cache update, Gaussian precision estimation, and MAP
   posterior in `method/oga_core.py`.
 - Audited the inherited workspace and found that the previous runnable
@@ -16,6 +19,9 @@
   text exactly.
 - `python validate.py --compare` passes: scoring structure, method-independent
   evaluation, import separation, and portable path checks are all valid.
+- Added support for the paper's custom prompt ensemble by averaging normalized
+  CLIP text embeddings across the seven Table 7b templates while reusing the
+  existing image feature cache.
 
 ## Results
 
@@ -58,6 +64,9 @@
 
 ## Remaining
 
+- Submitted next job to run the EuroSAT ViT-B/16 custom-prompt experiment over
+  100 shuffled streams. If OGA improves over the reproduced custom-prompt
+  zero-shot baseline, this should raise the milestone to `core_claim_plus`.
 - Higher milestones would require reproducing more paper axes that produce a
   second positive core-claim setting, such as more of the 11-dataset table,
   custom prompt ensemble, few-shot atop CoOp/TaskRes, or ablations for cache

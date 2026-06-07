@@ -13,4 +13,19 @@ set -e
 
 cd /home/user
 
-bash scripts/reproduce.sh
+python -m method.run_oga \
+  --dataset eurosat \
+  --method both \
+  --runs 100 \
+  --batch-size 32 \
+  --cache-size 8 \
+  --nu 0.05 \
+  --precision ridge_moore_penrose \
+  --clip-arch "ViT-B/16" \
+  --prompt-mode custom \
+  --feature-cache checkpoints/features/eurosat_clip_vit_b16_custom_prompts.npz \
+  --reuse-image-feature-cache checkpoints/features/eurosat_clip_vit_b16.npz \
+  --output outputs/eurosat_otta_vit_b16_custom_prompts/results.json
+
+MERGE_SCORES=1 bash scripts/evaluate.sh outputs/eurosat_otta_vit_b16_custom_prompts/results.json
+python validate.py --compare

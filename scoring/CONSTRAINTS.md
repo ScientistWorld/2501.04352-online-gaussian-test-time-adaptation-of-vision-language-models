@@ -3,9 +3,11 @@
 ## Model
 
 Use OpenAI CLIP ViT-B/16 weights loaded from
-`data/downloads/clip/ViT-B-16.pt`. The benchmark is about online adaptation of
-a fixed vision-language embedding space, not changing the underlying model
-scale.
+`data/downloads/clip/ViT-B-16.pt` for the primary benchmark. The packaged
+secondary backbone check may use OpenAI CLIP ViT-B/32 from
+`data/downloads/clip/ViT-B-32.pt`; arbitrary larger or different backbones are
+out of scope. The benchmark is about online adaptation of a fixed
+vision-language embedding space, not model scaling.
 
 ## Data
 
@@ -21,7 +23,7 @@ labels or use labels before computing final metrics.
 
 ## Compliance Checklist
 
-- [ ] CLIP backbone is OpenAI ViT-B/16 from `data/downloads/clip/ViT-B-16.pt`
+- [ ] CLIP backbone is OpenAI ViT-B/16 for primary scoring, or the fixed ViT-B/32 secondary target
 - [ ] Scoring uses only the EuroSAT RGB dataset
 - [ ] No labeled target validation set or label-based hyperparameter search is used
 - [ ] Output artifact is evaluated by `scripts/evaluate.sh`

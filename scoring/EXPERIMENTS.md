@@ -13,3 +13,9 @@ streams.
 Repeats the EuroSAT online-stream evaluation with a lighter image-text
 classifier backbone. This checks whether a method's benefit transfers across
 model capacity rather than only working for one specific pretrained encoder.
+
+## eurosat_otta_vit_b16_custom_prompts
+
+Repeats the EuroSAT online-stream evaluation with the paper's prompt ensemble.
+This checks whether a method's benefit depends on one hand-written prompt or
+persists when zero-shot class priors are produced from multiple text templates.

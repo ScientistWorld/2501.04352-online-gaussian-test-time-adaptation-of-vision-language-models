@@ -17,14 +17,25 @@ from method.oga_core import OnlineGaussianAdapter
 
 
 PROMPTS = {
-    "cifar10": "a photo of a {}.",
-    "eurosat": "a centered satellite photo of {}.",
+    "cifar10": ["a photo of a {}."],
+    "eurosat": ["a centered satellite photo of {}."],
 }
 
+EUROSAT_CUSTOM_PROMPTS = [
+    "itap of a {}.",
+    "a bad photo of the {}.",
+    "a origami {}.",
+    "a photo of the large {}.",
+    "a {} in a video game.",
+    "art of the {}.",
+    "a photo of the small {}.",
+]
 
-def experiment_slug(dataset: str, clip_arch: str) -> str:
+
+def experiment_slug(dataset: str, clip_arch: str, prompt_mode: str = "standard") -> str:
     arch = clip_arch.lower().replace("/", "").replace("-", "_")
-    return f"{dataset}_otta_{arch}"
+    suffix = "" if prompt_mode == "standard" else f"_{prompt_mode}_prompts"
+    return f"{dataset}_otta_{arch}{suffix}"
 
 
 def _device() -> torch.device:
@@ -47,20 +58,30 @@ class ImageSourceDataset(Dataset):
         return self.preprocess(Image.fromarray(source))
 
 
-def encode_text(model: torch.nn.Module, classnames: list[str], prompt: str, device: torch.device) -> torch.Tensor:
-    prompts = [prompt.format(name) for name in classnames]
-    tokens = clip.tokenize(prompts).to(device)
+def encode_text(model: torch.nn.Module, classnames: list[str], prompts: list[str], device: torch.device) -> torch.Tensor:
+    per_prompt_features = []
     with torch.no_grad():
-        text_features = model.encode_text(tokens).float()
+        for prompt in prompts:
+            tokens = clip.tokenize([prompt.format(name) for name in classnames]).to(device)
+            text_features = model.encode_text(tokens).float()
+            text_features = text_features / text_features.norm(dim=-1, keepdim=True)
+            per_prompt_features.append(text_features)
+    text_features = torch.stack(per_prompt_features, dim=0).mean(dim=0)
     return text_features / text_features.norm(dim=-1, keepdim=True)
 
 
-def load_dataset(args: argparse.Namespace) -> tuple[list[Path] | np.ndarray, np.ndarray, list[str], str, str]:
+def prompts_for(dataset: str, prompt_mode: str) -> list[str]:
+    if dataset == "eurosat" and prompt_mode == "custom":
+        return EUROSAT_CUSTOM_PROMPTS
+    return PROMPTS[dataset]
+
+
+def load_dataset(args: argparse.Namespace) -> tuple[list[Path] | np.ndarray, np.ndarray, list[str], str, list[str]]:
     if args.dataset == "eurosat":
         image_sources, labels_np, classnames = load_eurosat(args.data_root)
-        return image_sources, labels_np, classnames, "EuroSAT RGB", PROMPTS["eurosat"]
+        return image_sources, labels_np, classnames, "EuroSAT RGB", prompts_for(args.dataset, args.prompt_mode)
     images, labels_np, classnames = load_cifar10_test(args.data_root)
-    return images, labels_np, classnames, "CIFAR-10 test", PROMPTS["cifar10"]
+    return images, labels_np, classnames, "CIFAR-10 test", prompts_for(args.dataset, args.prompt_mode)
 
 
 def compute_or_load_features(args: argparse.Namespace, device: torch.device) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
@@ -73,10 +94,28 @@ def compute_or_load_features(args: argparse.Namespace, device: torch.device) -> 
             torch.from_numpy(data["text_features"]).float(),
         )
 
-    image_sources, labels_np, classnames, _, prompt = load_dataset(args)
+    image_sources, labels_np, classnames, _, prompts = load_dataset(args)
     model, preprocess = clip.load(args.clip_arch, device=device, download_root=args.clip_download_root)
     model.eval()
-    text_features = encode_text(model, classnames, prompt, device)
+    text_features = encode_text(model, classnames, prompts, device)
+
+    if args.reuse_image_feature_cache:
+        cached = np.load(args.reuse_image_feature_cache)
+        image_features = torch.from_numpy(cached["image_features"]).float()
+        labels = torch.from_numpy(cached["labels"]).long()
+        feature_path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(
+            feature_path,
+            image_features=image_features.numpy(),
+            labels=labels.numpy(),
+            text_features=text_features.cpu().numpy(),
+            classnames=np.asarray(classnames),
+            prompts=np.asarray(prompts),
+            clip_arch=args.clip_arch,
+            dataset=args.dataset,
+            prompt_mode=args.prompt_mode,
+        )
+        return image_features, labels, text_features.cpu()
 
     dataset = ImageSourceDataset(image_sources, preprocess)
     loader = DataLoader(dataset, batch_size=args.feature_batch_size, shuffle=False, num_workers=args.num_workers)
@@ -95,9 +134,10 @@ def compute_or_load_features(args: argparse.Namespace, device: torch.device) -> 
         labels=labels.numpy(),
         text_features=text_features.cpu().numpy(),
         classnames=np.asarray(classnames),
-        prompt=prompt,
+        prompts=np.asarray(prompts),
         clip_arch=args.clip_arch,
         dataset=args.dataset,
+        prompt_mode=args.prompt_mode,
     )
     return image_features, labels, text_features.cpu()
 
@@ -173,7 +213,13 @@ def main() -> None:
     parser.add_argument("--data-root", default=None)
     parser.add_argument("--clip-download-root", default="data/downloads/clip")
     parser.add_argument("--clip-arch", default="ViT-B/16")
+    parser.add_argument("--prompt-mode", choices=["standard", "custom"], default="standard")
     parser.add_argument("--feature-cache", default=None)
+    parser.add_argument(
+        "--reuse-image-feature-cache",
+        default=None,
+        help="Reuse image_features and labels from an existing cache while recomputing text features.",
+    )
     parser.add_argument("--output", default=None)
     parser.add_argument("--refresh-features", action="store_true")
     parser.add_argument("--feature-batch-size", type=int, default=256)
@@ -189,21 +235,23 @@ def main() -> None:
     if args.data_root is None:
         args.data_root = "data/downloads/eurosat" if args.dataset == "eurosat" else "data/downloads/cifar-10-batches-py"
     if args.feature_cache is None:
-        args.feature_cache = f"checkpoints/features/{args.dataset}_clip_{args.clip_arch.lower().replace('/', '').replace('-', '_')}.npz"
+        suffix = "" if args.prompt_mode == "standard" else f"_{args.prompt_mode}_prompts"
+        args.feature_cache = f"checkpoints/features/{args.dataset}_clip_{args.clip_arch.lower().replace('/', '').replace('-', '_')}{suffix}.npz"
     if args.output is None:
-        args.output = f"outputs/{experiment_slug(args.dataset, args.clip_arch)}/results.json"
+        args.output = f"outputs/{experiment_slug(args.dataset, args.clip_arch, args.prompt_mode)}/results.json"
 
     device = _device()
-    _, _, _, dataset_name, prompt = load_dataset(args)
+    _, _, _, dataset_name, prompts = load_dataset(args)
     image_features, labels, text_features = compute_or_load_features(args, device)
     image_features = image_features.to(device)
     labels = labels.to(device)
     text_features = text_features.to(device)
     results = {
-        "experiment": experiment_slug(args.dataset, args.clip_arch),
+        "experiment": experiment_slug(args.dataset, args.clip_arch, args.prompt_mode),
         "dataset": dataset_name,
         "clip_arch": args.clip_arch,
-        "prompt": prompt,
+        "prompt_mode": args.prompt_mode,
+        "prompts": prompts,
         "batch_size": args.batch_size,
         "cache_size": args.cache_size,
         "nu": args.nu,
