@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: none**
 
 ## Progress Log
 
@@ -35,4 +35,6 @@
 - `python validate.py --compare` passed after scoring.
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Continuation audit reset the milestone to `none` and identified early-stream
+  Gaussian update deviations from the paper text. A corrected implementation
+  has been prepared and must be rerun before restoring `core_claim`.

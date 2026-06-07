@@ -11,17 +11,14 @@
 # You can decide what this baseline script should do yourself.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh
 
 set -e
 
 cd /home/user
 
-python -m method.run_oga \
-  --dataset eurosat \
-  --method zero_shot \
-  --runs 1 \
-  --clip-arch "ViT-B/16" \
+python -m baseline.run_zero_shot \
+  --feature-cache checkpoints/features/eurosat_clip_vit_b16.npz \
   --output outputs/eurosat_otta/zero_shot_results.json
 
 bash scripts/evaluate.sh outputs/eurosat_otta/zero_shot_results.json

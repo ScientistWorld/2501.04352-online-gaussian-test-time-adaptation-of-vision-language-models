@@ -20,6 +20,5 @@ This implementation follows the paper's computational steps:
 
 The packaged core experiment uses the paper's EuroSAT standard prompt,
 `a centered satellite photo of {}.`, and CLIP ViT-B/16. The paper averages over
-100 random streams; this workspace is configured to run fewer streams by
-default for a first compute pass, while preserving the same online protocol and
-algorithm.
+100 random streams; this workspace is configured to run the same 100-stream
+online protocol for the core reproduction.

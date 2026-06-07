@@ -66,7 +66,7 @@ class OnlineGaussianAdapter(torch.nn.Module):
     def _update_means(self) -> None:
         counts = self.memory_state.sum(dim=1)
         summed = (self.memory_state[..., None] * self.memory).sum(dim=1).float()
-        mask = counts >= 2
+        mask = counts > 0
         if torch.any(mask):
             self.means[mask] = summed[mask] / counts[mask, None].float()
 
@@ -83,14 +83,10 @@ class OnlineGaussianAdapter(torch.nn.Module):
 
     @torch.no_grad()
     def _update_precision(self) -> None:
-        counts = self.memory_state.sum(dim=1)
-        if not torch.any(counts > 2):
-            return
         centered = self._centered_memory()
         if centered is None or centered.shape[0] < 2:
             return
         n = centered.shape[0]
-        centered = centered - centered.mean(dim=0, keepdim=True)
         covariance = centered.T @ centered / max(n - 1, 1)
         self.covariance.copy_(covariance)
 

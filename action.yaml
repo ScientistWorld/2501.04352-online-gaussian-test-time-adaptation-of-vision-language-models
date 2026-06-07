@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
-milestone: core_claim
-notes: "Core EuroSAT reproduction is complete: 100-stream OGA run scored 58.60% accuracy / 56.70 ETA10 versus 44.77% zero-shot, and validate.py --compare passes."
+milestone: none
+notes: "Continuation audit patched early-stream Gaussian update fidelity. Rerun the EuroSAT CLIP ViT-B/16 OGA 100-stream experiment and regenerate scores."
