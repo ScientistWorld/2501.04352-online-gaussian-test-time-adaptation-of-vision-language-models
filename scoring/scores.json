@@ -15,6 +15,22 @@
           "hyperparameter_search_runs": 0.0
         }
       }
+    },
+    "eurosat_otta_vit_b32": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 52.35555171966553,
+          "eta10": 52.35555171966553,
+          "cache_size_per_class": 0.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "oga": {
+          "accuracy": 51.2657398879528,
+          "eta10": 48.9788880944252,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      }
     }
   }
 }
