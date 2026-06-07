@@ -74,9 +74,11 @@
   OGA 59.00% accuracy / 57.29 ETA10. Custom prompt ensemble: zero-shot 48.47%
   accuracy / 48.47 ETA10, OGA 54.49% accuracy / 53.06 ETA10. The evaluator
   wrote `scoring/scores.json`, and `python validate.py --compare` passed.
-- A follow-up job is being submitted to rerun the standard-prompt core target
-  at the paper's 100-stream protocol with the current patched code while
-  preserving the successful custom-prompt score.
+- Job `58365cb4-96e` attempted to rerun the standard-prompt core target at the
+  paper's 100-stream protocol with the current patched code. It reached only
+  26/100 streams after about 20 minutes on a slow node and was cancelled before
+  writing a complete artifact, so the validated 50-stream active scores remain
+  the final current-code results.
 - Empty classes now contribute a neutral Gaussian factor until at least one
   visual feature for that pseudo-class has been cached. This is stricter than
   the official code-release initialization from text prototypes, but closer to
@@ -87,6 +89,10 @@
 - Higher milestones would require reproducing more paper axes, such as more of
   the 11-dataset table, few-shot atop CoOp/TaskRes, or ablations for cache
   size, precision estimator, and batch size.
+- A full 100-stream current-code rerun of the primary setting remains possible
+  on faster nodes, but the reliable packaged protocol defaults to 50 stream
+  orders so both active ViT-B/16 experiments complete under the observed
+  scheduler cap.
 
 ## Issues
 
@@ -98,6 +104,11 @@
   feature cache from that job is valid and will be reused by the next job.
 - The login-node Python environment does not currently have `torch`, so adapter
   execution checks must run inside the compute container.
+- Current-code 100-stream standard-prompt rerun was attempted in job
+  `58365cb4-96e` and cancelled for timeout risk before a complete artifact was
+  written. The existing 100-stream inherited artifacts remain useful historical
+  context, but the final active scores are the validated current-code
+  50-stream artifacts.
 
 ## Deviations from Paper
 

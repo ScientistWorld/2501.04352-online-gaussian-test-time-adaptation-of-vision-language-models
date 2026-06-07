@@ -13,16 +13,8 @@ set -e
 
 cd /home/user
 
-python -m method.run_oga \
-  --dataset eurosat \
-  --method both \
-  --runs 100 \
-  --batch-size 32 \
-  --cache-size 8 \
-  --nu 0.05 \
-  --precision ridge_moore_penrose \
-  --clip-arch "ViT-B/16" \
-  --output outputs/eurosat_otta/results.json
+export OGA_RUNS="${OGA_RUNS:-50}"
+export RUN_CUSTOM_PROMPTS="${RUN_CUSTOM_PROMPTS:-1}"
+export RUN_B32="${RUN_B32:-0}"
 
-MERGE_SCORES=1 bash scripts/evaluate.sh outputs/eurosat_otta/results.json
-python validate.py --compare
+bash scripts/reproduce.sh

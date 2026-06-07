@@ -20,6 +20,11 @@
 - Reproduced an additional current-code custom-prompt setting over 50 streams: zero-shot 48.47 accuracy / 48.47 ETA10, OGA 54.49 accuracy / 53.06 ETA10.
 - `python validate.py --compare` passed after scoring both active experiments.
 
+### [2026-06-07 10:04] - core_claim_plus
+- Attempted a current-code 100-stream rerun of the standard-prompt core setting in job `58365cb4-96e`.
+- Cancelled it after 26/100 streams because the projected runtime exceeded the scheduler cap and no complete artifact had been written.
+- Kept the validated 50-stream standard and custom-prompt artifacts as the final active scores.
+
 ### [2026-06-07 08:34] - method_runs
 - Tightened the OGA implementation to avoid assigning Gaussian likelihoods to classes with no cached visual samples, matching the paper text more strictly.
 - Updated the default run count to the paper's 100-stream protocol.
@@ -32,4 +37,4 @@
 - Packaged reusable evaluation via `scripts/evaluate.sh`; `python validate.py --compare` passes.
 
 ## Stop Justification
-- Not stopped. A follow-up job is being submitted to rerun the core standard-prompt setting at the paper's 100-stream protocol with the current patched OGA code.
+- Stopping at `core_claim_plus`. The current implementation and evaluator are packaged, validated, and score two active current-code ViT-B/16 settings; the attempted 100-stream follow-up was timeout-prone on available nodes.
