@@ -41,7 +41,15 @@
   same fixed-cache, no-label-search constraints.
 - `python validate.py --compare` passed after scoring.
 
+### [2026-06-07 07:38] - core_claim
+- Expansion job `46092998-e2c` completed the EuroSAT CLIP ViT-B/32
+  supplementary backbone experiment over 100 shuffled online streams.
+- The run produced a useful additional artifact but did not justify upgrading
+  the milestone: reproduced zero-shot was 52.36% while OGA was 51.27% accuracy
+  / 48.98 ETA10.
+- `python validate.py --compare` passed with both B/16 and B/32 experiments.
+
 ## Stop Justification
-- Core claim restored after rerunning the corrected implementation. A follow-up
-  CLIP ViT-B/32 job is being submitted to test the same claim on an additional
-  backbone.
+- Core claim reproduced and validated on the paper's EuroSAT CLIP ViT-B/16
+  setting. A supplementary CLIP ViT-B/32 run was added as an honest mixed
+  result, but it does not support `core_claim_plus`.

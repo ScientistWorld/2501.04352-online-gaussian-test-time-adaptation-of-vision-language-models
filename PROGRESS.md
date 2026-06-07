@@ -43,15 +43,19 @@
   44.77 ETA10. OGA scored 58.61% accuracy / 56.71 ETA10, again supporting the
   paper's core claim under cache size 8, fixed `nu=0.05`, and zero target-label
   hyperparameter search.
+- Job `46092998-e2c` completed the EuroSAT CLIP ViT-B/32 supplementary backbone
+  experiment over 100 shuffled streams. Zero-shot CLIP scored 52.36% accuracy /
+  52.36 ETA10. OGA scored 51.27% accuracy / 48.98 ETA10. This is a valid
+  additional artifact and is kept in `scoring/scores.json`, but it is not a
+  positive second setting for the core claim because OGA underperformed the
+  reproduced zero-shot baseline on this backbone.
 
 ## Remaining
 
-- Run the prepared EuroSAT CLIP ViT-B/32 supplementary backbone experiment and
-  merge it into `scoring/scores.json`.
-- Higher milestones beyond that would require reproducing more paper axes, such
-  as the full 11-dataset table, custom prompt ensemble, few-shot atop
-  CoOp/TaskRes, or ablations for cache size, precision estimator, and batch
-  size.
+- Higher milestones would require reproducing more paper axes that produce a
+  second positive core-claim setting, such as more of the 11-dataset table,
+  custom prompt ensemble, few-shot atop CoOp/TaskRes, or ablations for cache
+  size, precision estimator, and batch size.
 
 ## Issues
 

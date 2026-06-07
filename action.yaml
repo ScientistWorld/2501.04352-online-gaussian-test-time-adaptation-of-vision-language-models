@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Core EuroSAT ViT-B/16 rerun succeeded. Submit the supplementary EuroSAT CLIP ViT-B/32 100-stream OGA experiment and merge its scores for core_claim_plus."
+notes: "Core EuroSAT ViT-B/16 reproduction is complete and validated. The supplementary ViT-B/32 run is included as a mixed expansion artifact, but it does not justify core_claim_plus."
