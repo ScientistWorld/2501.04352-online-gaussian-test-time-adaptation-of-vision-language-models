@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0.77 GB
-# Estimated disk usage after extraction: 0.90 GB
+# Estimated total download size: 0.94 GB
+# Estimated disk usage after extraction: 1.10 GB
 #
 # This script writes only to workspace-local paths so a fresh clone can
 # reproduce the environment without machine-specific caches.
@@ -29,6 +29,15 @@ if [ ! -e data/downloads/eurosat/EuroSAT.zip ]; then
 fi
 if [ ! -e data/downloads/eurosat/2750 ]; then
   unzip -q data/downloads/eurosat/EuroSAT.zip -d data/downloads/eurosat
+fi
+
+if [ ! -e data/downloads/cifar-10-python.tar.gz ]; then
+  wget -q -nc \
+    https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz \
+    -O data/downloads/cifar-10-python.tar.gz
+fi
+if [ ! -e data/downloads/cifar-10-batches-py ]; then
+  tar -xzf data/downloads/cifar-10-python.tar.gz -C data/downloads
 fi
 
 mkdir -p data/downloads/clip
