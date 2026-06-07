@@ -29,4 +29,9 @@ mkdir -p scoring
 INPUT="${1:-outputs/eurosat_otta/results.json}"
 OUTPUT="${2:-scoring/scores.json}"
 
-python -m eval.evaluate_otta --input "$INPUT" --output "$OUTPUT"
+MERGE_FLAG=()
+if [ "${MERGE_SCORES:-0}" = "1" ]; then
+  MERGE_FLAG=(--merge-existing)
+fi
+
+python -m eval.evaluate_otta --input "$INPUT" --output "$OUTPUT" "${MERGE_FLAG[@]}"

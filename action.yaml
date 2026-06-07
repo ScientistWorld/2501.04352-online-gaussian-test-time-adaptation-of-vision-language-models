@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Continuation audit patched early-stream Gaussian update fidelity. Rerun the EuroSAT CLIP ViT-B/16 OGA 100-stream experiment and regenerate scores."
+milestone: core_claim
+notes: "Core EuroSAT ViT-B/16 rerun succeeded. Submit the supplementary EuroSAT CLIP ViT-B/32 100-stream OGA experiment and merge its scores for core_claim_plus."

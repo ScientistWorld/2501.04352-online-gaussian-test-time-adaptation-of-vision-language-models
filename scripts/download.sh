@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0.43 GB
-# Estimated disk usage after extraction: 0.56 GB
+# Estimated total download size: 0.77 GB
+# Estimated disk usage after extraction: 0.90 GB
 #
 # This script writes only to workspace-local paths so a fresh clone can
 # reproduce the environment without machine-specific caches.
@@ -36,4 +36,9 @@ if [ ! -e data/downloads/clip/ViT-B-16.pt ]; then
   wget -q -nc \
     https://openaipublic.azureedge.net/clip/models/5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f/ViT-B-16.pt \
     -O data/downloads/clip/ViT-B-16.pt
+fi
+if [ ! -e data/downloads/clip/ViT-B-32.pt ]; then
+  wget -q -nc \
+    https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt \
+    -O data/downloads/clip/ViT-B-32.pt
 fi

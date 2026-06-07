@@ -2,7 +2,7 @@
   "experiments": {
     "eurosat_otta_vit_b16": {
       "description": "EuroSAT online test-time adaptation with CLIP ViT-B/16 and the paper's standard EuroSAT prompt. Reference values are from the paper's Table 1 standard-prompt EuroSAT setting.",
-      "weight": 1.0,
+      "weight": 0.65,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 1.0},
@@ -22,6 +22,31 @@
           "type": "proposed",
           "accuracy": 64.5,
           "eta10": 63.2,
+          "cache_size_per_class": 8,
+          "hyperparameter_search_runs": 0
+        }
+      }
+    },
+    "eurosat_otta_vit_b32": {
+      "description": "EuroSAT online test-time adaptation with CLIP ViT-B/32 and the paper's standard EuroSAT prompt. Reference values are from the paper's supplementary Table 8a.",
+      "weight": 0.35,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "eta10": {"higher_is_better": true, "coefficient": 0.6},
+        "cache_size_per_class": {"higher_is_better": false, "coefficient": -0.05},
+        "hyperparameter_search_runs": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "zero_shot": {
+          "type": "baseline",
+          "accuracy": 45.38,
+          "cache_size_per_class": 0,
+          "hyperparameter_search_runs": 0
+        },
+        "oga": {
+          "type": "proposed",
+          "accuracy": 49.3,
           "cache_size_per_class": 8,
           "hyperparameter_search_runs": 0
         }

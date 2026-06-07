@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -34,7 +34,14 @@
   target-label hyperparameter search setting.
 - `python validate.py --compare` passed after scoring.
 
+### [2026-06-07 07:00] - core_claim
+- Continuation job `1fa1b72e-6d7` reran the EuroSAT CLIP ViT-B/16 core
+  experiment after the Gaussian update fidelity patch.
+- OGA scored 58.61% accuracy / 56.71 ETA10 versus 44.77% zero-shot under the
+  same fixed-cache, no-label-search constraints.
+- `python validate.py --compare` passed after scoring.
+
 ## Stop Justification
-- Continuation audit reset the milestone to `none` and identified early-stream
-  Gaussian update deviations from the paper text. A corrected implementation
-  has been prepared and must be rerun before restoring `core_claim`.
+- Core claim restored after rerunning the corrected implementation. A follow-up
+  CLIP ViT-B/32 job is being submitted to test the same claim on an additional
+  backbone.

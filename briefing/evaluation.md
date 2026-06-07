@@ -2,7 +2,8 @@
 
 The evaluator reads a method artifact, by default
 `outputs/eurosat_otta/results.json`, and writes `scoring/scores.json`. It does
-not import or run code from `method/`.
+not import or run code from `method/`. Set `MERGE_SCORES=1` when adding another
+artifact to preserve previously scored experiments.
 
 Metrics:
 
@@ -20,5 +21,6 @@ The standard command is:
 bash scripts/evaluate.sh outputs/eurosat_otta/results.json
 ```
 
-The experiment key is `eurosat_otta_vit_b16`. Reference values are the paper's
-reported EuroSAT standard-prompt CLIP ViT-B/16 numbers.
+The core experiment key is `eurosat_otta_vit_b16`. The expansion experiment key
+is `eurosat_otta_vit_b32`. Reference values are the paper's reported EuroSAT
+standard-prompt CLIP ViT-B/16 result and supplementary CLIP ViT-B/32 result.

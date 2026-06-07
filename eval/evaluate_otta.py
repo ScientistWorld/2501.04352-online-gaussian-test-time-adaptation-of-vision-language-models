@@ -9,6 +9,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default="outputs/cifar10_otta/results.json")
     parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument(
+        "--merge-existing",
+        action="store_true",
+        help="Preserve other experiments already present in the output file.",
+    )
     args = parser.parse_args()
 
     with Path(args.input).open() as f:
@@ -23,14 +28,15 @@ def main() -> None:
             "hyperparameter_search_runs": 0.0,
         }
 
-    scores = {
-        "experiments": {
-            artifact["experiment"]: {
-                "results": results,
-            }
-        }
-    }
+    scores = {"experiments": {}}
     output = Path(args.output)
+    if args.merge_existing and output.exists():
+        with output.open() as f:
+            existing = json.load(f)
+        if isinstance(existing, dict) and isinstance(existing.get("experiments"), dict):
+            scores["experiments"].update(existing["experiments"])
+
+    scores["experiments"][artifact["experiment"]] = {"results": results}
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w") as f:
         json.dump(scores, f, indent=2)

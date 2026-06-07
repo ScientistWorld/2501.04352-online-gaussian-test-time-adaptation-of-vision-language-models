@@ -22,6 +22,11 @@ PROMPTS = {
 }
 
 
+def experiment_slug(dataset: str, clip_arch: str) -> str:
+    arch = clip_arch.lower().replace("/", "").replace("-", "_")
+    return f"{dataset}_otta_{arch}"
+
+
 def _device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -184,13 +189,9 @@ def main() -> None:
     if args.data_root is None:
         args.data_root = "data/downloads/eurosat" if args.dataset == "eurosat" else "data/downloads/cifar-10-batches-py"
     if args.feature_cache is None:
-        args.feature_cache = (
-            "checkpoints/features/eurosat_clip_vit_b16.npz"
-            if args.dataset == "eurosat"
-            else "checkpoints/features/cifar10_clip_vit_b32.npz"
-        )
+        args.feature_cache = f"checkpoints/features/{args.dataset}_clip_{args.clip_arch.lower().replace('/', '').replace('-', '_')}.npz"
     if args.output is None:
-        args.output = "outputs/eurosat_otta/results.json" if args.dataset == "eurosat" else "outputs/cifar10_otta/results.json"
+        args.output = f"outputs/{experiment_slug(args.dataset, args.clip_arch)}/results.json"
 
     device = _device()
     _, _, _, dataset_name, prompt = load_dataset(args)
@@ -199,7 +200,7 @@ def main() -> None:
     labels = labels.to(device)
     text_features = text_features.to(device)
     results = {
-        "experiment": "eurosat_otta_vit_b16" if args.dataset == "eurosat" else "cifar10_otta_vit_b32",
+        "experiment": experiment_slug(args.dataset, args.clip_arch),
         "dataset": dataset_name,
         "clip_arch": args.clip_arch,
         "prompt": prompt,
