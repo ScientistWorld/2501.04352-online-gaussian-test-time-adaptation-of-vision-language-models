@@ -83,6 +83,11 @@
   visual feature for that pseudo-class has been cached. This is stricter than
   the official code-release initialization from text prototypes, but closer to
   the paper text that defines centroids as means of cached visual samples.
+- The Bayes-Ridge precision estimator now follows the paper's Eq. 10 form more
+  directly, using `n * Sigma + tr(Sigma) I` under the `< 4d` cached-sample
+  condition. A regeneration job is pending because this changes OGA outputs.
+- `scripts/run.sh` now runs the reproduction before scoring, so a submitted job
+  refreshes active artifacts rather than only rescoring pre-existing outputs.
 
 ## Remaining
 
@@ -109,6 +114,9 @@
   written. The existing 100-stream inherited artifacts remain useful historical
   context, but the final active scores are the validated current-code
   50-stream artifacts.
+- The saved `scoring/scores.json` includes `worst_run_accuracy` constraint
+  metrics, but its OGA values predate the latest Eq. 10 precision patch until
+  the pending regeneration job completes.
 
 ## Deviations from Paper
 

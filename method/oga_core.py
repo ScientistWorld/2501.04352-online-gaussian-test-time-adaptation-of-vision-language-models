@@ -93,11 +93,11 @@ class OnlineGaussianAdapter(torch.nn.Module):
         self.covariance.copy_(covariance)
 
         use_ridge = self.precision == "ridge" or (
-            self.precision == "ridge_moore_penrose" and n <= 4 * self.dim
+            self.precision == "ridge_moore_penrose" and n < 4 * self.dim
         )
         if use_ridge:
             trace = torch.trace(covariance)
-            ridge_target = (n - 1) * covariance + trace * torch.eye(self.dim, device=covariance.device)
+            ridge_target = n * covariance + trace * torch.eye(self.dim, device=covariance.device)
             precision = self.dim * torch.linalg.pinv(ridge_target.float())
         else:
             precision = torch.linalg.pinv(covariance.float())

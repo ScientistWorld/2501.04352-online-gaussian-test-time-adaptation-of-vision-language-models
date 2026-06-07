@@ -25,6 +25,11 @@
 - Cancelled it after 26/100 streams because the projected runtime exceeded the scheduler cap and no complete artifact had been written.
 - Kept the validated 50-stream standard and custom-prompt artifacts as the final active scores.
 
+### [2026-06-07 10:21] - core_claim_plus
+- Tightened the Bayes-Ridge precision estimator to match Eq. 10 more directly, using `n * Sigma + tr(Sigma) I` and the paper's `< 4d` ridge condition.
+- Updated `scripts/run.sh` so submitted jobs regenerate the EuroSAT ViT-B/16 standard and custom-prompt artifacts before scoring.
+- Submitted a one-GPU regeneration job because this precision patch changes method outputs; the existing 50-stream scores remain the latest completed support until that job finishes.
+
 ### [2026-06-07 08:34] - method_runs
 - Tightened the OGA implementation to avoid assigning Gaussian likelihoods to classes with no cached visual samples, matching the paper text more strictly.
 - Updated the default run count to the paper's 100-stream protocol.

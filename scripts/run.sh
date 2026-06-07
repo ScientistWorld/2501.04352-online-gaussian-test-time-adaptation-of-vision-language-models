@@ -13,5 +13,7 @@ set -e
 
 cd /home/user
 
+export OGA_RUNS="${OGA_RUNS:-50}"
+bash scripts/reproduce.sh
 bash scripts/evaluate_train.sh outputs scoring/scores_train.json
 bash scripts/evaluate_test.sh outputs scoring/scores_test.json

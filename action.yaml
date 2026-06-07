@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Added a real CIFAR-10 fetch to scripts/download.sh and verified public dataset/model URLs plus packaging validation."
+notes: "Regenerate EuroSAT ViT-B/16 standard and custom-prompt OGA artifacts after the Eq. 10 Bayes-Ridge precision fix, then refresh canonical and train/test scores."

@@ -21,9 +21,15 @@ def main() -> None:
 
     results = {}
     for method_name, metrics in artifact["methods"].items():
+        per_run_accuracy = metrics.get("per_run_accuracy")
+        if isinstance(per_run_accuracy, list) and per_run_accuracy:
+            worst_run_accuracy = 100.0 * min(float(value) for value in per_run_accuracy)
+        else:
+            worst_run_accuracy = 100.0 * float(metrics["accuracy"])
         results[method_name] = {
             "accuracy": 100.0 * float(metrics["accuracy"]),
             "eta10": 100.0 * float(metrics["eta10"]),
+            "worst_run_accuracy": worst_run_accuracy,
             "cache_size_per_class": float(artifact["cache_size"] if method_name == "oga" else 0),
             "hyperparameter_search_runs": 0.0,
         }
