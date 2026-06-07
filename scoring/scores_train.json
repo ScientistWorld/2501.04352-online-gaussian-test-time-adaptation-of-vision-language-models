@@ -3,9 +3,9 @@
     "eurosat_otta_vit_b16": {
       "results": {
         "oga": {
-          "accuracy": 59.066665410995476,
-          "eta10": 57.30493664741516,
-          "worst_run_accuracy": 56.18888735771179,
+          "accuracy": 59.064146757125854,
+          "eta10": 57.30740427970886,
+          "worst_run_accuracy": 56.192588806152344,
           "cache_size_per_class": 8.0,
           "hyperparameter_search_runs": 0.0
         },
@@ -31,9 +31,9 @@
     "eurosat_otta_vit_b16_custom_prompts": {
       "results": {
         "oga": {
-          "accuracy": 54.406962156295776,
-          "eta10": 52.93456713358561,
-          "worst_run_accuracy": 52.81111001968384,
+          "accuracy": 54.417925119400024,
+          "eta10": 52.95308629671732,
+          "worst_run_accuracy": 52.82962918281555,
           "cache_size_per_class": 8.0,
           "hyperparameter_search_runs": 0.0
         },

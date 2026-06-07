@@ -10,9 +10,9 @@
           "hyperparameter_search_runs": 0.0
         },
         "oga": {
-          "accuracy": 59.00422132015228,
-          "eta10": 57.29259133338929,
-          "worst_run_accuracy": 56.18888735771179,
+          "accuracy": 59.002517104148865,
+          "eta10": 57.299256324768066,
+          "worst_run_accuracy": 56.192588806152344,
           "cache_size_per_class": 8.0,
           "hyperparameter_search_runs": 0.0
         }
@@ -28,9 +28,9 @@
           "hyperparameter_search_runs": 0.0
         },
         "oga": {
-          "accuracy": 54.4894061088562,
-          "eta10": 53.06444287300109,
-          "worst_run_accuracy": 52.81111001968384,
+          "accuracy": 54.49785065650939,
+          "eta10": 53.079259395599365,
+          "worst_run_accuracy": 52.82962918281555,
           "cache_size_per_class": 8.0,
           "hyperparameter_search_runs": 0.0
         }
