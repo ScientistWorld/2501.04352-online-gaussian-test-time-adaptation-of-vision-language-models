@@ -48,4 +48,4 @@
 - Packaged reusable evaluation via `scripts/evaluate.sh`; `python validate.py --compare` passes.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`: the current-code OGA implementation supports the core online adaptation claim on EuroSAT ViT-B/16 and an additional custom-prompt setting, under bounded-cache and no-target-label hyperparameter-search constraints.
+- Completed at milestone `core_claim_plus`.
