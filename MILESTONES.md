@@ -30,6 +30,12 @@
 - Updated `scripts/run.sh` so submitted jobs regenerate the EuroSAT ViT-B/16 standard and custom-prompt artifacts before scoring.
 - Submitted a one-GPU regeneration job because this precision patch changes method outputs; the existing 50-stream scores remain the latest completed support until that job finishes.
 
+### [2026-06-07 10:40] - core_claim_plus
+- Job `8065b9d6-fc7` completed the final current-code regeneration after the Eq. 10 precision patch.
+- Standard EuroSAT ViT-B/16 over 50 streams: zero-shot 44.77% accuracy / 44.77 ETA10 / 44.77 worst-run accuracy; OGA 59.00% accuracy / 57.30 ETA10 / 56.19 worst-run accuracy.
+- Custom-prompt EuroSAT ViT-B/16 over 50 streams: zero-shot 48.47% accuracy / 48.47 ETA10 / 48.47 worst-run accuracy; OGA 54.50% accuracy / 53.08 ETA10 / 52.83 worst-run accuracy.
+- `python validate.py --compare` passed for canonical, train, and test scores; final verification marks the workspace ready for gym use at `core_claim_plus`.
+
 ### [2026-06-07 08:34] - method_runs
 - Tightened the OGA implementation to avoid assigning Gaussian likelihoods to classes with no cached visual samples, matching the paper text more strictly.
 - Updated the default run count to the paper's 100-stream protocol.
@@ -42,4 +48,4 @@
 - Packaged reusable evaluation via `scripts/evaluate.sh`; `python validate.py --compare` passes.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim_plus`: the current-code OGA implementation supports the core online adaptation claim on EuroSAT ViT-B/16 and an additional custom-prompt setting, under bounded-cache and no-target-label hyperparameter-search constraints.

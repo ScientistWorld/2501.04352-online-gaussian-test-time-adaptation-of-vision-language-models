@@ -85,9 +85,17 @@
   the paper text that defines centroids as means of cached visual samples.
 - The Bayes-Ridge precision estimator now follows the paper's Eq. 10 form more
   directly, using `n * Sigma + tr(Sigma) I` under the `< 4d` cached-sample
-  condition. A regeneration job is pending because this changes OGA outputs.
+  condition. Job `8065b9d6-fc7` regenerated the active scores after this patch.
 - `scripts/run.sh` now runs the reproduction before scoring, so a submitted job
   refreshes active artifacts rather than only rescoring pre-existing outputs.
+- Job `8065b9d6-fc7` completed both active ViT-B/16 targets with the current
+  Eq. 10 precision implementation over 50 shuffled streams. Standard prompt:
+  zero-shot 44.77% accuracy / 44.77 ETA10 / 44.77 worst-run accuracy, OGA
+  59.00% accuracy / 57.30 ETA10 / 56.19 worst-run accuracy. Custom prompt
+  ensemble: zero-shot 48.47% accuracy / 48.47 ETA10 / 48.47 worst-run accuracy,
+  OGA 54.50% accuracy / 53.08 ETA10 / 52.83 worst-run accuracy.
+- Final verification regenerated canonical, train, and test scores from the
+  current code; `python validate.py --compare` passes.
 
 ## Remaining
 
@@ -114,9 +122,8 @@
   written. The existing 100-stream inherited artifacts remain useful historical
   context, but the final active scores are the validated current-code
   50-stream artifacts.
-- The saved `scoring/scores.json` includes `worst_run_accuracy` constraint
-  metrics, but its OGA values predate the latest Eq. 10 precision patch until
-  the pending regeneration job completes.
+- Final active scores include `worst_run_accuracy` constraint metrics and were
+  regenerated after the latest Eq. 10 precision patch.
 
 ## Deviations from Paper
 
