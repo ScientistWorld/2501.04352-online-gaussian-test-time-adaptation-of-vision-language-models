@@ -9,6 +9,7 @@ from typing import Any
 
 SLICE = "train"
 SLICE_OFFSET = 0
+SCALAR_OK_METHODS = {"zero_shot", "zero-shot", "baseline"}
 
 
 def discover_artifacts(input_path: str) -> list[Path]:
@@ -21,14 +22,26 @@ def discover_artifacts(input_path: str) -> list[Path]:
     return [match for match in matches if match.is_file()]
 
 
-def selected_runs(metrics: dict[str, Any]) -> list[float]:
+def selected_runs(method_name: str, metrics: dict[str, Any], path: Path) -> list[float]:
     runs = metrics.get("per_run_accuracy")
     if isinstance(runs, list) and runs:
-        selected = [float(value) for index, value in enumerate(runs) if index % 2 == SLICE_OFFSET]
+        values = [float(value) for value in runs]
+        if not all(math.isfinite(value) for value in values):
+            raise ValueError(f"{path}: per_run_accuracy for {method_name} contains a non-finite value")
+        if len(values) < 2 and method_name not in SCALAR_OK_METHODS:
+            raise ValueError(
+                f"{path}: {method_name} must report at least two per-run accuracies for train/test splitting"
+            )
+        selected = [value for index, value in enumerate(values) if index % 2 == SLICE_OFFSET]
         return selected or [float(runs[0])]
-    if "accuracy" not in metrics:
-        raise KeyError("method metrics must contain either per_run_accuracy or accuracy")
-    return [float(metrics["accuracy"])]
+    if method_name in SCALAR_OK_METHODS and "accuracy" in metrics:
+        value = float(metrics["accuracy"])
+        if not math.isfinite(value):
+            raise ValueError(f"{path}: scalar accuracy for {method_name} is non-finite")
+        return [value]
+    raise KeyError(
+        f"{path}: {method_name} must contain per_run_accuracy; scalar accuracy is only accepted for zero-shot baselines"
+    )
 
 
 def eta10(values: list[float]) -> float:
@@ -36,6 +49,12 @@ def eta10(values: list[float]) -> float:
         raise ValueError("eta10 requires at least one accuracy value")
     tail_count = max(1, math.ceil(0.1 * len(values)))
     return sum(sorted(values)[:tail_count]) / tail_count
+
+
+def worst_run_accuracy(values: list[float]) -> float:
+    if not values:
+        raise ValueError("worst_run_accuracy requires at least one accuracy value")
+    return min(values)
 
 
 def cache_size_for(method_name: str, method_metrics: dict[str, Any], artifact: dict[str, Any]) -> float:
@@ -67,10 +86,11 @@ def score_artifact(path: Path) -> tuple[str, dict[str, Any]]:
     for method_name, method_metrics in sorted(artifact["methods"].items()):
         if not isinstance(method_metrics, dict):
             raise TypeError(f"{path}: metrics for {method_name} must be a JSON object")
-        values = selected_runs(method_metrics)
+        values = selected_runs(method_name, method_metrics, path)
         results[method_name] = {
             "accuracy": 100.0 * (sum(values) / len(values)),
             "eta10": 100.0 * eta10(values),
+            "worst_run_accuracy": 100.0 * worst_run_accuracy(values),
             "cache_size_per_class": cache_size_for(method_name, method_metrics, artifact),
             "hyperparameter_search_runs": hyperparameter_runs(method_metrics, artifact),
         }
@@ -80,6 +100,7 @@ def score_artifact(path: Path) -> tuple[str, dict[str, Any]]:
         "metadata": {
             "slice": SLICE,
             "split_rule": "even-indexed stream-order runs from per_run_accuracy",
+            "scalar_accuracy_allowed_only_for": sorted(SCALAR_OK_METHODS),
             "source_artifact": str(path),
         },
     }

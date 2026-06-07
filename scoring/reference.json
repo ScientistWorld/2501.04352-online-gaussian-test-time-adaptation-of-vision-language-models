@@ -5,10 +5,31 @@
       "weight": 0.5,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "eta10": {"higher_is_better": true, "coefficient": 0.6},
-        "cache_size_per_class": {"higher_is_better": false, "coefficient": -0.05},
-        "hyperparameter_search_runs": {"higher_is_better": false, "coefficient": -0.2}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean stream accuracy on the slice."
+        },
+        "eta10": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Average accuracy over the worst tenth of evaluated stream orders."
+        },
+        "worst_run_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Lowest single-stream accuracy in the slice, catching catastrophic stream-order failures."
+        },
+        "cache_size_per_class": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Maximum retained unlabeled examples per class, penalizing memory-heavy adaptation."
+        },
+        "hyperparameter_search_runs": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Number of label-informed target-validation search runs, penalizing methods that tune on the scored domain."
+        }
       },
       "results": {
         "zero_shot": {
@@ -32,10 +53,31 @@
       "weight": 0.2,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "eta10": {"higher_is_better": true, "coefficient": 0.6},
-        "cache_size_per_class": {"higher_is_better": false, "coefficient": -0.05},
-        "hyperparameter_search_runs": {"higher_is_better": false, "coefficient": -0.2}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean stream accuracy on the slice."
+        },
+        "eta10": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Average accuracy over the worst tenth of evaluated stream orders."
+        },
+        "worst_run_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Lowest single-stream accuracy in the slice, catching catastrophic stream-order failures."
+        },
+        "cache_size_per_class": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Maximum retained unlabeled examples per class, penalizing memory-heavy adaptation."
+        },
+        "hyperparameter_search_runs": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Number of label-informed target-validation search runs, penalizing methods that tune on the scored domain."
+        }
       },
       "results": {
         "zero_shot": {
@@ -57,10 +99,31 @@
       "weight": 0.3,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "eta10": {"higher_is_better": true, "coefficient": 0.6},
-        "cache_size_per_class": {"higher_is_better": false, "coefficient": -0.05},
-        "hyperparameter_search_runs": {"higher_is_better": false, "coefficient": -0.2}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean stream accuracy on the slice."
+        },
+        "eta10": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Average accuracy over the worst tenth of evaluated stream orders."
+        },
+        "worst_run_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Lowest single-stream accuracy in the slice, catching catastrophic stream-order failures."
+        },
+        "cache_size_per_class": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Maximum retained unlabeled examples per class, penalizing memory-heavy adaptation."
+        },
+        "hyperparameter_search_runs": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Number of label-informed target-validation search runs, penalizing methods that tune on the scored domain."
+        }
       },
       "results": {
         "zero_shot": {
