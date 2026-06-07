@@ -1,0 +1,88 @@
+{
+  "experiments": {
+    "eurosat_otta_vit_b16": {
+      "results": {
+        "oga": {
+          "accuracy": 58.941777229309075,
+          "eta10": 57.50987529754639,
+          "worst_run_accuracy": 57.414811849594116,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "zero_shot": {
+          "accuracy": 44.77036893367767,
+          "eta10": 44.77036893367767,
+          "worst_run_accuracy": 44.77036893367767,
+          "cache_size_per_class": 0.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "split_rule": "odd-indexed stream-order runs from per_run_accuracy",
+        "scalar_accuracy_allowed_only_for": [
+          "baseline",
+          "zero-shot",
+          "zero_shot"
+        ],
+        "source_artifact": "outputs/eurosat_otta/results.json"
+      }
+    },
+    "eurosat_otta_vit_b16_custom_prompts": {
+      "results": {
+        "oga": {
+          "accuracy": 54.571850061416626,
+          "eta10": 53.398762146631874,
+          "worst_run_accuracy": 53.17777395248413,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "zero_shot": {
+          "accuracy": 48.47407341003418,
+          "eta10": 48.47407341003418,
+          "worst_run_accuracy": 48.47407341003418,
+          "cache_size_per_class": 0.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "split_rule": "odd-indexed stream-order runs from per_run_accuracy",
+        "scalar_accuracy_allowed_only_for": [
+          "baseline",
+          "zero-shot",
+          "zero_shot"
+        ],
+        "source_artifact": "outputs/eurosat_otta_vit_b16_custom_prompts/results.json"
+      }
+    },
+    "eurosat_otta_vit_b32": {
+      "results": {
+        "oga": {
+          "accuracy": 51.182739675045006,
+          "eta10": 49.042962193489075,
+          "worst_run_accuracy": 48.7074077129364,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "zero_shot": {
+          "accuracy": 52.35555171966553,
+          "eta10": 52.35555171966553,
+          "worst_run_accuracy": 52.35555171966553,
+          "cache_size_per_class": 0.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "split_rule": "odd-indexed stream-order runs from per_run_accuracy",
+        "scalar_accuracy_allowed_only_for": [
+          "baseline",
+          "zero-shot",
+          "zero_shot"
+        ],
+        "source_artifact": "outputs/eurosat_otta_vit_b32/results.json"
+      }
+    }
+  }
+}
