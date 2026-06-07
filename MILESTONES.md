@@ -26,5 +26,13 @@
 - OGA improved accuracy from 44.77% to 58.57% and ETA10 from 44.77 to 56.79
   while using cache size 8 and zero target-label hyperparameter search.
 
+### [2026-06-07 06:12] - core_claim
+- Job `e6a34458-7cb` completed the paper-matched EuroSAT core experiment with
+  100 shuffled online streams.
+- OGA improved accuracy from 44.77% to 58.60% and ETA10 from 44.77 to 56.70
+  under the fixed cache size 8, batch size 32, fixed `nu=0.05`, and no
+  target-label hyperparameter search setting.
+- `python validate.py --compare` passed after scoring.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

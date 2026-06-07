@@ -23,14 +23,19 @@
   58.57% accuracy / 56.79 ETA10 with cache size 8 and zero hyperparameter
   search runs. This supports the paper's core claim that OGA improves zero-shot
   online test-time classification under the fixed-cache, no-label setting.
+- Job `e6a34458-7cb` reran the same EuroSAT setting over the paper's 100
+  shuffled streams. Zero-shot CLIP scored 44.77% accuracy / 44.77 ETA10. OGA
+  scored 58.60% accuracy / 56.70 ETA10 with standard deviation 1.06 points.
+  The reproduced OGA result is below the paper's 64.5% EuroSAT number but
+  clearly supports the core claim: the paper's actual online Gaussian MAP
+  adaptation improves the fixed zero-shot CLIP classifier without target-label
+  hyperparameter search.
 
 ## Remaining
 
-- Run the same EuroSAT experiment with the paper's 100 stream count to reduce
-  variance and make the packaged `scripts/reproduce.sh` closer to the reported
-  protocol.
-- If the 100-stream job fails or shows a regression, diagnose and fix before
-  wrapping up.
+- Higher milestones would require reproducing more paper axes, such as the
+  full 11-dataset table, custom prompt ensemble, few-shot atop CoOp/TaskRes, or
+  ablations for cache size, precision estimator, and batch size.
 
 ## Issues
 
@@ -43,7 +48,7 @@
 
 ## Deviations from Paper
 
-- Paper: EuroSAT results are averaged over 100 shuffled streams. Completed
-  smoke result: 10 streams. Next job: 100 streams. The dataset, CLIP backbone,
-  prompt, cache size, batch size, fixed `nu`, and OGA algorithmic steps match
-  the paper's EuroSAT setting.
+- Only the EuroSAT standard-prompt slice of the paper's 11-dataset evaluation
+  is reproduced. The dataset, CLIP backbone, prompt, cache size, batch size,
+  fixed `nu`, 100-stream protocol, and OGA algorithmic steps match the paper's
+  EuroSAT setting.
