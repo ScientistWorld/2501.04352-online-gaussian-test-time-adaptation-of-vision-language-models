@@ -15,7 +15,7 @@ This workspace targets `core_claim_plus` for "Online Gaussian Test-Time Adaptati
 ## Run it
 
 ```bash
-pip install git+https://github.com/zlab-princeton/scientist_world_cli
+pip install sciworld
 sw research 2501.04352 --mode innovate --agent claude-code
 sw evaluate 2501.04352
 ```
