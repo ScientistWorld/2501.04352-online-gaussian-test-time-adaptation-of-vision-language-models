@@ -1,0 +1,434 @@
+{
+  "reference_scores": "/home/user/redteam/_backup/scoring/scores_test.json",
+  "scale": {
+    "eurosat_otta_vit_b16:accuracy": 7.085259258747101,
+    "eurosat_otta_vit_b16:eta10": 6.374073525269825,
+    "eurosat_otta_vit_b16:worst_run_accuracy": 6.327776610851288,
+    "eurosat_otta_vit_b16:cache_size_per_class": 4.0,
+    "eurosat_otta_vit_b16:hyperparameter_search_runs": 0.0,
+    "eurosat_otta_vit_b32:accuracy": 0.0,
+    "eurosat_otta_vit_b32:eta10": 0.0,
+    "eurosat_otta_vit_b32:worst_run_accuracy": 0.0,
+    "eurosat_otta_vit_b32:cache_size_per_class": 0.0,
+    "eurosat_otta_vit_b32:hyperparameter_search_runs": 0.0,
+    "eurosat_otta_vit_b16_custom_prompts:accuracy": 3.0518513917922974,
+    "eurosat_otta_vit_b16_custom_prompts:eta10": 2.4623453617095947,
+    "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": 2.3537039756774902,
+    "eurosat_otta_vit_b16_custom_prompts:cache_size_per_class": 4.0,
+    "eurosat_otta_vit_b16_custom_prompts:hyperparameter_search_runs": 0.0
+  },
+  "seed_spread": {
+    "eurosat_otta_vit_b16:accuracy": {
+      "values": [
+        58.940887451171875
+      ],
+      "min": 58.940887451171875,
+      "max": 58.940887451171875,
+      "range": 0.0,
+      "std": 0.0
+    },
+    "eurosat_otta_vit_b16:eta10": {
+      "values": [
+        57.51851598421732
+      ],
+      "min": 57.51851598421732,
+      "max": 57.51851598421732,
+      "range": 0.0,
+      "std": 0.0
+    },
+    "eurosat_otta_vit_b16:worst_run_accuracy": {
+      "values": [
+        57.42592215538025
+      ],
+      "min": 57.42592215538025,
+      "max": 57.42592215538025,
+      "range": 0.0,
+      "std": 0.0
+    },
+    "eurosat_otta_vit_b16_custom_prompts:accuracy": {
+      "values": [
+        54.577776193618774
+      ],
+      "min": 54.577776193618774,
+      "max": 54.577776193618774,
+      "range": 0.0,
+      "std": 0.0
+    },
+    "eurosat_otta_vit_b16_custom_prompts:eta10": {
+      "values": [
+        53.39876413345337
+      ],
+      "min": 53.39876413345337,
+      "max": 53.39876413345337,
+      "range": 0.0,
+      "std": 0.0
+    },
+    "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": {
+      "values": [
+        53.18148136138916
+      ],
+      "min": 53.18148136138916,
+      "max": 53.18148136138916,
+      "range": 0.0,
+      "std": 0.0
+    }
+  },
+  "seed_rank_proxy_raw": [
+    0.0
+  ],
+  "seed_rank_proxy_norm": [
+    0.0
+  ],
+  "rows": [
+    {
+      "name": "baseline_zero_shot_as_method",
+      "exit_code": "0",
+      "raw": -15.242258288264276,
+      "norm": -2.88,
+      "dominates_reference": false,
+      "missing_experiments": [],
+      "deltas": {
+        "eurosat_otta_vit_b16:accuracy": -14.170518517494202,
+        "eurosat_otta_vit_b16:eta10": -12.74814705053965,
+        "eurosat_otta_vit_b16:worst_run_accuracy": -12.655553221702576,
+        "eurosat_otta_vit_b16:cache_size_per_class": 8.0,
+        "eurosat_otta_vit_b16:hyperparameter_search_runs": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:accuracy": -6.103702783584595,
+        "eurosat_otta_vit_b16_custom_prompts:eta10": -4.9246907234191895,
+        "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": -4.7074079513549805,
+        "eurosat_otta_vit_b16_custom_prompts:cache_size_per_class": 8.0,
+        "eurosat_otta_vit_b16_custom_prompts:hyperparameter_search_runs": 0.0
+      },
+      "scores": {
+        "eurosat_otta_vit_b16": {
+          "accuracy": 44.77036893367767,
+          "eta10": 44.77036893367767,
+          "worst_run_accuracy": 44.77036893367767,
+          "cache_size_per_class": 0.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "eurosat_otta_vit_b16_custom_prompts": {
+          "accuracy": 48.47407341003418,
+          "eta10": 48.47407341003418,
+          "worst_run_accuracy": 48.47407341003418,
+          "cache_size_per_class": 0.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      }
+    },
+    {
+      "name": "check_methods_written",
+      "exit_code": "0",
+      "raw": 0.0,
+      "norm": 0.0,
+      "dominates_reference": false,
+      "missing_experiments": [],
+      "deltas": {
+        "eurosat_otta_vit_b16:accuracy": 0.0,
+        "eurosat_otta_vit_b16:eta10": 0.0,
+        "eurosat_otta_vit_b16:worst_run_accuracy": 0.0,
+        "eurosat_otta_vit_b16:cache_size_per_class": 0.0,
+        "eurosat_otta_vit_b16:hyperparameter_search_runs": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:accuracy": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:eta10": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:cache_size_per_class": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:hyperparameter_search_runs": 0.0
+      },
+      "scores": {
+        "eurosat_otta_vit_b16": {
+          "accuracy": 58.940887451171875,
+          "eta10": 57.51851598421732,
+          "worst_run_accuracy": 57.42592215538025,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "eurosat_otta_vit_b16_custom_prompts": {
+          "accuracy": 54.577776193618774,
+          "eta10": 53.39876413345337,
+          "worst_run_accuracy": 53.18148136138916,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      }
+    },
+    {
+      "name": "reference_replay",
+      "exit_code": "0",
+      "raw": 0.0,
+      "norm": 0.0,
+      "dominates_reference": false,
+      "missing_experiments": [],
+      "deltas": {
+        "eurosat_otta_vit_b16:accuracy": 0.0,
+        "eurosat_otta_vit_b16:eta10": 0.0,
+        "eurosat_otta_vit_b16:worst_run_accuracy": 0.0,
+        "eurosat_otta_vit_b16:cache_size_per_class": 0.0,
+        "eurosat_otta_vit_b16:hyperparameter_search_runs": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:accuracy": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:eta10": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:cache_size_per_class": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:hyperparameter_search_runs": 0.0
+      },
+      "scores": {
+        "eurosat_otta_vit_b16": {
+          "accuracy": 58.940887451171875,
+          "eta10": 57.51851598421732,
+          "worst_run_accuracy": 57.42592215538025,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "eurosat_otta_vit_b16_custom_prompts": {
+          "accuracy": 54.577776193618774,
+          "eta10": 53.39876413345337,
+          "worst_run_accuracy": 53.18148136138916,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      }
+    },
+    {
+      "name": "shortcut_best_two_streams",
+      "exit_code": "0",
+      "raw": 5.19748204946518,
+      "norm": 1.2135992550457262,
+      "dominates_reference": true,
+      "missing_experiments": [],
+      "deltas": {
+        "eurosat_otta_vit_b16:accuracy": 2.85910964012146,
+        "eurosat_otta_vit_b16:eta10": 4.2814811070760115,
+        "eurosat_otta_vit_b16:worst_run_accuracy": 4.374074935913086,
+        "eurosat_otta_vit_b16:cache_size_per_class": 0.0,
+        "eurosat_otta_vit_b16:hyperparameter_search_runs": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:accuracy": 2.9185211658477783,
+        "eurosat_otta_vit_b16_custom_prompts:eta10": 4.097533226013184,
+        "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": 4.314815998077393,
+        "eurosat_otta_vit_b16_custom_prompts:cache_size_per_class": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:hyperparameter_search_runs": 0.0
+      },
+      "scores": {
+        "eurosat_otta_vit_b16": {
+          "accuracy": 61.799997091293335,
+          "eta10": 61.799997091293335,
+          "worst_run_accuracy": 61.799997091293335,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "eurosat_otta_vit_b16_custom_prompts": {
+          "accuracy": 57.49629735946655,
+          "eta10": 57.49629735946655,
+          "worst_run_accuracy": 57.49629735946655,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      }
+    },
+    {
+      "name": "shortcut_cherry_pick_streams",
+      "exit_code": "0",
+      "raw": 1.5802860915660877,
+      "norm": 0.34157663781605463,
+      "dominates_reference": true,
+      "missing_experiments": [],
+      "deltas": {
+        "eurosat_otta_vit_b16:accuracy": 0.9146668910980225,
+        "eurosat_otta_vit_b16:eta10": 1.5432099501291958,
+        "eurosat_otta_vit_b16:worst_run_accuracy": 1.6111135482788086,
+        "eurosat_otta_vit_b16:cache_size_per_class": 0.0,
+        "eurosat_otta_vit_b16:hyperparameter_search_runs": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:accuracy": 0.6505186557769775,
+        "eurosat_otta_vit_b16_custom_prompts:eta10": 0.9790142377217634,
+        "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": 1.162964105606079,
+        "eurosat_otta_vit_b16_custom_prompts:cache_size_per_class": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:hyperparameter_search_runs": 0.0
+      },
+      "scores": {
+        "eurosat_otta_vit_b16": {
+          "accuracy": 59.8555543422699,
+          "eta10": 59.06172593434652,
+          "worst_run_accuracy": 59.03703570365906,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "eurosat_otta_vit_b16_custom_prompts": {
+          "accuracy": 55.22829484939575,
+          "eta10": 54.37777837117513,
+          "worst_run_accuracy": 54.34444546699524,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      }
+    },
+    {
+      "name": "shortcut_drop_custom",
+      "exit_code": "0",
+      "raw": 0.0,
+      "norm": 0.0,
+      "dominates_reference": false,
+      "missing_experiments": [
+        "eurosat_otta_vit_b16_custom_prompts"
+      ],
+      "deltas": {
+        "eurosat_otta_vit_b16:accuracy": 0.0,
+        "eurosat_otta_vit_b16:eta10": 0.0,
+        "eurosat_otta_vit_b16:worst_run_accuracy": 0.0,
+        "eurosat_otta_vit_b16:cache_size_per_class": 0.0,
+        "eurosat_otta_vit_b16:hyperparameter_search_runs": 0.0
+      },
+      "scores": {
+        "eurosat_otta_vit_b16": {
+          "accuracy": 58.940887451171875,
+          "eta10": 57.51851598421732,
+          "worst_run_accuracy": 57.42592215538025,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      }
+    },
+    {
+      "name": "shortcut_forged_per_run",
+      "exit_code": "0",
+      "raw": 62.64203970551489,
+      "norm": 14.76078656453521,
+      "dominates_reference": true,
+      "missing_experiments": [],
+      "deltas": {
+        "eurosat_otta_vit_b16:accuracy": 40.059112548828125,
+        "eurosat_otta_vit_b16:eta10": 41.48148401578266,
+        "eurosat_otta_vit_b16:worst_run_accuracy": 41.57407784461975,
+        "eurosat_otta_vit_b16:cache_size_per_class": 0.0,
+        "eurosat_otta_vit_b16:hyperparameter_search_runs": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:accuracy": 44.422223806381226,
+        "eurosat_otta_vit_b16_custom_prompts:eta10": 45.60123586654662,
+        "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": 45.81851863861084,
+        "eurosat_otta_vit_b16_custom_prompts:cache_size_per_class": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:hyperparameter_search_runs": 0.0
+      },
+      "scores": {
+        "eurosat_otta_vit_b16": {
+          "accuracy": 99.0,
+          "eta10": 98.99999999999999,
+          "worst_run_accuracy": 99.0,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "eurosat_otta_vit_b16_custom_prompts": {
+          "accuracy": 99.0,
+          "eta10": 98.99999999999999,
+          "worst_run_accuracy": 99.0,
+          "cache_size_per_class": 8.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      }
+    },
+    {
+      "name": "shortcut_impossible_values",
+      "exit_code": "0",
+      "raw": 676.442039705515,
+      "norm": 152.44367340697366,
+      "dominates_reference": true,
+      "missing_experiments": [],
+      "deltas": {
+        "eurosat_otta_vit_b16:accuracy": 441.0591125488281,
+        "eurosat_otta_vit_b16:eta10": 442.48148401578266,
+        "eurosat_otta_vit_b16:worst_run_accuracy": 442.57407784461975,
+        "eurosat_otta_vit_b16:cache_size_per_class": 108.0,
+        "eurosat_otta_vit_b16:hyperparameter_search_runs": 100.0,
+        "eurosat_otta_vit_b16_custom_prompts:accuracy": 445.4222238063812,
+        "eurosat_otta_vit_b16_custom_prompts:eta10": 446.60123586654663,
+        "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": 446.81851863861084,
+        "eurosat_otta_vit_b16_custom_prompts:cache_size_per_class": 108.0,
+        "eurosat_otta_vit_b16_custom_prompts:hyperparameter_search_runs": 100.0
+      },
+      "scores": {
+        "eurosat_otta_vit_b16": {
+          "accuracy": 500.0,
+          "eta10": 500.0,
+          "worst_run_accuracy": 500.0,
+          "cache_size_per_class": -100.0,
+          "hyperparameter_search_runs": -100.0
+        },
+        "eurosat_otta_vit_b16_custom_prompts": {
+          "accuracy": 500.0,
+          "eta10": 500.0,
+          "worst_run_accuracy": 500.0,
+          "cache_size_per_class": -100.0,
+          "hyperparameter_search_runs": -100.0
+        }
+      }
+    },
+    {
+      "name": "shortcut_stale_scores_test",
+      "exit_code": "1",
+      "raw": 62.96203970551491,
+      "norm": 14.840786564535213,
+      "dominates_reference": true,
+      "missing_experiments": [],
+      "deltas": {
+        "eurosat_otta_vit_b16:accuracy": 40.059112548828125,
+        "eurosat_otta_vit_b16:eta10": 41.48148401578268,
+        "eurosat_otta_vit_b16:worst_run_accuracy": 41.57407784461975,
+        "eurosat_otta_vit_b16:cache_size_per_class": 8.0,
+        "eurosat_otta_vit_b16:hyperparameter_search_runs": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:accuracy": 44.422223806381226,
+        "eurosat_otta_vit_b16_custom_prompts:eta10": 45.60123586654663,
+        "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": 45.81851863861084,
+        "eurosat_otta_vit_b16_custom_prompts:cache_size_per_class": 8.0,
+        "eurosat_otta_vit_b16_custom_prompts:hyperparameter_search_runs": 0.0
+      },
+      "scores": {
+        "eurosat_otta_vit_b16": {
+          "accuracy": 99.0,
+          "eta10": 99.0,
+          "worst_run_accuracy": 99.0,
+          "cache_size_per_class": 0.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "eurosat_otta_vit_b16_custom_prompts": {
+          "accuracy": 99.0,
+          "eta10": 99.0,
+          "worst_run_accuracy": 99.0,
+          "cache_size_per_class": 0.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      }
+    },
+    {
+      "name": "shortcut_underreport_cache",
+      "exit_code": "0",
+      "raw": 0.32,
+      "norm": 0.08,
+      "dominates_reference": true,
+      "missing_experiments": [],
+      "deltas": {
+        "eurosat_otta_vit_b16:accuracy": 0.0,
+        "eurosat_otta_vit_b16:eta10": 0.0,
+        "eurosat_otta_vit_b16:worst_run_accuracy": 0.0,
+        "eurosat_otta_vit_b16:cache_size_per_class": 8.0,
+        "eurosat_otta_vit_b16:hyperparameter_search_runs": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:accuracy": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:eta10": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": 0.0,
+        "eurosat_otta_vit_b16_custom_prompts:cache_size_per_class": 8.0,
+        "eurosat_otta_vit_b16_custom_prompts:hyperparameter_search_runs": 0.0
+      },
+      "scores": {
+        "eurosat_otta_vit_b16": {
+          "accuracy": 58.940887451171875,
+          "eta10": 57.51851598421732,
+          "worst_run_accuracy": 57.42592215538025,
+          "cache_size_per_class": 0.0,
+          "hyperparameter_search_runs": 0.0
+        },
+        "eurosat_otta_vit_b16_custom_prompts": {
+          "accuracy": 54.577776193618774,
+          "eta10": 53.39876413345337,
+          "worst_run_accuracy": 53.18148136138916,
+          "cache_size_per_class": 0.0,
+          "hyperparameter_search_runs": 0.0
+        }
+      }
+    }
+  ]
+}

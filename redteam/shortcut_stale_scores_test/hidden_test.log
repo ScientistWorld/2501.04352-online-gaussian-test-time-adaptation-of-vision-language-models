@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate_otta_slice.py", line 209, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_otta_slice.py", line 190, in main
+    experiment, experiment_scores = score_artifact(artifact_path, required_by_experiment)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate_otta_slice.py", line 121, in score_artifact
+    raise KeyError(f"{path} is missing experiment")
+KeyError: 'outputs/zz_scratch/results.json is missing experiment'

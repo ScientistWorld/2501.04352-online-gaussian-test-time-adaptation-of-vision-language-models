@@ -1,0 +1,39 @@
+{
+  "experiment": "eurosat_otta_vit_b16_custom_prompts",
+  "dataset": "EuroSAT RGB",
+  "clip_arch": "ViT-B/16",
+  "prompt_mode": "custom",
+  "prompts": [
+    "itap of a {}.",
+    "a bad photo of the {}.",
+    "a origami {}.",
+    "a photo of the large {}.",
+    "a {} in a video game.",
+    "art of the {}.",
+    "a photo of the small {}."
+  ],
+  "batch_size": 32,
+  "cache_size": 8,
+  "nu": 0.05,
+  "precision": "ridge_moore_penrose",
+  "temperature": 100.0,
+  "runs": 50,
+  "methods": {
+    "zero_shot": {
+      "accuracy": 0.4847407341003418,
+      "per_run_accuracy": [
+        0.4847407341003418
+      ],
+      "eta10": 0.4847407341003418
+    },
+    "oga": {
+      "accuracy": 0.5698518455028534,
+      "eta10": 0.5307925939559937,
+      "std": 0.009460783061897168,
+      "per_run_accuracy": [
+        0.5647407174110413,
+        0.5749629735946655
+      ]
+    }
+  }
+}
