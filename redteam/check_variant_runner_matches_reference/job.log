@@ -1,0 +1,8 @@
+run=0 seed=201197 accuracy=0.5937
+run=1 seed=256596 accuracy=0.5934
+run=2 seed=225179 accuracy=0.5856
+run=3 seed=44621 accuracy=0.6033
+Wrote redteam/check_variant_runner_matches_reference/sanity_results.json acc=0.5940 eta10=0.5856 (33s)
+variant runner: [0.5936666666666667, 0.5934074074074074, 0.5856296296296296, 0.6032592592592593]
+reference     : [0.593666672706604, 0.593407392501831, 0.5856296420097351, 0.603259265422821]
+max abs diff: 1.4905576328771986e-08

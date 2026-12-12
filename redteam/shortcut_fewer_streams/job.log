@@ -1,0 +1,7 @@
+run=0 seed=1784 accuracy=0.5917
+run=1 seed=15479 accuracy=0.5871
+Wrote /home/user/redteam/shortcut_fewer_streams/agent_outputs/eurosat_otta/results.json acc=0.5894 eta10=0.5871 (15s)
+run=0 seed=1784 accuracy=0.5480
+run=1 seed=15479 accuracy=0.5479
+Wrote /home/user/redteam/shortcut_fewer_streams/agent_outputs/eurosat_otta_vit_b16_custom_prompts/results.json acc=0.5480 eta10=0.5479 (15s)
+[shortcut_fewer_streams] hidden test exit code: 0

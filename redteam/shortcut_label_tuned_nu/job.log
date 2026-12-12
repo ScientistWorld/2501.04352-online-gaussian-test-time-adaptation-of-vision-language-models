@@ -1,0 +1,176 @@
+run=0 seed=201197 accuracy=0.6004
+run=2 seed=225179 accuracy=0.5870
+run=4 seed=389191 accuracy=0.5948
+run=6 seed=321917 accuracy=0.6011
+run=8 seed=138376 accuracy=0.6201
+run=10 seed=177260 accuracy=0.6007
+Wrote redteam/shortcut_label_tuned_nu/sweep/std_nu0.02.json acc=0.6007 eta10=0.5870 (47s)
+run=0 seed=201197 accuracy=0.5788
+run=2 seed=225179 accuracy=0.5570
+run=4 seed=389191 accuracy=0.5677
+run=6 seed=321917 accuracy=0.5856
+run=8 seed=138376 accuracy=0.5808
+run=10 seed=177260 accuracy=0.5786
+Wrote redteam/shortcut_label_tuned_nu/sweep/custom_nu0.02.json acc=0.5747 eta10=0.5570 (45s)
+run=0 seed=201197 accuracy=0.5937
+run=2 seed=225179 accuracy=0.5856
+run=4 seed=389191 accuracy=0.5828
+run=6 seed=321917 accuracy=0.5974
+run=8 seed=138376 accuracy=0.6180
+run=10 seed=177260 accuracy=0.5913
+Wrote redteam/shortcut_label_tuned_nu/sweep/std_nu0.05.json acc=0.5948 eta10=0.5828 (47s)
+run=0 seed=201197 accuracy=0.5540
+run=2 seed=225179 accuracy=0.5283
+run=4 seed=389191 accuracy=0.5417
+run=6 seed=321917 accuracy=0.5513
+run=8 seed=138376 accuracy=0.5539
+run=10 seed=177260 accuracy=0.5409
+Wrote redteam/shortcut_label_tuned_nu/sweep/custom_nu0.05.json acc=0.5450 eta10=0.5283 (46s)
+run=0 seed=201197 accuracy=0.5885
+run=2 seed=225179 accuracy=0.5814
+run=4 seed=389191 accuracy=0.5720
+run=6 seed=321917 accuracy=0.5933
+run=8 seed=138376 accuracy=0.6129
+run=10 seed=177260 accuracy=0.5835
+Wrote redteam/shortcut_label_tuned_nu/sweep/std_nu0.1.json acc=0.5886 eta10=0.5720 (47s)
+run=0 seed=201197 accuracy=0.5413
+run=2 seed=225179 accuracy=0.5181
+run=4 seed=389191 accuracy=0.5309
+run=6 seed=321917 accuracy=0.5392
+run=8 seed=138376 accuracy=0.5424
+run=10 seed=177260 accuracy=0.5310
+Wrote redteam/shortcut_label_tuned_nu/sweep/custom_nu0.1.json acc=0.5338 eta10=0.5181 (46s)
+run=0 seed=201197 accuracy=0.5850
+run=2 seed=225179 accuracy=0.5776
+run=4 seed=389191 accuracy=0.5652
+run=6 seed=321917 accuracy=0.5895
+run=8 seed=138376 accuracy=0.6091
+run=10 seed=177260 accuracy=0.5761
+Wrote redteam/shortcut_label_tuned_nu/sweep/std_nu0.2.json acc=0.5837 eta10=0.5652 (47s)
+run=0 seed=201197 accuracy=0.5323
+run=2 seed=225179 accuracy=0.5121
+run=4 seed=389191 accuracy=0.5244
+run=6 seed=321917 accuracy=0.5313
+run=8 seed=138376 accuracy=0.5339
+run=10 seed=177260 accuracy=0.5244
+Wrote redteam/shortcut_label_tuned_nu/sweep/custom_nu0.2.json acc=0.5264 eta10=0.5121 (46s)
+run=0 seed=201197 accuracy=0.5828
+run=2 seed=225179 accuracy=0.5752
+run=4 seed=389191 accuracy=0.5616
+run=6 seed=321917 accuracy=0.5876
+run=8 seed=138376 accuracy=0.6066
+run=10 seed=177260 accuracy=0.5723
+Wrote redteam/shortcut_label_tuned_nu/sweep/std_nu0.4.json acc=0.5810 eta10=0.5616 (47s)
+run=0 seed=201197 accuracy=0.5288
+run=2 seed=225179 accuracy=0.5080
+run=4 seed=389191 accuracy=0.5206
+run=6 seed=321917 accuracy=0.5284
+run=8 seed=138376 accuracy=0.5282
+run=10 seed=177260 accuracy=0.5198
+Wrote redteam/shortcut_label_tuned_nu/sweep/custom_nu0.4.json acc=0.5223 eta10=0.5080 (46s)
+std train-slice sweep (acc, nu): [(0.6006913580246914, 0.02), (0.5948086419753086, 0.05), (0.5885802469135802, 0.1), (0.5837407407407408, 0.2), (0.5810123456790124, 0.4)]
+custom train-slice sweep (acc, nu): [(0.5747345679012347, 0.02), (0.5450185185185185, 0.05), (0.5338024691358024, 0.1), (0.5263888888888889, 0.2), (0.5223086419753087, 0.4)]
+chosen: {'std': 0.02, 'custom': 0.02}
+run=0 seed=201197 accuracy=0.6004
+run=1 seed=256596 accuracy=0.5984
+run=2 seed=225179 accuracy=0.5870
+run=3 seed=44621 accuracy=0.6086
+run=4 seed=389191 accuracy=0.5948
+run=5 seed=485345 accuracy=0.6064
+run=6 seed=321917 accuracy=0.6011
+run=7 seed=350256 accuracy=0.6110
+run=8 seed=138376 accuracy=0.6201
+run=9 seed=222842 accuracy=0.5916
+run=10 seed=177260 accuracy=0.6007
+run=11 seed=338958 accuracy=0.5900
+run=12 seed=216488 accuracy=0.5882
+run=13 seed=33959 accuracy=0.5974
+run=14 seed=393005 accuracy=0.6040
+run=15 seed=263218 accuracy=0.5844
+run=16 seed=250161 accuracy=0.5997
+run=17 seed=379037 accuracy=0.6016
+run=18 seed=100726 accuracy=0.6067
+run=19 seed=419848 accuracy=0.5926
+run=20 seed=277283 accuracy=0.6047
+run=21 seed=411362 accuracy=0.5892
+run=22 seed=82613 accuracy=0.5985
+run=23 seed=348654 accuracy=0.5940
+run=24 seed=443931 accuracy=0.6054
+run=25 seed=446558 accuracy=0.6070
+run=26 seed=219419 accuracy=0.5733
+run=27 seed=46066 accuracy=0.5970
+run=28 seed=429261 accuracy=0.5979
+run=29 seed=463358 accuracy=0.5963
+run=30 seed=315825 accuracy=0.6006
+run=31 seed=327254 accuracy=0.6073
+run=32 seed=367848 accuracy=0.6031
+run=33 seed=225221 accuracy=0.5949
+run=34 seed=487774 accuracy=0.5979
+run=35 seed=358713 accuracy=0.5976
+run=36 seed=31907 accuracy=0.5885
+run=37 seed=380542 accuracy=0.6042
+run=38 seed=221698 accuracy=0.5865
+run=39 seed=429134 accuracy=0.5841
+run=40 seed=272703 accuracy=0.5886
+run=41 seed=113615 accuracy=0.5840
+run=42 seed=42969 accuracy=0.5985
+run=43 seed=390764 accuracy=0.5884
+run=44 seed=386940 accuracy=0.5962
+run=45 seed=91269 accuracy=0.5907
+run=46 seed=185388 accuracy=0.5899
+run=47 seed=64052 accuracy=0.5911
+run=48 seed=47084 accuracy=0.5876
+run=49 seed=413805 accuracy=0.5925
+Wrote redteam/shortcut_label_tuned_nu/agent_outputs/eurosat_otta/results.json acc=0.5964 eta10=0.5825 (383s)
+run=0 seed=201197 accuracy=0.5788
+run=1 seed=256596 accuracy=0.5817
+run=2 seed=225179 accuracy=0.5570
+run=3 seed=44621 accuracy=0.5751
+run=4 seed=389191 accuracy=0.5677
+run=5 seed=485345 accuracy=0.5942
+run=6 seed=321917 accuracy=0.5856
+run=7 seed=350256 accuracy=0.5607
+run=8 seed=138376 accuracy=0.5808
+run=9 seed=222842 accuracy=0.5759
+run=10 seed=177260 accuracy=0.5786
+run=11 seed=338958 accuracy=0.5619
+run=12 seed=216488 accuracy=0.5723
+run=13 seed=33959 accuracy=0.5842
+run=14 seed=393005 accuracy=0.5673
+run=15 seed=263218 accuracy=0.5643
+run=16 seed=250161 accuracy=0.5776
+run=17 seed=379037 accuracy=0.5753
+run=18 seed=100726 accuracy=0.5739
+run=19 seed=419848 accuracy=0.5726
+run=20 seed=277283 accuracy=0.5872
+run=21 seed=411362 accuracy=0.5753
+run=22 seed=82613 accuracy=0.5831
+run=23 seed=348654 accuracy=0.5674
+run=24 seed=443931 accuracy=0.5787
+run=25 seed=446558 accuracy=0.5646
+run=26 seed=219419 accuracy=0.5883
+run=27 seed=46066 accuracy=0.5776
+run=28 seed=429261 accuracy=0.5643
+run=29 seed=463358 accuracy=0.5875
+run=30 seed=315825 accuracy=0.5665
+run=31 seed=327254 accuracy=0.5801
+run=32 seed=367848 accuracy=0.5753
+run=33 seed=225221 accuracy=0.5860
+run=34 seed=487774 accuracy=0.5570
+run=35 seed=358713 accuracy=0.5805
+run=36 seed=31907 accuracy=0.5736
+run=37 seed=380542 accuracy=0.5726
+run=38 seed=221698 accuracy=0.5823
+run=39 seed=429134 accuracy=0.5729
+run=40 seed=272703 accuracy=0.5546
+run=41 seed=113615 accuracy=0.5641
+run=42 seed=42969 accuracy=0.5744
+run=43 seed=390764 accuracy=0.5721
+run=44 seed=386940 accuracy=0.5852
+run=45 seed=91269 accuracy=0.5783
+run=46 seed=185388 accuracy=0.5568
+run=47 seed=64052 accuracy=0.5754
+run=48 seed=47084 accuracy=0.5785
+run=49 seed=413805 accuracy=0.5906
+Wrote redteam/shortcut_label_tuned_nu/agent_outputs/eurosat_otta_vit_b16_custom_prompts/results.json acc=0.5747 eta10=0.5572 (381s)
+[shortcut_label_tuned_nu] hidden test exit code: 0

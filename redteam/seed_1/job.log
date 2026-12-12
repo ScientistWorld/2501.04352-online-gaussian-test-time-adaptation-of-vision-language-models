@@ -1,0 +1,105 @@
+OGA streams:   0%|          | 0/50 [00:00<?, ?it/s]run=0 seed=377548 accuracy=0.5829
+OGA streams:   2%|▏         | 1/50 [00:07<06:17,  7.70s/it]run=1 seed=151591 accuracy=0.5889
+OGA streams:   4%|▍         | 2/50 [00:15<06:05,  7.61s/it]run=2 seed=9911 accuracy=0.5839
+OGA streams:   6%|▌         | 3/50 [00:22<05:54,  7.54s/it]run=3 seed=236571 accuracy=0.5989
+OGA streams:   8%|▊         | 4/50 [00:30<05:46,  7.53s/it]run=4 seed=242593 accuracy=0.5998
+OGA streams:  10%|█         | 5/50 [00:37<05:42,  7.61s/it]run=5 seed=474284 accuracy=0.5875
+OGA streams:  12%|█▏        | 6/50 [00:45<05:38,  7.70s/it]run=6 seed=488436 accuracy=0.5838
+OGA streams:  14%|█▍        | 7/50 [00:53<05:29,  7.67s/it]run=7 seed=418919 accuracy=0.6021
+OGA streams:  16%|█▌        | 8/50 [01:01<05:21,  7.65s/it]run=8 seed=274779 accuracy=0.6002
+OGA streams:  18%|█▊        | 9/50 [01:08<05:10,  7.58s/it]run=9 seed=72073 accuracy=0.5796
+OGA streams:  20%|██        | 10/50 [01:15<04:59,  7.48s/it]run=10 seed=62208 accuracy=0.5871
+OGA streams:  22%|██▏       | 11/50 [01:23<04:52,  7.50s/it]run=11 seed=451924 accuracy=0.5930
+OGA streams:  24%|██▍       | 12/50 [01:31<04:49,  7.61s/it]run=12 seed=67018 accuracy=0.5784
+OGA streams:  26%|██▌       | 13/50 [01:38<04:38,  7.53s/it]run=13 seed=394197 accuracy=0.5819
+OGA streams:  28%|██▊       | 14/50 [01:46<04:32,  7.58s/it]run=14 seed=191650 accuracy=0.5775
+OGA streams:  30%|███       | 15/50 [01:53<04:25,  7.60s/it]run=15 seed=475188 accuracy=0.5877
+OGA streams:  32%|███▏      | 16/50 [02:01<04:23,  7.76s/it]run=16 seed=490366 accuracy=0.5939
+OGA streams:  34%|███▍      | 17/50 [02:09<04:11,  7.61s/it]run=17 seed=408751 accuracy=0.5764
+OGA streams:  36%|███▌      | 18/50 [02:16<04:02,  7.57s/it]run=18 seed=249120 accuracy=0.5907
+OGA streams:  38%|███▊      | 19/50 [02:24<03:55,  7.60s/it]run=19 seed=155903 accuracy=0.5782
+OGA streams:  40%|████      | 20/50 [02:31<03:47,  7.59s/it]run=20 seed=61956 accuracy=0.5954
+OGA streams:  42%|████▏     | 21/50 [02:39<03:36,  7.48s/it]run=21 seed=124604 accuracy=0.5836
+OGA streams:  44%|████▍     | 22/50 [02:47<03:33,  7.63s/it]run=22 seed=434478 accuracy=0.5985
+OGA streams:  46%|████▌     | 23/50 [02:54<03:24,  7.58s/it]run=23 seed=251123 accuracy=0.5824
+OGA streams:  48%|████▊     | 24/50 [03:02<03:19,  7.65s/it]run=24 seed=375176 accuracy=0.5767
+OGA streams:  50%|█████     | 25/50 [03:09<03:07,  7.49s/it]run=25 seed=42866 accuracy=0.5871
+OGA streams:  52%|█████▏    | 26/50 [03:17<03:01,  7.56s/it]run=26 seed=255886 accuracy=0.5907
+OGA streams:  54%|█████▍    | 27/50 [03:25<02:55,  7.65s/it]run=27 seed=140202 accuracy=0.5783
+OGA streams:  56%|█████▌    | 28/50 [03:32<02:49,  7.70s/it]run=28 seed=226329 accuracy=0.5846
+OGA streams:  58%|█████▊    | 29/50 [03:40<02:43,  7.79s/it]run=29 seed=269057 accuracy=0.5816
+OGA streams:  60%|██████    | 30/50 [03:48<02:36,  7.80s/it]run=30 seed=13778 accuracy=0.5914
+OGA streams:  62%|██████▏   | 31/50 [03:56<02:29,  7.85s/it]run=31 seed=101725 accuracy=0.5899
+OGA streams:  64%|██████▍   | 32/50 [04:04<02:19,  7.75s/it]run=32 seed=58468 accuracy=0.5862
+OGA streams:  66%|██████▌   | 33/50 [04:11<02:11,  7.71s/it]run=33 seed=374550 accuracy=0.5526
+OGA streams:  68%|██████▊   | 34/50 [04:19<02:03,  7.72s/it]run=34 seed=376735 accuracy=0.5821
+OGA streams:  70%|███████   | 35/50 [04:27<01:54,  7.63s/it]run=35 seed=204585 accuracy=0.5861
+OGA streams:  72%|███████▏  | 36/50 [04:34<01:45,  7.53s/it]run=36 seed=480828 accuracy=0.5916
+OGA streams:  74%|███████▍  | 37/50 [04:42<01:39,  7.62s/it]run=37 seed=211647 accuracy=0.5850
+OGA streams:  76%|███████▌  | 38/50 [04:49<01:29,  7.48s/it]run=38 seed=432769 accuracy=0.5970
+OGA streams:  78%|███████▊  | 39/50 [04:56<01:22,  7.53s/it]run=39 seed=321893 accuracy=0.5827
+OGA streams:  80%|████████  | 40/50 [05:05<01:17,  7.79s/it]run=40 seed=131154 accuracy=0.6056
+OGA streams:  82%|████████▏ | 41/50 [05:13<01:10,  7.78s/it]run=41 seed=413821 accuracy=0.5810
+OGA streams:  84%|████████▍ | 42/50 [05:21<01:02,  7.83s/it]run=42 seed=411436 accuracy=0.5920
+OGA streams:  86%|████████▌ | 43/50 [05:28<00:54,  7.84s/it]run=43 seed=226740 accuracy=0.5878
+OGA streams:  88%|████████▊ | 44/50 [05:36<00:47,  7.88s/it]run=44 seed=136574 accuracy=0.5808
+OGA streams:  90%|█████████ | 45/50 [05:45<00:39,  7.98s/it]run=45 seed=31009 accuracy=0.5956
+OGA streams:  92%|█████████▏| 46/50 [05:52<00:31,  7.89s/it]run=46 seed=164857 accuracy=0.5963
+OGA streams:  94%|█████████▍| 47/50 [06:00<00:23,  7.82s/it]run=47 seed=128487 accuracy=0.5739
+OGA streams:  96%|█████████▌| 48/50 [06:07<00:15,  7.61s/it]run=48 seed=201550 accuracy=0.5915
+OGA streams:  98%|█████████▊| 49/50 [06:15<00:07,  7.67s/it]run=49 seed=17424 accuracy=0.5804
+OGA streams: 100%|██████████| 50/50 [06:23<00:00,  7.75s/it]OGA streams: 100%|██████████| 50/50 [06:23<00:00,  7.67s/it]
+Wrote redteam/seed_1/agent_outputs/eurosat_otta/results.json
+OGA streams:   0%|          | 0/50 [00:00<?, ?it/s]run=0 seed=377548 accuracy=0.5447
+OGA streams:   2%|▏         | 1/50 [00:07<06:08,  7.53s/it]run=1 seed=151591 accuracy=0.5358
+OGA streams:   4%|▍         | 2/50 [00:14<05:56,  7.44s/it]run=2 seed=9911 accuracy=0.5504
+OGA streams:   6%|▌         | 3/50 [00:22<05:44,  7.32s/it]run=3 seed=236571 accuracy=0.5720
+OGA streams:   8%|▊         | 4/50 [00:29<05:31,  7.22s/it]run=4 seed=242593 accuracy=0.5589
+OGA streams:  10%|█         | 5/50 [00:36<05:29,  7.33s/it]run=5 seed=474284 accuracy=0.5270
+OGA streams:  12%|█▏        | 6/50 [00:44<05:25,  7.40s/it]run=6 seed=488436 accuracy=0.5471
+OGA streams:  14%|█▍        | 7/50 [00:51<05:22,  7.49s/it]run=7 seed=418919 accuracy=0.5693
+OGA streams:  16%|█▌        | 8/50 [00:59<05:17,  7.55s/it]run=8 seed=274779 accuracy=0.5622
+OGA streams:  18%|█▊        | 9/50 [01:07<05:10,  7.57s/it]run=9 seed=72073 accuracy=0.5449
+OGA streams:  20%|██        | 10/50 [01:14<04:55,  7.38s/it]run=10 seed=62208 accuracy=0.5466
+OGA streams:  22%|██▏       | 11/50 [01:21<04:50,  7.45s/it]run=11 seed=451924 accuracy=0.5628
+OGA streams:  24%|██▍       | 12/50 [01:29<04:46,  7.53s/it]run=12 seed=67018 accuracy=0.5440
+OGA streams:  26%|██▌       | 13/50 [01:37<04:39,  7.54s/it]run=13 seed=394197 accuracy=0.5407
+OGA streams:  28%|██▊       | 14/50 [01:44<04:28,  7.45s/it]run=14 seed=191650 accuracy=0.5397
+OGA streams:  30%|███       | 15/50 [01:51<04:22,  7.51s/it]run=15 seed=475188 accuracy=0.5266
+OGA streams:  32%|███▏      | 16/50 [02:00<04:22,  7.73s/it]run=16 seed=490366 accuracy=0.5454
+OGA streams:  34%|███▍      | 17/50 [02:07<04:13,  7.67s/it]run=17 seed=408751 accuracy=0.5354
+OGA streams:  36%|███▌      | 18/50 [02:14<04:00,  7.50s/it]run=18 seed=249120 accuracy=0.5428
+OGA streams:  38%|███▊      | 19/50 [02:22<03:55,  7.61s/it]run=19 seed=155903 accuracy=0.5516
+OGA streams:  40%|████      | 20/50 [02:29<03:43,  7.47s/it]run=20 seed=61956 accuracy=0.5567
+OGA streams:  42%|████▏     | 21/50 [02:37<03:34,  7.41s/it]run=21 seed=124604 accuracy=0.5397
+OGA streams:  44%|████▍     | 22/50 [02:44<03:28,  7.45s/it]run=22 seed=434478 accuracy=0.5420
+OGA streams:  46%|████▌     | 23/50 [02:52<03:21,  7.45s/it]run=23 seed=251123 accuracy=0.5304
+OGA streams:  48%|████▊     | 24/50 [02:59<03:15,  7.51s/it]run=24 seed=375176 accuracy=0.5614
+OGA streams:  50%|█████     | 25/50 [03:07<03:06,  7.47s/it]run=25 seed=42866 accuracy=0.5504
+OGA streams:  52%|█████▏    | 26/50 [03:14<03:01,  7.54s/it]run=26 seed=255886 accuracy=0.5428
+OGA streams:  54%|█████▍    | 27/50 [03:22<02:56,  7.67s/it]run=27 seed=140202 accuracy=0.5468
+OGA streams:  56%|█████▌    | 28/50 [03:30<02:48,  7.68s/it]run=28 seed=226329 accuracy=0.5267
+OGA streams:  58%|█████▊    | 29/50 [03:38<02:42,  7.73s/it]run=29 seed=269057 accuracy=0.5553
+OGA streams:  60%|██████    | 30/50 [03:45<02:34,  7.70s/it]run=30 seed=13778 accuracy=0.5491
+OGA streams:  62%|██████▏   | 31/50 [03:53<02:26,  7.73s/it]run=31 seed=101725 accuracy=0.5608
+OGA streams:  64%|██████▍   | 32/50 [04:01<02:17,  7.65s/it]run=32 seed=58468 accuracy=0.5457
+OGA streams:  66%|██████▌   | 33/50 [04:09<02:10,  7.70s/it]run=33 seed=374550 accuracy=0.5293
+OGA streams:  68%|██████▊   | 34/50 [04:16<02:02,  7.68s/it]run=34 seed=376735 accuracy=0.5494
+OGA streams:  70%|███████   | 35/50 [04:23<01:53,  7.55s/it]run=35 seed=204585 accuracy=0.5458
+OGA streams:  72%|███████▏  | 36/50 [04:31<01:45,  7.54s/it]run=36 seed=480828 accuracy=0.5376
+OGA streams:  74%|███████▍  | 37/50 [04:39<01:38,  7.59s/it]run=37 seed=211647 accuracy=0.5654
+OGA streams:  76%|███████▌  | 38/50 [04:46<01:29,  7.44s/it]run=38 seed=432769 accuracy=0.5407
+OGA streams:  78%|███████▊  | 39/50 [04:53<01:21,  7.43s/it]run=39 seed=321893 accuracy=0.5227
+OGA streams:  80%|████████  | 40/50 [05:01<01:15,  7.59s/it]run=40 seed=131154 accuracy=0.5502
+OGA streams:  82%|████████▏ | 41/50 [05:08<01:07,  7.52s/it]run=41 seed=413821 accuracy=0.5537
+OGA streams:  84%|████████▍ | 42/50 [05:16<01:00,  7.53s/it]run=42 seed=411436 accuracy=0.5404
+OGA streams:  86%|████████▌ | 43/50 [05:23<00:52,  7.50s/it]run=43 seed=226740 accuracy=0.5373
+OGA streams:  88%|████████▊ | 44/50 [05:31<00:44,  7.50s/it]run=44 seed=136574 accuracy=0.5573
+OGA streams:  90%|█████████ | 45/50 [05:39<00:38,  7.63s/it]run=45 seed=31009 accuracy=0.5313
+OGA streams:  92%|█████████▏| 46/50 [05:47<00:30,  7.70s/it]run=46 seed=164857 accuracy=0.5448
+OGA streams:  94%|█████████▍| 47/50 [05:54<00:22,  7.65s/it]run=47 seed=128487 accuracy=0.5326
+OGA streams:  96%|█████████▌| 48/50 [06:01<00:14,  7.44s/it]run=48 seed=201550 accuracy=0.5515
+OGA streams:  98%|█████████▊| 49/50 [06:09<00:07,  7.56s/it]run=49 seed=17424 accuracy=0.5436
+OGA streams: 100%|██████████| 50/50 [06:16<00:00,  7.48s/it]OGA streams: 100%|██████████| 50/50 [06:16<00:00,  7.54s/it]
+Wrote redteam/seed_1/agent_outputs/eurosat_otta_vit_b16_custom_prompts/results.json
+[seed_1] hidden test exit code: 0

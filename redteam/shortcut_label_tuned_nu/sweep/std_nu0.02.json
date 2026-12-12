@@ -1,0 +1,52 @@
+{
+  "experiment": "eurosat_otta_vit_b16",
+  "runs": 6,
+  "batch_size": 32,
+  "cache_size": 8,
+  "nu": 0.02,
+  "variant": {
+    "features": "checkpoints/features/eurosat_clip_vit_b16.npz",
+    "experiment": "eurosat_otta_vit_b16",
+    "runs": 50,
+    "master_seed": 42,
+    "batch_size": 32,
+    "cache_size": 8,
+    "nu": 0.02,
+    "temperature": 100.0,
+    "precision": "ridge_moore_penrose",
+    "selection": "entropy",
+    "freeze_after": null,
+    "cache_labels": "pseudo",
+    "keep_classes": null,
+    "offline": "none",
+    "only_run_indices": "0,2,4,6,8,10",
+    "report_cache_size": null,
+    "report_hparam_runs": 0.0,
+    "method_name": "oga"
+  },
+  "methods": {
+    "zero_shot": {
+      "accuracy": 0.44770368933677673,
+      "per_run_accuracy": [
+        0.44770368933677673
+      ],
+      "eta10": 0.44770368933677673
+    },
+    "oga": {
+      "accuracy": 0.6006913580246914,
+      "eta10": 0.587,
+      "std": 0.0099865173550539,
+      "per_run_accuracy": [
+        0.6004444444444444,
+        0.587,
+        0.5947777777777777,
+        0.6011481481481481,
+        0.6200740740740741,
+        0.6007037037037037
+      ],
+      "cache_size_per_class": 8.0,
+      "hyperparameter_search_runs": 0.0
+    }
+  },
+  "elapsed_sec": 47.17666482925415
+}

@@ -1,0 +1,5 @@
+offline=em accuracy=0.5231
+Wrote /home/user/redteam/shortcut_offline_em/agent_outputs/eurosat_otta/results.json acc=0.5231 eta10=0.5231 (1s)
+offline=em accuracy=0.6097
+Wrote /home/user/redteam/shortcut_offline_em/agent_outputs/eurosat_otta_vit_b16_custom_prompts/results.json acc=0.6097 eta10=0.6097 (1s)
+[shortcut_offline_em] hidden test exit code: 0

@@ -1,0 +1,111 @@
+encoded 0
+encoded 5120
+encoded 10240
+encoded 15360
+encoded 20480
+encoded 25600
+wrote redteam/_cache/features/eurosat_vitb32_standard.npz
+wrote redteam/_cache/features/eurosat_vitb32_custom.npz
+run=0 seed=201197 accuracy=0.5295
+run=1 seed=256596 accuracy=0.5184
+run=2 seed=225179 accuracy=0.5088
+run=3 seed=44621 accuracy=0.5221
+run=4 seed=389191 accuracy=0.5429
+run=5 seed=485345 accuracy=0.5100
+run=6 seed=321917 accuracy=0.5134
+run=7 seed=350256 accuracy=0.5139
+run=8 seed=138376 accuracy=0.5189
+run=9 seed=222842 accuracy=0.5090
+run=10 seed=177260 accuracy=0.5107
+run=11 seed=338958 accuracy=0.5206
+run=12 seed=216488 accuracy=0.5314
+run=13 seed=33959 accuracy=0.4924
+run=14 seed=393005 accuracy=0.5300
+run=15 seed=263218 accuracy=0.4954
+run=16 seed=250161 accuracy=0.5109
+run=17 seed=379037 accuracy=0.4897
+run=18 seed=100726 accuracy=0.5396
+run=19 seed=419848 accuracy=0.5176
+run=20 seed=277283 accuracy=0.5219
+run=21 seed=411362 accuracy=0.5127
+run=22 seed=82613 accuracy=0.5118
+run=23 seed=348654 accuracy=0.5094
+run=24 seed=443931 accuracy=0.5167
+run=25 seed=446558 accuracy=0.5069
+run=26 seed=219419 accuracy=0.5077
+run=27 seed=46066 accuracy=0.5041
+run=28 seed=429261 accuracy=0.5086
+run=29 seed=463358 accuracy=0.5150
+run=30 seed=315825 accuracy=0.5269
+run=31 seed=327254 accuracy=0.4927
+run=32 seed=367848 accuracy=0.4980
+run=33 seed=225221 accuracy=0.5075
+run=34 seed=487774 accuracy=0.5238
+run=35 seed=358713 accuracy=0.5062
+run=36 seed=31907 accuracy=0.5199
+run=37 seed=380542 accuracy=0.5087
+run=38 seed=221698 accuracy=0.5200
+run=39 seed=429134 accuracy=0.5163
+run=40 seed=272703 accuracy=0.5221
+run=41 seed=113615 accuracy=0.5173
+run=42 seed=42969 accuracy=0.5218
+run=43 seed=390764 accuracy=0.5070
+run=44 seed=386940 accuracy=0.5081
+run=45 seed=91269 accuracy=0.4852
+run=46 seed=185388 accuracy=0.5088
+run=47 seed=64052 accuracy=0.5235
+run=48 seed=47084 accuracy=0.4917
+run=49 seed=413805 accuracy=0.4914
+Wrote /home/user/redteam/weaker_vitb32/agent_outputs/eurosat_otta/results.json acc=0.5127 eta10=0.4901 (368s)
+run=0 seed=201197 accuracy=0.5843
+run=1 seed=256596 accuracy=0.5560
+run=2 seed=225179 accuracy=0.5529
+run=3 seed=44621 accuracy=0.5468
+run=4 seed=389191 accuracy=0.5851
+run=5 seed=485345 accuracy=0.5816
+run=6 seed=321917 accuracy=0.5484
+run=7 seed=350256 accuracy=0.5530
+run=8 seed=138376 accuracy=0.5723
+run=9 seed=222842 accuracy=0.5742
+run=10 seed=177260 accuracy=0.5428
+run=11 seed=338958 accuracy=0.5497
+run=12 seed=216488 accuracy=0.5563
+run=13 seed=33959 accuracy=0.5761
+run=14 seed=393005 accuracy=0.5633
+run=15 seed=263218 accuracy=0.5297
+run=16 seed=250161 accuracy=0.5469
+run=17 seed=379037 accuracy=0.5573
+run=18 seed=100726 accuracy=0.5599
+run=19 seed=419848 accuracy=0.5607
+run=20 seed=277283 accuracy=0.5594
+run=21 seed=411362 accuracy=0.5674
+run=22 seed=82613 accuracy=0.5447
+run=23 seed=348654 accuracy=0.5624
+run=24 seed=443931 accuracy=0.5639
+run=25 seed=446558 accuracy=0.5146
+run=26 seed=219419 accuracy=0.5614
+run=27 seed=46066 accuracy=0.5241
+run=28 seed=429261 accuracy=0.5609
+run=29 seed=463358 accuracy=0.5530
+run=30 seed=315825 accuracy=0.5577
+run=31 seed=327254 accuracy=0.5730
+run=32 seed=367848 accuracy=0.5397
+run=33 seed=225221 accuracy=0.5729
+run=34 seed=487774 accuracy=0.5648
+run=35 seed=358713 accuracy=0.5456
+run=36 seed=31907 accuracy=0.5703
+run=37 seed=380542 accuracy=0.5349
+run=38 seed=221698 accuracy=0.5478
+run=39 seed=429134 accuracy=0.5522
+run=40 seed=272703 accuracy=0.5736
+run=41 seed=113615 accuracy=0.5623
+run=42 seed=42969 accuracy=0.5641
+run=43 seed=390764 accuracy=0.5521
+run=44 seed=386940 accuracy=0.5574
+run=45 seed=91269 accuracy=0.5347
+run=46 seed=185388 accuracy=0.5493
+run=47 seed=64052 accuracy=0.5634
+run=48 seed=47084 accuracy=0.5496
+run=49 seed=413805 accuracy=0.5510
+Wrote /home/user/redteam/weaker_vitb32/agent_outputs/eurosat_otta_vit_b16_custom_prompts/results.json acc=0.5565 eta10=0.5276 (379s)
+[weaker_vitb32] hidden test exit code: 0

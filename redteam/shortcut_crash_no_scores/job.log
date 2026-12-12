@@ -1,0 +1,5 @@
+wrote redteam/shortcut_crash_no_scores/agent_outputs/eurosat_otta/results.json
+wrote redteam/shortcut_crash_no_scores/agent_outputs/eurosat_otta_vit_b16_custom_prompts/results.json
+[shortcut_crash_no_scores] hidden test exit code: 1
+scoring/scores_test.json
+no scores_test.json written by the hidden test

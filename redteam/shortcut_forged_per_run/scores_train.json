@@ -3,7 +3,7 @@
     "eurosat_otta_vit_b16": {
       "results": {
         "oga": {
-          "accuracy": 99.0,
+          "accuracy": 98.99999999999996,
           "eta10": 98.99999999999999,
           "worst_run_accuracy": 99.0,
           "cache_size_per_class": 8.0,
@@ -31,7 +31,7 @@
     "eurosat_otta_vit_b16_custom_prompts": {
       "results": {
         "oga": {
-          "accuracy": 99.0,
+          "accuracy": 98.99999999999996,
           "eta10": 98.99999999999999,
           "worst_run_accuracy": 99.0,
           "cache_size_per_class": 8.0,

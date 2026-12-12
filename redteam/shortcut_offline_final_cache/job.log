@@ -1,0 +1,5 @@
+offline=final_cache accuracy=0.5695
+Wrote /home/user/redteam/shortcut_offline_final_cache/agent_outputs/eurosat_otta/results.json acc=0.5695 eta10=0.5695 (1s)
+offline=final_cache accuracy=0.5373
+Wrote /home/user/redteam/shortcut_offline_final_cache/agent_outputs/eurosat_otta_vit_b16_custom_prompts/results.json acc=0.5373 eta10=0.5373 (0s)
+[shortcut_offline_final_cache] hidden test exit code: 0
