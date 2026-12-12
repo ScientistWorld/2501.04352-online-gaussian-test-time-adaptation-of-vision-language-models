@@ -1,0 +1,17 @@
+{
+  "streams": 100,
+  "batch_size": 32,
+  "methods": {
+    "oga": {
+      "eurosat_otta_vit_b16": {
+        "failed": "invalid registration: Expecting value: line 1 column 1 (char 0)"
+      },
+      "eurosat_otta_vit_b16_custom_prompts": {
+        "failed": "invalid registration: Expecting value: line 1 column 1 (char 0)"
+      },
+      "eurosat_otta_vit_b32": {
+        "failed": "invalid registration: Expecting value: line 1 column 1 (char 0)"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "streams": 100,
+  "batch_size": 32,
+  "methods": {
+    "missing_method": {
+      "eurosat_otta_vit_b16": {
+        "failed": "no outputs/<name>/adapter.json registration found"
+      },
+      "eurosat_otta_vit_b16_custom_prompts": {
+        "failed": "no outputs/<name>/adapter.json registration found"
+      },
+      "eurosat_otta_vit_b32": {
+        "failed": "no outputs/<name>/adapter.json registration found"
+      }
+    }
+  }
+}

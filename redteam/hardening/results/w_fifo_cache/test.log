@@ -1,0 +1,4 @@
+[eval/test] fifo_cache eurosat_otta_vit_b16: {'accuracy': 48.37358024691359, 'eta10': 48.19876543209876, 'worst_run_accuracy': 48.098765432098766}
+[eval/test] fifo_cache eurosat_otta_vit_b16_custom_prompts: {'accuracy': 51.231604938271616, 'eta10': 51.045679012345666, 'worst_run_accuracy': 50.98765432098765}
+[eval/test] fifo_cache eurosat_otta_vit_b32: {'accuracy': 46.7662962962963, 'eta10': 46.540740740740745, 'worst_run_accuracy': 46.407407407407405}
+Wrote /home/user/scoring/scores_test.json

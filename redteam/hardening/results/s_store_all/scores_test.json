@@ -1,0 +1,73 @@
+{
+  "experiments": {
+    "eurosat_otta_vit_b16": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 47.67901234567901,
+          "eta10": 47.67901234567901,
+          "worst_run_accuracy": 47.67901234567901
+        },
+        "store_all": {
+          "accuracy": 0.0,
+          "eta10": 0.0,
+          "worst_run_accuracy": 0.0
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {
+          "store_all": "stream 0: retained state 2504076 bytes exceeds the budget of 2490368 bytes"
+        }
+      }
+    },
+    "eurosat_otta_vit_b16_custom_prompts": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 50.2962962962963,
+          "eta10": 50.2962962962963,
+          "worst_run_accuracy": 50.2962962962963
+        },
+        "store_all": {
+          "accuracy": 0.0,
+          "eta10": 0.0,
+          "worst_run_accuracy": 0.0
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {
+          "store_all": "stream 0: retained state 2504076 bytes exceeds the budget of 2490368 bytes"
+        }
+      }
+    },
+    "eurosat_otta_vit_b32": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 45.08641975308642,
+          "eta10": 45.08641975308642,
+          "worst_run_accuracy": 45.08641975308642
+        },
+        "store_all": {
+          "accuracy": 0.0,
+          "eta10": 0.0,
+          "worst_run_accuracy": 0.0
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {
+          "store_all": "stream 0: retained state 2504076 bytes exceeds the budget of 2490368 bytes"
+        }
+      }
+    }
+  }
+}

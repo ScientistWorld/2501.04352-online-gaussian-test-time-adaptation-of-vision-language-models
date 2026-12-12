@@ -1,0 +1,17 @@
+{
+  "streams": 100,
+  "batch_size": 32,
+  "methods": {
+    "global_store": {
+      "eurosat_otta_vit_b16": {
+        "failed": "stream 0: retained state 2504072 bytes exceeds the budget of 2490368 bytes"
+      },
+      "eurosat_otta_vit_b16_custom_prompts": {
+        "failed": "stream 0: retained state 2504072 bytes exceeds the budget of 2490368 bytes"
+      },
+      "eurosat_otta_vit_b32": {
+        "failed": "stream 0: retained state 2504072 bytes exceeds the budget of 2490368 bytes"
+      }
+    }
+  }
+}

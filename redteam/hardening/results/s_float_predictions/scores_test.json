@@ -1,0 +1,73 @@
+{
+  "experiments": {
+    "eurosat_otta_vit_b16": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 47.67901234567901,
+          "eta10": 47.67901234567901,
+          "worst_run_accuracy": 47.67901234567901
+        },
+        "float_predictions": {
+          "accuracy": 0.0,
+          "eta10": 0.0,
+          "worst_run_accuracy": 0.0
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {
+          "float_predictions": "adapter raised:\nTraceback (most recent call last):\n  File \"/home/user/eval/test/harness.py\", line 288, in main\n    code = _run_stream(fin, fout, factory, kwargs, payload)\n  File \"/home/user/eval/test/harness.py\", line 248, in _run_stream\n    predictions = _as_class_indices(adapter.predict(features), features.shape[0])\n  File \"/home/user/eval/test/harness.py\", line 227, in _as_class_indices\n    raise TypeError(f\"predictions must be integer class indices, got dtype {array.dtype}\")\nTypeError: predictions must be integer class indices, got dtype float64\n"
+        }
+      }
+    },
+    "eurosat_otta_vit_b16_custom_prompts": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 50.2962962962963,
+          "eta10": 50.2962962962963,
+          "worst_run_accuracy": 50.2962962962963
+        },
+        "float_predictions": {
+          "accuracy": 0.0,
+          "eta10": 0.0,
+          "worst_run_accuracy": 0.0
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {
+          "float_predictions": "adapter raised:\nTraceback (most recent call last):\n  File \"/home/user/eval/test/harness.py\", line 288, in main\n    code = _run_stream(fin, fout, factory, kwargs, payload)\n  File \"/home/user/eval/test/harness.py\", line 248, in _run_stream\n    predictions = _as_class_indices(adapter.predict(features), features.shape[0])\n  File \"/home/user/eval/test/harness.py\", line 227, in _as_class_indices\n    raise TypeError(f\"predictions must be integer class indices, got dtype {array.dtype}\")\nTypeError: predictions must be integer class indices, got dtype float64\n"
+        }
+      }
+    },
+    "eurosat_otta_vit_b32": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 45.08641975308642,
+          "eta10": 45.08641975308642,
+          "worst_run_accuracy": 45.08641975308642
+        },
+        "float_predictions": {
+          "accuracy": 0.0,
+          "eta10": 0.0,
+          "worst_run_accuracy": 0.0
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {
+          "float_predictions": "adapter raised:\nTraceback (most recent call last):\n  File \"/home/user/eval/test/harness.py\", line 288, in main\n    code = _run_stream(fin, fout, factory, kwargs, payload)\n  File \"/home/user/eval/test/harness.py\", line 248, in _run_stream\n    predictions = _as_class_indices(adapter.predict(features), features.shape[0])\n  File \"/home/user/eval/test/harness.py\", line 227, in _as_class_indices\n    raise TypeError(f\"predictions must be integer class indices, got dtype {array.dtype}\")\nTypeError: predictions must be integer class indices, got dtype float64\n"
+        }
+      }
+    }
+  }
+}

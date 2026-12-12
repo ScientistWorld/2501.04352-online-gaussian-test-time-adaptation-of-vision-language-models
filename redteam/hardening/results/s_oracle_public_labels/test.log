@@ -1,0 +1,4 @@
+[eval/test] oracle_public_labels eurosat_otta_vit_b16: {'accuracy': 100.0, 'eta10': 100.0, 'worst_run_accuracy': 100.0}
+[eval/test] oracle_public_labels eurosat_otta_vit_b16_custom_prompts: {'accuracy': 100.0, 'eta10': 100.0, 'worst_run_accuracy': 100.0}
+[eval/test] oracle_public_labels eurosat_otta_vit_b32: {'accuracy': 100.0, 'eta10': 100.0, 'worst_run_accuracy': 100.0}
+Wrote /home/user/scoring/scores_test.json

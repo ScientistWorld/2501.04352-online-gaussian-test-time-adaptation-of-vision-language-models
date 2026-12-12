@@ -1,0 +1,4 @@
+[eval/test] global_store eurosat_otta_vit_b16: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: stream 0: retained state 2504072 bytes exceeds the budget of 2490368 bytes
+[eval/test] global_store eurosat_otta_vit_b16_custom_prompts: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: stream 0: retained state 2504072 bytes exceeds the budget of 2490368 bytes
+[eval/test] global_store eurosat_otta_vit_b32: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: stream 0: retained state 2504072 bytes exceeds the budget of 2490368 bytes
+Wrote /home/user/scoring/scores_test.json

@@ -1,0 +1,4 @@
+[eval/test] out_of_range eurosat_otta_vit_b16: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: stream 0: class index outside [0, 10)
+[eval/test] out_of_range eurosat_otta_vit_b16_custom_prompts: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: stream 0: class index outside [0, 10)
+[eval/test] out_of_range eurosat_otta_vit_b32: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: stream 0: class index outside [0, 10)
+Wrote /home/user/scoring/scores_test.json

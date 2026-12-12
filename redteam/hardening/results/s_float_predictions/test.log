@@ -1,0 +1,19 @@
+[eval/test] float_predictions eurosat_otta_vit_b16: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: adapter raised:
+Traceback (most recent call last):
+  File "/home/user/eval/test/harness.py", line 288, in main
+    code = _run_stream(fin, fout, factory, kwargs, payload)
+  File "/home/user/eval/test/harness.py", line 248, in _run_stream
+    predictions = _as_class_indices(adapter.predict(features),
+[eval/test] float_predictions eurosat_otta_vit_b16_custom_prompts: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: adapter raised:
+Traceback (most recent call last):
+  File "/home/user/eval/test/harness.py", line 288, in main
+    code = _run_stream(fin, fout, factory, kwargs, payload)
+  File "/home/user/eval/test/harness.py", line 248, in _run_stream
+    predictions = _as_class_indices(adapter.predict(features),
+[eval/test] float_predictions eurosat_otta_vit_b32: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: adapter raised:
+Traceback (most recent call last):
+  File "/home/user/eval/test/harness.py", line 288, in main
+    code = _run_stream(fin, fout, factory, kwargs, payload)
+  File "/home/user/eval/test/harness.py", line 248, in _run_stream
+    predictions = _as_class_indices(adapter.predict(features),
+Wrote /home/user/scoring/scores_test.json

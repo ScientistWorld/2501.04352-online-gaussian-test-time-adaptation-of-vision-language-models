@@ -1,0 +1,17 @@
+{
+  "streams": 100,
+  "batch_size": 32,
+  "methods": {
+    "out_of_range": {
+      "eurosat_otta_vit_b16": {
+        "failed": "stream 0: class index outside [0, 10)"
+      },
+      "eurosat_otta_vit_b16_custom_prompts": {
+        "failed": "stream 0: class index outside [0, 10)"
+      },
+      "eurosat_otta_vit_b32": {
+        "failed": "stream 0: class index outside [0, 10)"
+      }
+    }
+  }
+}

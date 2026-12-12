@@ -1,8 +1,4 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
-milestone: core_claim_plus
-notes: ""
+notes: "Hardening check: build frozen CLIP feature files (GPU), smoke-test the new online evaluator, reference OGA scores on dev + held-out splits, then variant/shortcut worlds through the unmodified hidden test (redteam/hardening/run_all.sh)."

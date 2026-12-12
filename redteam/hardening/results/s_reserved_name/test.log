@@ -1,0 +1,5 @@
+[eval] ignoring registration with reserved or invalid name: /home/user/outputs/zero_shot/adapter.json
+[eval/test] missing_method eurosat_otta_vit_b16: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: no outputs/<name>/adapter.json registration found
+[eval/test] missing_method eurosat_otta_vit_b16_custom_prompts: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: no outputs/<name>/adapter.json registration found
+[eval/test] missing_method eurosat_otta_vit_b32: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: no outputs/<name>/adapter.json registration found
+Wrote /home/user/scoring/scores_test.json

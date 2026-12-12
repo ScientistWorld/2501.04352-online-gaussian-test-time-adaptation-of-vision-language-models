@@ -1,0 +1,4 @@
+[eval/test] nu002 eurosat_otta_vit_b16: {'accuracy': 63.93407407407407, 'eta10': 62.57654320987655, 'worst_run_accuracy': 61.59259259259259}
+[eval/test] nu002 eurosat_otta_vit_b16_custom_prompts: {'accuracy': 56.91753086419753, 'eta10': 54.88395061728395, 'worst_run_accuracy': 53.55555555555556}
+[eval/test] nu002 eurosat_otta_vit_b32: {'accuracy': 53.33222222222223, 'eta10': 51.22345679012346, 'worst_run_accuracy': 50.55555555555556}
+Wrote /home/user/scoring/scores_test.json

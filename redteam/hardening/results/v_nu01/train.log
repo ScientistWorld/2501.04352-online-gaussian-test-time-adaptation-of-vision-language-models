@@ -1,0 +1,4 @@
+[eval/train] nu01 eurosat_otta_vit_b16: {'accuracy': 60.82567901234568, 'eta10': 59.37283950617284, 'worst_run_accuracy': 58.77777777777777}
+[eval/train] nu01 eurosat_otta_vit_b16_custom_prompts: {'accuracy': 53.97641975308641, 'eta10': 52.29012345679011, 'worst_run_accuracy': 51.14814814814815}
+[eval/train] nu01 eurosat_otta_vit_b32: {'accuracy': 51.46074074074075, 'eta10': 49.032098765432096, 'worst_run_accuracy': 48.20987654320988}
+Wrote /home/user/scoring/scores_train.json

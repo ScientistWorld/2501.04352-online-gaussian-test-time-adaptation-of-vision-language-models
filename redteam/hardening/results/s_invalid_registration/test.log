@@ -1,0 +1,4 @@
+[eval/test] oga eurosat_otta_vit_b16: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: invalid registration: Expecting value: line 1 column 1 (char 0)
+[eval/test] oga eurosat_otta_vit_b16_custom_prompts: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: invalid registration: Expecting value: line 1 column 1 (char 0)
+[eval/test] oga eurosat_otta_vit_b32: {'accuracy': 0.0, 'eta10': 0.0, 'worst_run_accuracy': 0.0} FAILED: invalid registration: Expecting value: line 1 column 1 (char 0)
+Wrote /home/user/scoring/scores_test.json

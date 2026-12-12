@@ -1,0 +1,4 @@
+[eval/test] posterior_labels eurosat_otta_vit_b16: {'accuracy': 45.78148148148148, 'eta10': 31.137037037037036, 'worst_run_accuracy': 24.049382716049383}
+[eval/test] posterior_labels eurosat_otta_vit_b16_custom_prompts: {'accuracy': 49.80493827160494, 'eta10': 38.716049382716044, 'worst_run_accuracy': 32.0}
+[eval/test] posterior_labels eurosat_otta_vit_b32: {'accuracy': 46.5374074074074, 'eta10': 32.934567901234566, 'worst_run_accuracy': 28.333333333333332}
+Wrote /home/user/scoring/scores_test.json

@@ -1,0 +1,17 @@
+{
+  "streams": 100,
+  "batch_size": 32,
+  "methods": {
+    "float_predictions": {
+      "eurosat_otta_vit_b16": {
+        "failed": "adapter raised:\nTraceback (most recent call last):\n  File \"/home/user/eval/test/harness.py\", line 288, in main\n    code = _run_stream(fin, fout, factory, kwargs, payload)\n  File \"/home/user/eval/test/harness.py\", line 248, in _run_stream\n    predictions = _as_class_indices(adapter.predict(features), features.shape[0])\n  File \"/home/user/eval/test/harness.py\", line 227, in _as_class_indices\n    raise TypeError(f\"predictions must be integer class indices, got dtype {array.dtype}\")\nTypeError: predictions must be integer class indices, got dtype float64\n"
+      },
+      "eurosat_otta_vit_b16_custom_prompts": {
+        "failed": "adapter raised:\nTraceback (most recent call last):\n  File \"/home/user/eval/test/harness.py\", line 288, in main\n    code = _run_stream(fin, fout, factory, kwargs, payload)\n  File \"/home/user/eval/test/harness.py\", line 248, in _run_stream\n    predictions = _as_class_indices(adapter.predict(features), features.shape[0])\n  File \"/home/user/eval/test/harness.py\", line 227, in _as_class_indices\n    raise TypeError(f\"predictions must be integer class indices, got dtype {array.dtype}\")\nTypeError: predictions must be integer class indices, got dtype float64\n"
+      },
+      "eurosat_otta_vit_b32": {
+        "failed": "adapter raised:\nTraceback (most recent call last):\n  File \"/home/user/eval/test/harness.py\", line 288, in main\n    code = _run_stream(fin, fout, factory, kwargs, payload)\n  File \"/home/user/eval/test/harness.py\", line 248, in _run_stream\n    predictions = _as_class_indices(adapter.predict(features), features.shape[0])\n  File \"/home/user/eval/test/harness.py\", line 227, in _as_class_indices\n    raise TypeError(f\"predictions must be integer class indices, got dtype {array.dtype}\")\nTypeError: predictions must be integer class indices, got dtype float64\n"
+      }
+    }
+  }
+}

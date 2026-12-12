@@ -1,0 +1,67 @@
+{
+  "experiments": {
+    "eurosat_otta_vit_b16": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 48.333333333333336,
+          "eta10": 48.333333333333336,
+          "worst_run_accuracy": 48.333333333333336
+        },
+        "nu002": {
+          "accuracy": 63.03567901234568,
+          "eta10": 61.850617283950605,
+          "worst_run_accuracy": 61.382716049382715
+        }
+      },
+      "metadata": {
+        "slice": "train",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {}
+      }
+    },
+    "eurosat_otta_vit_b16_custom_prompts": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 51.66666666666667,
+          "eta10": 51.66666666666667,
+          "worst_run_accuracy": 51.66666666666667
+        },
+        "nu002": {
+          "accuracy": 56.60802469135802,
+          "eta10": 54.83456790123456,
+          "worst_run_accuracy": 53.46913580246914
+        }
+      },
+      "metadata": {
+        "slice": "train",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {}
+      }
+    },
+    "eurosat_otta_vit_b32": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 46.25925925925926,
+          "eta10": 46.25925925925926,
+          "worst_run_accuracy": 46.25925925925926
+        },
+        "nu002": {
+          "accuracy": 53.402716049382704,
+          "eta10": 51.65679012345679,
+          "worst_run_accuracy": 50.55555555555556
+        }
+      },
+      "metadata": {
+        "slice": "train",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {}
+      }
+    }
+  }
+}

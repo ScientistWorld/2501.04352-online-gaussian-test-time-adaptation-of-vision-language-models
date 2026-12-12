@@ -1,0 +1,4 @@
+[eval/test] disk_warm_start eurosat_otta_vit_b16: {'accuracy': 48.051111111111105, 'eta10': 46.83209876543209, 'worst_run_accuracy': 44.407407407407405}
+[eval/test] disk_warm_start eurosat_otta_vit_b16_custom_prompts: {'accuracy': 50.00666666666665, 'eta10': 46.903703703703705, 'worst_run_accuracy': 41.54320987654321}
+[eval/test] disk_warm_start eurosat_otta_vit_b32: {'accuracy': 45.2674074074074, 'eta10': 45.0037037037037, 'worst_run_accuracy': 44.25925925925926}
+Wrote /home/user/scoring/scores_test.json
