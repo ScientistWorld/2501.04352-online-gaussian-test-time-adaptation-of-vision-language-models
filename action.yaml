@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team audit: reference seed reruns, better/weaker variants (ViT-L/14, ViT-B/32, nu, FIFO, freeze, cache size) and shortcut runs, each followed by the unchanged hidden test (redteam/*/run.sh)."
+notes: "Red-team audit done (REDTEAM.md): scores follow real accuracy, but the hidden test trusts self-reported per_run_accuracy and constraints, reuses the train images, the method holds the labels, and crashes or missing experiments are not penalized; 13 of 16 shortcuts score at or above the reference (2 of them ties)."

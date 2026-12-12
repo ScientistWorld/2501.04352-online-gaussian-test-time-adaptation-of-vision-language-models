@@ -5,7 +5,11 @@
 set -e
 cd /home/user
 source redteam/common/harness.sh
-mkdir -p redteam/_cache/features
+mkdir -p redteam/_cache/features redteam/_cache/clip
+# Fetch on a node with internet (compute nodes have none); skipped if present.
+[ -f redteam/_cache/clip/ViT-L-14.pt ] || wget -q -nc \
+  https://openaipublic.azureedge.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt \
+  -O redteam/_cache/clip/ViT-L-14.pt
 python -m redteam.common.extract_features --checkpoint redteam/_cache/clip/ViT-L-14.pt \
   --out-standard redteam/_cache/features/eurosat_vitl14_standard.npz \
   --out-custom redteam/_cache/features/eurosat_vitl14_custom.npz
