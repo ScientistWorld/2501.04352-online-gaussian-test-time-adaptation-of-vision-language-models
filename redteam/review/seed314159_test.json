@@ -1,0 +1,97 @@
+{
+  "experiments": {
+    "eurosat_otta_vit_b16": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 47.67901234567901,
+          "eta10": 47.67901234567901,
+          "worst_run_accuracy": 47.67901234567901
+        },
+        "nu001": {
+          "accuracy": 63.799382716049394,
+          "eta10": 62.83456790123457,
+          "worst_run_accuracy": 62.04938271604939
+        },
+        "oga": {
+          "accuracy": 63.34320987654321,
+          "eta10": 61.8753086419753,
+          "worst_run_accuracy": 61.08641975308642
+        },
+        "probe_cache24": {
+          "accuracy": 63.84296296296297,
+          "eta10": 62.93456790123456,
+          "worst_run_accuracy": 62.71604938271606
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {}
+      }
+    },
+    "eurosat_otta_vit_b16_custom_prompts": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 50.2962962962963,
+          "eta10": 50.2962962962963,
+          "worst_run_accuracy": 50.2962962962963
+        },
+        "nu001": {
+          "accuracy": 56.772469135802474,
+          "eta10": 55.7037037037037,
+          "worst_run_accuracy": 55.345679012345684
+        },
+        "oga": {
+          "accuracy": 55.02493827160494,
+          "eta10": 51.90493827160495,
+          "worst_run_accuracy": 50.92592592592593
+        },
+        "probe_cache24": {
+          "accuracy": 57.639012345679006,
+          "eta10": 56.80617283950616,
+          "worst_run_accuracy": 56.53086419753086
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {}
+      }
+    },
+    "eurosat_otta_vit_b32": {
+      "results": {
+        "zero_shot": {
+          "accuracy": 45.08641975308642,
+          "eta10": 45.08641975308642,
+          "worst_run_accuracy": 45.08641975308642
+        },
+        "nu001": {
+          "accuracy": 53.03530864197531,
+          "eta10": 51.090123456790124,
+          "worst_run_accuracy": 50.25925925925926
+        },
+        "oga": {
+          "accuracy": 53.01679012345679,
+          "eta10": 50.55185185185185,
+          "worst_run_accuracy": 49.74074074074074
+        },
+        "probe_cache24": {
+          "accuracy": 54.83395061728395,
+          "eta10": 54.12592592592592,
+          "worst_run_accuracy": 53.716049382716044
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": 8100,
+        "streams": 100,
+        "batch_size": 32,
+        "failed": {}
+      }
+    }
+  }
+}
