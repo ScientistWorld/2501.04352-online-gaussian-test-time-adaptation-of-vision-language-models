@@ -6,21 +6,29 @@ zero-shot softmax probabilities are treated as class priors, and an online
 memory of confident pseudo-labeled image features is used to estimate a
 Gaussian feature likelihood for each class.
 
-This implementation follows the paper's computational steps:
+The reference implementation (`method/oga_core.py`, `method/oga_adapter.py`)
+follows the paper's computational steps:
 
-- normalized CLIP image/text embeddings and cosine-similarity zero-shot logits;
-- zero-shot entropy selection into a bounded per-class cache;
-- replacement of the highest-entropy cached sample when a more confident sample
-  arrives for the same pseudo-class;
-- class means estimated from cached visual features, with empty classes treated
-  as neutral until a stream sample is cached for that pseudo-class;
-- a shared covariance and the paper's ridge-to-Moore-Penrose precision rule;
-- MAP posterior proportional to zero-shot prior times Gaussian likelihood with
-  fixed `nu = 0.05`;
-- shuffled online streams with batch size 32 and cache size 8 per class.
+- zero-shot logits `100 * f @ t.T` from normalised CLIP embeddings and their softmax;
+- zero-shot entropy selection into a bounded per-class cache (8 samples per
+  class): an incoming sample replaces the highest-entropy cached sample of its
+  pseudo-class when its entropy is lower;
+- class means estimated from the cached features (a class with an empty cache
+  contributes a neutral likelihood until a sample of that pseudo-class is cached);
+- a shared covariance and the paper's precision rule: Bayes-ridge
+  `d (n Sigma + tr(Sigma) I)^-1` below `4d` cached samples, the
+  (pseudo-)inverse above;
+- the MAP posterior proportional to `zero-shot prior * likelihood^nu` with the
+  paper's fixed `nu = 0.05`;
+- the cache is updated with each incoming batch before the batch is predicted
+  (batch size 32).
 
-The packaged core experiment uses the paper's EuroSAT standard prompt,
-`a centered satellite photo of {}.`, and CLIP ViT-B/16. The paper averages over
-100 random streams. The reusable scripts default to 50 stream orders so the two
-active ViT-B/16 experiments complete reliably under the available scheduler
-cap; set `OGA_RUNS=100` to run the paper's full stream-count protocol.
+It needs no training. `scripts/method.sh` registers it as `outputs/oga`
+(`{"module": "method.oga_adapter", "factory": "make_adapter", "kwargs": {}}`)
+and scores it on the development split. The keyword options of
+`make_adapter` (`nu`, `cache_size`, `precision`, `selection`, `nu_schedule`,
+`cache_labels`) exist for ablations; the defaults are the paper's method.
+
+The paper evaluates on the same EuroSAT test split (CoOp split, CoOp class
+names), with 100 random streams per dataset, and reports mean accuracy and
+ETA (mean of the worst 10% of streams).

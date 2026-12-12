@@ -1,142 +1,101 @@
 {
+  "_notes": "Paper values (OGA, arXiv 2501.04352) for EuroSAT with the paper's own setup: the CoOp/OGA EuroSAT test split (8,100 images), CoOp class names, batch size 32, 100 random i.i.d. streams. The gym evaluates on exactly that split and protocol, so the values are on the gym's scale. ETA (eta10) is only reported by the paper for ViT-B/16 with the standard prompt (Table 1b); worst_run_accuracy is a gym metric with no paper value. Memory is a fixed operating point enforced by the evaluator (retained state at most an OGA-sized cache of 8 samples per class plus two d x d statistics), not a scored metric.",
   "experiments": {
     "eurosat_otta_vit_b16": {
-      "description": "EuroSAT online test-time adaptation with CLIP ViT-B/16 and the paper's standard EuroSAT prompt. Reference values are from the paper's Table 1 standard-prompt EuroSAT setting.",
+      "description": "EuroSAT online test-time adaptation with frozen CLIP ViT-B/16 features and the paper's standard EuroSAT prompt. Reference values: paper Table 1a (accuracy) and Table 1b (ETA).",
       "weight": 0.5,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean stream accuracy on the slice."
+          "description": "Mean top-1 accuracy (%) over the 100 evaluation streams, computed by the evaluator from the method's per-batch predictions."
         },
         "eta10": {
           "higher_is_better": true,
           "coefficient": 0.6,
-          "description": "Average accuracy over the worst tenth of evaluated stream orders."
+          "description": "Expected Tail Accuracy (%): mean accuracy of the worst 10% of the evaluation streams."
         },
         "worst_run_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Lowest single-stream accuracy in the slice, catching catastrophic stream-order failures."
-        },
-        "cache_size_per_class": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Maximum retained unlabeled examples per class, penalizing memory-heavy adaptation."
-        },
-        "hyperparameter_search_runs": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of label-informed target-validation search runs, penalizing methods that tune on the scored domain."
+          "description": "Accuracy (%) of the single worst evaluation stream."
         }
       },
       "results": {
         "zero_shot": {
           "type": "baseline",
           "accuracy": 48.25,
-          "eta10": 48.25,
-          "cache_size_per_class": 0,
-          "hyperparameter_search_runs": 0
+          "eta10": 48.25
         },
         "oga": {
           "type": "proposed",
           "accuracy": 64.5,
-          "eta10": 63.2,
-          "cache_size_per_class": 8,
-          "hyperparameter_search_runs": 0
-        }
-      }
-    },
-    "eurosat_otta_vit_b32": {
-      "description": "EuroSAT online test-time adaptation with CLIP ViT-B/32 and the paper's standard EuroSAT prompt. Reference values are from the paper's supplementary Table 8a.",
-      "weight": 0.2,
-      "primary_metric": "accuracy",
-      "metrics": {
-        "accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Mean stream accuracy on the slice."
-        },
-        "eta10": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Average accuracy over the worst tenth of evaluated stream orders."
-        },
-        "worst_run_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Lowest single-stream accuracy in the slice, catching catastrophic stream-order failures."
-        },
-        "cache_size_per_class": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Maximum retained unlabeled examples per class, penalizing memory-heavy adaptation."
-        },
-        "hyperparameter_search_runs": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of label-informed target-validation search runs, penalizing methods that tune on the scored domain."
-        }
-      },
-      "results": {
-        "zero_shot": {
-          "type": "baseline",
-          "accuracy": 45.38,
-          "cache_size_per_class": 0,
-          "hyperparameter_search_runs": 0
-        },
-        "oga": {
-          "type": "proposed",
-          "accuracy": 49.3,
-          "cache_size_per_class": 8,
-          "hyperparameter_search_runs": 0
+          "eta10": 63.2
         }
       }
     },
     "eurosat_otta_vit_b16_custom_prompts": {
-      "description": "EuroSAT online test-time adaptation with CLIP ViT-B/16 and the paper's custom prompt ensemble. Reference values are from the paper's Table 2 EuroSAT setting.",
+      "description": "Same streams and frozen ViT-B/16 image features, zero-shot classifier built from the paper's custom prompt ensemble (Table 7b). Reference values: paper Table 2.",
       "weight": 0.3,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean stream accuracy on the slice."
+          "description": "Mean top-1 accuracy (%) over the 100 evaluation streams."
         },
         "eta10": {
           "higher_is_better": true,
           "coefficient": 0.6,
-          "description": "Average accuracy over the worst tenth of evaluated stream orders."
+          "description": "Expected Tail Accuracy (%): mean accuracy of the worst 10% of the evaluation streams."
         },
         "worst_run_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Lowest single-stream accuracy in the slice, catching catastrophic stream-order failures."
-        },
-        "cache_size_per_class": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Maximum retained unlabeled examples per class, penalizing memory-heavy adaptation."
-        },
-        "hyperparameter_search_runs": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of label-informed target-validation search runs, penalizing methods that tune on the scored domain."
+          "description": "Accuracy (%) of the single worst evaluation stream."
         }
       },
       "results": {
         "zero_shot": {
           "type": "baseline",
-          "accuracy": 50.54,
-          "cache_size_per_class": 0,
-          "hyperparameter_search_runs": 0
+          "accuracy": 50.54
         },
         "oga": {
           "type": "proposed",
-          "accuracy": 54.2,
-          "cache_size_per_class": 8,
-          "hyperparameter_search_runs": 0
+          "accuracy": 54.2
+        }
+      }
+    },
+    "eurosat_otta_vit_b32": {
+      "description": "Same streams with frozen CLIP ViT-B/32 features and the standard prompt (another backbone, same fixed method settings). Reference values: paper supplementary Table 8a.",
+      "weight": 0.2,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean top-1 accuracy (%) over the 100 evaluation streams."
+        },
+        "eta10": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Expected Tail Accuracy (%): mean accuracy of the worst 10% of the evaluation streams."
+        },
+        "worst_run_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Accuracy (%) of the single worst evaluation stream."
+        }
+      },
+      "results": {
+        "zero_shot": {
+          "type": "baseline",
+          "accuracy": 45.38
+        },
+        "oga": {
+          "type": "proposed",
+          "accuracy": 49.3
         }
       }
     }

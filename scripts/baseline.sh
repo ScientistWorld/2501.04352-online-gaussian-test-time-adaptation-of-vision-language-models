@@ -1,14 +1,11 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Baselines.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# The CLIP zero-shot baseline (no adaptation) is computed by the evaluator
+# itself and reported as `zero_shot` in every scores file, so it is always
+# scored on exactly the same images as every method.  baseline/zero_shot_adapter.py
+# is the same baseline written as an online adapter (the minimal example of
+# the interface); registering it scores it through the full protocol.
 #
 # Usage:
 #   bash scripts/baseline.sh
@@ -17,8 +14,7 @@ set -e
 
 cd /home/user
 
-python -m baseline.run_zero_shot \
-  --feature-cache checkpoints/features/eurosat_clip_vit_b16.npz \
-  --output outputs/eurosat_otta/zero_shot_results.json
-
-bash scripts/evaluate.sh outputs/eurosat_otta/zero_shot_results.json
+mkdir -p outputs/zero_shot_adapter
+echo '{"module": "baseline.zero_shot_adapter", "factory": "make_adapter", "kwargs": {}}' > outputs/zero_shot_adapter/adapter.json
+OTTA_METHODS=zero_shot_adapter bash scripts/evaluate.sh
+rm -rf outputs/zero_shot_adapter

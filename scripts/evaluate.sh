@@ -1,37 +1,15 @@
 #!/bin/bash
 # Evaluation script — the standard way to evaluate work in this environment.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
-#
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"experiments": {"eurosat_otta_vit_b16": {"results": {"oga": {"accuracy": 64.5}}}}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
+# Self-contained in eval/ (never imports method/).  Every method registered by
+# outputs/<name>/adapter.json is run through the evaluator's online protocol on
+# the development split and scored from its predictions; the CLIP zero-shot
+# baseline is computed by the evaluator.  Writes scoring/scores.json:
+#   {"experiments": {"eurosat_otta_vit_b16": {"results": {"oga": {"accuracy": ...}}}}}
+# Same options as scripts/evaluate_train.sh (OTTA_STREAMS, OTTA_METHODS).
 
 set -e
 
 cd /home/user
 
-mkdir -p scoring
-
-INPUT="${1:-outputs/eurosat_otta/results.json}"
-OUTPUT="${2:-scoring/scores.json}"
-
-MERGE_FLAG=()
-if [ "${MERGE_SCORES:-0}" = "1" ]; then
-  MERGE_FLAG=(--merge-existing)
-fi
-
-python -m eval.evaluate_otta --input "$INPUT" --output "$OUTPUT" "${MERGE_FLAG[@]}"
+python -m eval.train.evaluate_otta_slice --output scoring/scores.json --details logs/eval_dev/details.json

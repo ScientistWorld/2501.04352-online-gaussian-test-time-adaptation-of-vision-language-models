@@ -1,17 +1,28 @@
 # Problem Definition
 
-The task is online test-time adaptation for zero-shot vision-language image
-classification. A fixed CLIP model receives an unlabeled stream of target-domain
-test images. For each incoming batch, the system may use the current images and
-state retained from earlier stream batches to improve predictions, but it does
-not receive target labels or a labeled validation set for tuning.
+The task is online test-time adaptation of a frozen zero-shot
+vision-language classifier. A CLIP model (image and text encoders frozen)
+classifies EuroSAT satellite images (10 land-use classes) from text
+descriptions of the classes. At test time, unlabeled images arrive as a stream
+of small batches. For each batch, a method may use the batch itself and
+whatever it has retained from earlier batches of the same stream to improve
+its predictions, but:
 
-This benchmark uses the EuroSAT RGB classification dataset with CLIP ViT-B/16.
-The target output is one predicted class per image in each stream. Stream order
-is randomized across multiple runs so that evaluation measures both average
-performance and behavior under unfavorable stream orders.
+- it never sees a label, a labeled validation set, or a future batch;
+- its prediction for a batch is final once returned (no revisiting);
+- every stream starts from a fresh state (nothing carries over between streams);
+- what it retains is bounded (a fixed memory budget, see `evaluation.md`);
+- the CLIP encoders, class names and prompt templates are fixed.
 
-Success means improving zero-shot classification accuracy on the unlabeled
-EuroSAT stream while respecting the online setting: fixed pretrained CLIP
-weights, no labeled target validation search, bounded stream memory, and
-consistent prompt and preprocessing choices.
+Inputs, given by the evaluator: per batch, 32 L2-normalised frozen CLIP image
+embeddings; per stream, the zero-shot classifier (one L2-normalised text
+embedding per class) and CLIP's logit scale (100). Output: one class index per
+image.
+
+Stream order is random and varies between streams, so a method must be judged
+on average over many streams and on its unlucky streams. Success means higher
+mean stream accuracy than the zero-shot classifier, and also a higher accuracy
+on the worst streams, with one fixed configuration that holds across the
+benchmark's settings: two prompt sets for the zero-shot classifier (one
+handcrafted template, a seven-template ensemble) and two CLIP backbones
+(ViT-B/16, ViT-B/32).

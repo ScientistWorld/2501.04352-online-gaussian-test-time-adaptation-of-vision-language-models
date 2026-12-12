@@ -1,24 +1,12 @@
 #!/bin/bash
-# Train-slice evaluation entry point.
-#
-# Mirrors scripts/evaluate.sh's argument contract:
-#   bash scripts/evaluate_train.sh [input_results_or_outputs_dir] [output_scores_json]
-#
-# The default input is the method output directory. Each discovered
-# outputs/*/results.json artifact is scored without importing method/.
+# Development (train-side) evaluation.  Runs with no arguments and scores every
+# method registered under outputs/<name>/adapter.json on the development split,
+# writing scoring/scores_train.json.  Same interface and checks as the held-out
+# evaluation.  For quicker iterations: OTTA_STREAMS=<n> (first n of the 100
+# stream orders) and OTTA_METHODS=a,b (only these registered methods).
 
 set -e
 
 cd /home/user
 
-mkdir -p scoring
-
-INPUT="${1:-outputs}"
-OUTPUT="${2:-scoring/scores_train.json}"
-
-MERGE_FLAG=()
-if [ "${MERGE_SCORES:-0}" = "1" ]; then
-  MERGE_FLAG=(--merge-existing)
-fi
-
-python -m eval.train.evaluate_otta_slice --input "$INPUT" --output "$OUTPUT" "${MERGE_FLAG[@]}"
+python -m eval.train.evaluate_otta_slice

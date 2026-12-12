@@ -1,45 +1,63 @@
+"""EuroSAT RGB helpers shared by the asset builders and by agents.
+
+Class names and prompt templates follow the OGA paper's setting (CoOp class
+names; Table 7a standard template; Table 7b custom ensemble, written exactly as
+in the official code).  Nothing here depends on method/.
+"""
 from __future__ import annotations
 
 from pathlib import Path
 
-import numpy as np
-
-
+# (folder name, class name used in the text prompts) in label order.
 EUROSAT_CLASSES = [
-    ("AnnualCrop", "annual crop"),
-    ("Forest", "forest"),
-    ("HerbaceousVegetation", "herbaceous vegetation"),
-    ("Highway", "highway"),
-    ("Industrial", "industrial area"),
-    ("Pasture", "pasture"),
-    ("PermanentCrop", "permanent crop"),
-    ("Residential", "residential area"),
-    ("River", "river"),
-    ("SeaLake", "sea or lake"),
+    ("AnnualCrop", "Annual Crop Land"),
+    ("Forest", "Forest"),
+    ("HerbaceousVegetation", "Herbaceous Vegetation Land"),
+    ("Highway", "Highway or Road"),
+    ("Industrial", "Industrial Buildings"),
+    ("Pasture", "Pasture Land"),
+    ("PermanentCrop", "Permanent Crop Land"),
+    ("Residential", "Residential Buildings"),
+    ("River", "River"),
+    ("SeaLake", "Sea or Lake"),
 ]
+CLASS_FOLDERS = [folder for folder, _ in EUROSAT_CLASSES]
+CLASSNAMES = [name for _, name in EUROSAT_CLASSES]
+
+PROMPTS = {
+    "standard": ["a centered satellite photo of {}."],
+    "custom": [
+        "itap of a {}.",
+        "a bad photo of the {}.",
+        "a origami {}.",
+        "a photo of the large {}.",
+        "a {} in a video game.",
+        "art of the {}",
+        "a photo of the small {}",
+    ],
+}
+
+# CLIP backbones used by the benchmark: key -> (clip.load name, weight file).
+BACKBONES = {
+    "vit_b16": ("ViT-B/16", "ViT-B-16.pt"),
+    "vit_b32": ("ViT-B/32", "ViT-B-32.pt"),
+}
 
 
-def _find_eurosat_base(root: Path) -> Path:
-    candidates = [root, root / "2750", root / "EuroSAT", root / "EuroSAT" / "2750"]
-    for candidate in candidates:
-        if all((candidate / class_dir).is_dir() for class_dir, _ in EUROSAT_CLASSES):
+def find_eurosat_root(root: str | Path = "data/downloads/eurosat") -> Path:
+    """Return the folder that holds the ten EuroSAT class folders."""
+    root = Path(root)
+    for candidate in (root / "2750", root, root / "EuroSAT" / "2750", root / "EuroSAT"):
+        if all((candidate / folder).is_dir() for folder in CLASS_FOLDERS):
             return candidate
-    raise FileNotFoundError(
-        f"Could not find EuroSAT RGB class folders under {root}. "
-        "Run scripts/download.sh first."
-    )
+    raise FileNotFoundError(f"No EuroSAT RGB class folders under {root}; run scripts/download.sh")
 
 
-def load_eurosat(root: str | Path = "data/downloads/eurosat") -> tuple[list[Path], np.ndarray, list[str]]:
-    """Load EuroSAT RGB image paths from the canonical extracted archive layout."""
-    base = _find_eurosat_base(Path(root))
-    paths: list[Path] = []
-    labels: list[int] = []
-    for class_idx, (class_dir, _) in enumerate(EUROSAT_CLASSES):
-        class_paths = sorted((base / class_dir).glob("*.jpg"))
-        if not class_paths:
-            raise FileNotFoundError(f"No JPG files found in {base / class_dir}")
-        paths.extend(class_paths)
-        labels.extend([class_idx] * len(class_paths))
-    classnames = [label for _, label in EUROSAT_CLASSES]
-    return paths, np.asarray(labels, dtype=np.int64), classnames
+def list_images(root: str | Path = "data/downloads/eurosat") -> list[tuple[str, int]]:
+    """All EuroSAT RGB images as (path relative to the RGB root, label)."""
+    base = find_eurosat_root(root)
+    items: list[tuple[str, int]] = []
+    for label, folder in enumerate(CLASS_FOLDERS):
+        for path in sorted((base / folder).glob("*.jpg")):
+            items.append((f"{folder}/{path.name}", label))
+    return items

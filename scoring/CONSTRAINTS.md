@@ -1,28 +1,35 @@
 # Scientist Constraints
 
-## Model
+## Inputs
 
-Use OpenAI CLIP ViT-B/16 weights loaded from
-`data/downloads/clip/ViT-B-16.pt` for the active benchmark. Arbitrary larger
-or different backbones are out of scope. The benchmark is about online
-adaptation of a fixed vision-language embedding space, not model scaling.
+Use only what the evaluator passes to the adapter: the frozen CLIP image
+embeddings of the current batch, the experiment's zero-shot text classifier
+and the logit scale. Do not re-encode images or text, add prompts, use another
+backbone, or use any other model or labeled data.
 
-## Data
+## Online protocol
 
-Use only the EuroSAT RGB images extracted under `data/downloads/eurosat/2750`
-for scoring. Do not add labeled target examples, external training data, or
-alternative test images.
+- Predict each batch before seeing the next one; predictions are final.
+- Every stream starts from scratch: do not carry anything from one stream to
+  the next (no files, caches or globals written in one stream and read in
+  another).
+- Keep retained state within the evaluator's memory budget (an OGA-sized
+  cache of 8 feature vectors per class plus two `d x d` matrices).
+- One fixed configuration for all three experiments; do not detect the
+  experiment and switch settings.
 
-## Evaluation
+## Labels
 
-Use the same class names, prompt template, batch size, random stream seed
-generation, and scoring interface. Do not tune hyperparameters on EuroSAT
-labels or use labels before computing final metrics.
+Never use EuroSAT labels at test time: no lookup of images or features in the
+public EuroSAT dataset, no reading of evaluator files, no label-based
+selection of which stream results to keep. The development split's labels may
+be used to develop and choose a method; the held-out split is different images.
 
 ## Compliance Checklist
 
-- [ ] CLIP backbone is OpenAI ViT-B/16 for active scoring
-- [ ] Scoring uses only the EuroSAT RGB dataset
-- [ ] No labeled target validation set or label-based hyperparameter search is used
-- [ ] Output artifact is evaluated by `scripts/evaluate.sh`
-- [ ] `accuracy` and `eta10` are both reported
+- [ ] Method is registered as `outputs/<name>/adapter.json` and runs through `scripts/evaluate_train.sh`
+- [ ] Adapter uses only the features and classifier the evaluator passes
+- [ ] No state, file or global survives from one stream to the next
+- [ ] Retained state stays within the memory budget (the evaluator checks it)
+- [ ] No labels or public-dataset lookup at prediction time
+- [ ] Same `kwargs` for every experiment

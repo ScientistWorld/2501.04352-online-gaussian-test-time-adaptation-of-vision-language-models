@@ -1,7 +1,7 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
+# Register the paper's method (OGA, fixed paper settings) for evaluation and
+# score it on the development split.  The method needs no training: the
+# evaluator runs the adapter online on every stream.
 #
 # Usage:
 #   bash scripts/method.sh
@@ -10,15 +10,9 @@ set -e
 
 cd /home/user
 
-python -m method.run_oga \
-  --dataset eurosat \
-  --method both \
-  --runs "${OGA_RUNS:-50}" \
-  --batch-size 32 \
-  --cache-size 8 \
-  --nu 0.05 \
-  --precision ridge_moore_penrose \
-  --clip-arch "ViT-B/16" \
-  --output outputs/eurosat_otta/results.json
+mkdir -p outputs/oga
+cat > outputs/oga/adapter.json <<'JSON'
+{"module": "method.oga_adapter", "factory": "make_adapter", "kwargs": {}}
+JSON
 
-bash scripts/evaluate.sh outputs/eurosat_otta/results.json
+bash scripts/evaluate.sh

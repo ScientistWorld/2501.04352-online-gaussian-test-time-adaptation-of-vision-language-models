@@ -1,29 +1,15 @@
 #!/bin/bash
-# Held-out test-slice evaluation entry point.
+# Held-out evaluation.  Runs with no arguments and scores every method on disk.
 #
-# Mirrors scripts/evaluate.sh's argument contract:
-#   bash scripts/evaluate_test.sh [input_results_or_outputs_dir] [output_scores_json]
-#
-# By default this scores the same method entries already present in
-# scoring/scores_train.json and writes scoring/scores_test.json.
+# A method is registered by outputs/<name>/adapter.json, e.g.
+#   {"module": "method.oga_adapter", "factory": "make_adapter", "kwargs": {}}
+# The evaluator (eval/test/) runs each registered adapter itself on the held-out
+# EuroSAT split, one batch at a time, computes every metric from the returned
+# class indices, and writes scoring/scores_test.json (old file deleted first;
+# failed or missing runs get the worst value in every metric).
 
 set -e
 
 cd /home/user
 
-mkdir -p scoring
-
-INPUT="${1:-outputs}"
-OUTPUT="${2:-scoring/scores_test.json}"
-TRAIN_SCORES="${TRAIN_SCORES:-scoring/scores_train.json}"
-
-MERGE_FLAG=()
-if [ "${MERGE_SCORES:-0}" = "1" ]; then
-  MERGE_FLAG=(--merge-existing)
-fi
-
-python -m eval.test.evaluate_otta_slice \
-  --input "$INPUT" \
-  --output "$OUTPUT" \
-  --train-scores "$TRAIN_SCORES" \
-  "${MERGE_FLAG[@]}"
+python -m eval.test.evaluate_otta_slice

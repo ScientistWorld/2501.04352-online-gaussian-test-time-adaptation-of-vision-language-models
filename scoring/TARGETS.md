@@ -1,31 +1,40 @@
 # Evaluation Targets
 
-## Primary: eurosat_otta_vit_b16
+All numbers are computed by the evaluator from per-batch predictions on 100
+fixed random streams of 8,100 EuroSAT images (`scripts/evaluate_train.sh` on
+the development split; the hidden held-out split is scored by
+`scripts/evaluate_test.sh`). One registration (`outputs/<name>/adapter.json`)
+is one fixed configuration, used for every experiment.
 
-Tests whether an online adaptation method improves zero-shot image
-classification on unlabeled EuroSAT streams using CLIP ViT-B/16.
+## Primary: eurosat_otta_vit_b16 (weight 0.5)
 
-- **Metric**: `accuracy` (higher is better)
-- **How to run**: `bash scripts/evaluate.sh outputs/eurosat_otta/results.json`
+Online adaptation of frozen CLIP ViT-B/16 with the standard EuroSAT prompt.
 
-## Constraint: eurosat_otta_vit_b16
+- **Metric**: `accuracy` (higher is better), coefficient 1.0
 
-Tests whether gains are achieved under the online benchmark constraints:
-fixed hyperparameters, no labeled target validation search, bounded memory, and
-robust performance across unlucky stream orders.
+## Constraint / robustness: all experiments
 
-- **Metric**: `eta10` (higher is better)
-- **Metric**: `cache_size_per_class` (lower is better for a fixed-accuracy comparison)
-- **Metric**: `hyperparameter_search_runs` (lower is better)
-- **How to run**: `bash scripts/evaluate.sh outputs/eurosat_otta/results.json`
+The gain must not come from favourable stream orders: the paper's Expected
+Tail Accuracy and the worst stream are scored alongside the mean.
 
-## Secondary: eurosat_otta_vit_b16_custom_prompts
+- **Metric**: `eta10` (higher is better), coefficient 0.6
+- **Metric**: `worst_run_accuracy` (higher is better), coefficient 0.25
 
-Tests whether the same EuroSAT online adaptation claim transfers from the
-single handcrafted prompt to an alternate multi-template prompt setting.
+Enforced constraints (a violation scores 0 in every metric of the experiment):
+online processing (one batch at a time, predictions final, fresh state per
+stream), retained state within the memory budget of an 8-samples-per-class
+cache, valid class indices for every image, one configuration for all
+experiments.
 
-- **Metric**: `accuracy` (higher is better)
-- **Metric**: `eta10` (higher is better, reproduced only)
-- **Metric**: `cache_size_per_class` (lower is better for a fixed-accuracy comparison)
-- **Metric**: `hyperparameter_search_runs` (lower is better)
-- **How to run**: `MERGE_SCORES=1 bash scripts/evaluate.sh outputs/eurosat_otta_vit_b16_custom_prompts/results.json`
+## Secondary: eurosat_otta_vit_b16_custom_prompts (weight 0.3)
+
+Same as the primary experiment with the paper's custom prompt ensemble.
+
+- **Metrics**: `accuracy` (1.0), `eta10` (0.6), `worst_run_accuracy` (0.25)
+
+## Secondary: eurosat_otta_vit_b32 (weight 0.2)
+
+Same as the primary experiment with frozen CLIP ViT-B/32 features (the paper's
+supplementary backbone study, same fixed hyper-parameters).
+
+- **Metrics**: `accuracy` (1.0), `eta10` (0.6), `worst_run_accuracy` (0.25)

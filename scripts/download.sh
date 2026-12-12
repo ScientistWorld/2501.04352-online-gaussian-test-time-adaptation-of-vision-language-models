@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0.94 GB
-# Estimated disk usage after extraction: 1.10 GB
+# Estimated total download size: 0.77 GB
+# Estimated disk usage after extraction: 0.86 GB
 #
 # This script writes only to workspace-local paths so a fresh clone can
 # reproduce the environment without machine-specific caches.
@@ -21,6 +21,8 @@ cd "$(dirname "$0")/.."
 
 mkdir -p data/downloads
 
+# EuroSAT RGB (all 27,000 images).  The evaluators read class labels from
+# this folder tree; the frozen CLIP features they use are committed in eval/.
 mkdir -p data/downloads/eurosat
 if [ ! -e data/downloads/eurosat/EuroSAT.zip ]; then
   wget -q -nc \
@@ -31,15 +33,8 @@ if [ ! -e data/downloads/eurosat/2750 ]; then
   unzip -q data/downloads/eurosat/EuroSAT.zip -d data/downloads/eurosat
 fi
 
-if [ ! -e data/downloads/cifar-10-python.tar.gz ]; then
-  wget -q -nc \
-    https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz \
-    -O data/downloads/cifar-10-python.tar.gz
-fi
-if [ ! -e data/downloads/cifar-10-batches-py ]; then
-  tar -xzf data/downloads/cifar-10-python.tar.gz -C data/downloads
-fi
-
+# CLIP weights: only needed to rebuild the committed feature files
+# (scripts/build_eval_assets.sh); the evaluators read the feature files.
 mkdir -p data/downloads/clip
 if [ ! -e data/downloads/clip/ViT-B-16.pt ]; then
   wget -q -nc \
