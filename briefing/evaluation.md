@@ -40,7 +40,9 @@ bytes of all arrays, tensors and Python values reachable from the adapter
 object, and from the globals of modules in the workspace. The budget is
 `4 * (16*K*d + 2*d*d + 16384)` bytes (K = 10 classes, d = 512: 2,490,368 bytes,
 the size of a cache of 8 feature vectors per class plus two `d x d` matrices
-and a few per-class vectors, in float32). Exceeding it fails the run.
+and a few per-class vectors, in float32). Exceeding it fails the run. The
+budget is in bytes: how they are spent (number of retained samples, their
+precision, which statistics are kept) is up to the method.
 
 ## Data and streams
 
@@ -84,4 +86,5 @@ bash scripts/evaluate.sh         # same, -> scoring/scores.json
 OTTA_STREAMS=10 OTTA_METHODS=mymethod bash scripts/evaluate_train.sh   # quicker check
 ```
 
-A full development run takes on the order of ten minutes per method on one CPU core.
+A full development run (three experiments, 100 streams each) takes about five to six
+minutes per method on one CPU core for an adapter as light as the reference.

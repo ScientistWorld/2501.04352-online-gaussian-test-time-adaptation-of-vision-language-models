@@ -141,6 +141,13 @@ def main() -> None:
             row["train_scores"] = {e: train[e]["results"].get(method) for e in REF}
         rows.append(row)
 
+    # The evaluator's own zero-shot baseline, ranked like a method.
+    rows.append({"world": "baseline (evaluator zero_shot)", "method": "zero_shot", "exit_code": "0",
+                 "scores": {e: ref_test[e]["results"]["zero_shot"] for e in REF}, "failed": {e: "" for e in REF},
+                 "rank_raw": proxy(ref_test, "zero_shot", ref_test, "oga"),
+                 "rank_norm": proxy(ref_test, "zero_shot", ref_test, "oga", scales),
+                 "paired_accuracy_diff": {}})
+
     # Train-tuned nu: pick the nu with the best development-split rank, report its held-out rank.
     sweep = {"reference": 0.05, "v_nu001": 0.01, "v_nu002": 0.02, "v_nu01": 0.1}
     tuned = None

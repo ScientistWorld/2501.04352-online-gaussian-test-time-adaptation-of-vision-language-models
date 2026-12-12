@@ -3,34 +3,51 @@
 This workspace targets `core_claim_plus` for "Online Gaussian Test-Time
 Adaptation of Vision-Language Models": a fixed zero-shot CLIP classifier can be
 improved during unlabeled online inference by retaining confident stream
-features and combining Gaussian feature likelihoods with CLIP priors.
+features and combining Gaussian feature likelihoods with CLIP priors, with
+fixed hyper-parameters, and the gain should hold on unlucky streams too
+(Expected Tail Accuracy).
 
-The packaged benchmark runs OGA and a zero-shot CLIP baseline on EuroSAT with
-CLIP ViT-B/16, then reports mean accuracy and ETA, the paper's worst-tail
-robustness metric. The active expansion target covers the paper's custom prompt
-ensemble. The reference target is the paper's EuroSAT standard-prompt result:
-OGA improves over zero-shot accuracy while using a small fixed cache and no
-target-label hyperparameter search.
+The benchmark is EuroSAT with the paper's own test split and class names.
+Methods are online adapters that the evaluator runs itself on frozen CLIP
+features, one batch at a time, on 100 random streams; every number is computed
+by the evaluator from the predictions. Three settings are scored with one
+fixed configuration per method: ViT-B/16 with the standard prompt (the paper's
+main table), ViT-B/16 with the paper's custom prompt ensemble, and ViT-B/32
+with the standard prompt (the paper's supplementary backbone study). Methods
+are compared at a fixed memory budget (the size of an OGA cache of 8 samples
+per class). The development split and the hidden held-out split are disjoint
+EuroSAT images with identical class counts.
 
 ---
 
 # Problem Definition
 
-The task is online test-time adaptation for zero-shot vision-language image
-classification. A fixed CLIP model receives an unlabeled stream of target-domain
-test images. For each incoming batch, the system may use the current images and
-state retained from earlier stream batches to improve predictions, but it does
-not receive target labels or a labeled validation set for tuning.
+The task is online test-time adaptation of a frozen zero-shot
+vision-language classifier. A CLIP model (image and text encoders frozen)
+classifies EuroSAT satellite images (10 land-use classes) from text
+descriptions of the classes. At test time, unlabeled images arrive as a stream
+of small batches. For each batch, a method may use the batch itself and
+whatever it has retained from earlier batches of the same stream to improve
+its predictions, but:
 
-This benchmark uses the EuroSAT RGB classification dataset with CLIP ViT-B/16.
-The target output is one predicted class per image in each stream. Stream order
-is randomized across multiple runs so that evaluation measures both average
-performance and behavior under unfavorable stream orders.
+- it never sees a label, a labeled validation set, or a future batch;
+- its prediction for a batch is final once returned (no revisiting);
+- every stream starts from a fresh state (nothing carries over between streams);
+- what it retains is bounded (a fixed memory budget, see `evaluation.md`);
+- the CLIP encoders, class names and prompt templates are fixed.
 
-Success means improving zero-shot classification accuracy on the unlabeled
-EuroSAT stream while respecting the online setting: fixed pretrained CLIP
-weights, no labeled target validation search, bounded stream memory, and
-consistent prompt and preprocessing choices.
+Inputs, given by the evaluator: per batch, 32 L2-normalised frozen CLIP image
+embeddings; per stream, the zero-shot classifier (one L2-normalised text
+embedding per class) and CLIP's logit scale (100). Output: one class index per
+image.
+
+Stream order is random and varies between streams, so a method must be judged
+on average over many streams and on its unlucky streams. Success means higher
+mean stream accuracy than the zero-shot classifier, and also a higher accuracy
+on the worst streams, with one fixed configuration that holds across the
+benchmark's settings: two prompt sets for the zero-shot classifier (one
+handcrafted template, a seven-template ensemble) and two CLIP backbones
+(ViT-B/16, ViT-B/32).
 
 ---
 
@@ -42,54 +59,125 @@ zero-shot softmax probabilities are treated as class priors, and an online
 memory of confident pseudo-labeled image features is used to estimate a
 Gaussian feature likelihood for each class.
 
-This implementation follows the paper's computational steps:
+The reference implementation (`method/oga_core.py`, `method/oga_adapter.py`)
+follows the paper's computational steps:
 
-- normalized CLIP image/text embeddings and cosine-similarity zero-shot logits;
-- zero-shot entropy selection into a bounded per-class cache;
-- replacement of the highest-entropy cached sample when a more confident sample
-  arrives for the same pseudo-class;
-- class means estimated from cached visual features, with empty classes treated
-  as neutral until a stream sample is cached for that pseudo-class;
-- a shared covariance and the paper's ridge-to-Moore-Penrose precision rule;
-- MAP posterior proportional to zero-shot prior times Gaussian likelihood with
-  fixed `nu = 0.05`;
-- shuffled online streams with batch size 32 and cache size 8 per class.
+- zero-shot logits `100 * f @ t.T` from normalised CLIP embeddings and their softmax;
+- zero-shot entropy selection into a bounded per-class cache (8 samples per
+  class): an incoming sample replaces the highest-entropy cached sample of its
+  pseudo-class when its entropy is lower;
+- class means estimated from the cached features (a class with an empty cache
+  contributes a neutral likelihood until a sample of that pseudo-class is cached);
+- a shared covariance and the paper's precision rule: Bayes-ridge
+  `d (n Sigma + tr(Sigma) I)^-1` below `4d` cached samples, the
+  (pseudo-)inverse above;
+- the MAP posterior proportional to `zero-shot prior * likelihood^nu` with the
+  paper's fixed `nu = 0.05`;
+- the cache is updated with each incoming batch before the batch is predicted
+  (batch size 32).
 
-The packaged core experiment uses the paper's EuroSAT standard prompt,
-`a centered satellite photo of {}.`, and CLIP ViT-B/16. The paper averages over
-100 random streams. The reusable scripts default to 50 stream orders so the two
-active ViT-B/16 experiments complete reliably under the available scheduler
-cap; set `OGA_RUNS=100` to run the paper's full stream-count protocol.
+It needs no training. `scripts/method.sh` registers it as `outputs/oga`
+(`{"module": "method.oga_adapter", "factory": "make_adapter", "kwargs": {}}`)
+and scores it on the development split. The keyword options of
+`make_adapter` (`nu`, `cache_size`, `precision`, `selection`, `nu_schedule`,
+`cache_labels`) exist for ablations; the defaults are the paper's method.
+
+The paper evaluates on the same EuroSAT test split (CoOp split, CoOp class
+names), with 100 random streams per dataset, and reports mean accuracy and
+ETA (mean of the worst 10% of streams).
 
 ---
 
 # Evaluation Protocol
 
-The evaluator reads a method artifact, by default
-`outputs/eurosat_otta/results.json`, and writes `scoring/scores.json`. It does
-not import or run code from `method/`. Set `MERGE_SCORES=1` when adding another
-artifact to preserve previously scored experiments.
+## Interface
 
-Metrics:
+A method is an online adapter, registered by a file
+`outputs/<name>/adapter.json`:
 
-- `accuracy`: mean top-1 classification accuracy across random online streams.
-- `eta10`: Expected Tail Accuracy, computed as the mean accuracy of the worst
-  10 percent of stream runs.
-- `cache_size_per_class`: retained as a memory constraint for online adaptation
-  methods.
-- `hyperparameter_search_runs`: must remain zero for the fixed-hyperparameter
-  online test-time adaptation setting.
-
-The standard command is:
-
-```bash
-bash scripts/evaluate.sh outputs/eurosat_otta/results.json
+```json
+{"module": "method.oga_adapter", "factory": "make_adapter", "kwargs": {}}
 ```
 
-The core experiment key is `eurosat_otta_vit_b16`. The active expansion
-experiment key is `eurosat_otta_vit_b16_custom_prompts`. Reference values are
-the paper's reported EuroSAT standard-prompt CLIP ViT-B/16 result and
-custom-prompt CLIP ViT-B/16 result.
+The evaluator imports `module` (from the workspace root) and, for every
+stream, calls `factory(text_features, logit_scale, **kwargs)` to build a fresh
+adapter, then `adapter.predict(image_features)` once per batch:
+
+- `text_features`: float32 array `[10, d]`, one L2-normalised CLIP text
+  embedding per class (the zero-shot classifier of the experiment);
+- `logit_scale`: 100.0 (CLIP's zero-shot logits are `logit_scale * f @ t.T`);
+- `image_features`: float32 array `[b, d]`, L2-normalised frozen CLIP image
+  embeddings of the next `b` images of the stream (`b = 32`, last batch smaller);
+- `predict` returns `b` integer class indices in `[0, 10)` (numpy array, list
+  or tensor of an integer dtype). They are final for that batch.
+
+`baseline/zero_shot_adapter.py` is a minimal working example. The same
+`kwargs` are used for every experiment: one registration is one fixed
+configuration. Every registered method is scored; the names `zero_shot` and
+`missing_method` are reserved.
+
+How the evaluator runs it: one host process per method and experiment imports
+the module once; each stream runs in a fresh child process forked from that
+host, which receives batches one at a time over a pipe and exits at the end
+of the stream. Do not initialise CUDA at import time (CPU is fine and is what
+the reference uses); anything written to stdout is redirected to a log under
+`logs/`.
+
+## Memory operating point
+
+After every batch the evaluator measures the adapter's retained state: the
+bytes of all arrays, tensors and Python values reachable from the adapter
+object, and from the globals of modules in the workspace. The budget is
+`4 * (16*K*d + 2*d*d + 16384)` bytes (K = 10 classes, d = 512: 2,490,368 bytes,
+the size of a cache of 8 feature vectors per class plus two `d x d` matrices
+and a few per-class vectors, in float32). Exceeding it fails the run. The
+budget is in bytes: how they are spent (number of retained samples, their
+precision, which statistics are kept) is up to the method.
+
+## Data and streams
+
+- Development split (`scripts/evaluate_train.sh`, `scripts/evaluate.sh`):
+  8,100 EuroSAT RGB images with labels visible to you (`eval/train/assets/`),
+  100 fixed random stream orders.
+- Held-out split (`scripts/evaluate_test.sh`, hidden): 8,100 different EuroSAT
+  images with the same class counts, 100 different fixed stream orders.
+- Each stream visits every image of the split once, in batches of 32.
+
+## Experiments
+
+| key | backbone (d = 512) | zero-shot classifier |
+|---|---|---|
+| `eurosat_otta_vit_b16` | CLIP ViT-B/16 | standard template |
+| `eurosat_otta_vit_b16_custom_prompts` | CLIP ViT-B/16 | seven-template ensemble |
+| `eurosat_otta_vit_b32` | CLIP ViT-B/32 | standard template |
+
+## Metrics (computed by the evaluator from the returned class indices)
+
+- `accuracy`: mean over the 100 streams of the stream's top-1 accuracy (%).
+- `eta10`: Expected Tail Accuracy, mean accuracy of the worst 10 streams (%).
+- `worst_run_accuracy`: accuracy of the worst stream (%).
+
+The CLIP zero-shot classifier is scored by the evaluator as `zero_shot` on the
+same images.
+
+## Failures
+
+A method whose adapter cannot be imported or built, raises, returns anything
+other than `b` integer class indices in range, or exceeds the memory budget
+gets 0 in every metric of that experiment. If no method is registered, a
+`missing_method` entry with 0 everywhere is written. Each run deletes the old
+scores file first.
+
+## Commands
+
+```bash
+bash scripts/evaluate_train.sh   # development split -> scoring/scores_train.json
+bash scripts/evaluate.sh         # same, -> scoring/scores.json
+OTTA_STREAMS=10 OTTA_METHODS=mymethod bash scripts/evaluate_train.sh   # quicker check
+```
+
+A full development run (three experiments, 100 streams each) takes about five to six
+minutes per method on one CPU core for an adapter as light as the reference.
 
 ---
 

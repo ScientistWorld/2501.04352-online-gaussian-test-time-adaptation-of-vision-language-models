@@ -1,5 +1,20 @@
 # Progress
 
+## Current state (hardening iteration, 2026-12-12)
+
+- Milestone `core_claim_plus`. The method is the paper's OGA (`method/oga_core.py`,
+  `method/oga_adapter.py`), registered as `outputs/oga/adapter.json`.
+- Evaluation was rebuilt (see `HARDENING.md`, `briefing/evaluation.md`): the evaluator
+  runs online adapters on frozen CLIP features of a development split
+  (`eval/train/`) and of the paper's EuroSAT test split (`eval/test/`, hidden), 100
+  fixed streams of batch 32, three experiments (ViT-B/16 standard, ViT-B/16 custom
+  prompts, ViT-B/32 standard), with a measured memory budget and fail-closed scoring.
+- Held-out reference: 63.42 / 54.79 / 52.91 accuracy (zero-shot 47.68 / 50.30 /
+  45.09); development split: 61.71 / 54.90 / 52.29 (zero-shot 48.33 / 51.67 / 46.26).
+- `bash scripts/run.sh` reproduces the reference scores end to end.
+- The sections below are the history of earlier iterations (old CIFAR / 50-stream
+  protocol, `eval/evaluate_otta.py`, `method/run_oga.py`, all since removed).
+
 ## What Works
 
 - Current milestone is `core_claim_plus`: the implementation is a faithful OGA

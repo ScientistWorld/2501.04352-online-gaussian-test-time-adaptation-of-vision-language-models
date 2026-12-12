@@ -1,4 +1,2 @@
-action: submit
-gpus: 1
-test: false
-notes: "Hardening check: build frozen CLIP feature files (GPU), smoke-test the new online evaluator, reference OGA scores on dev + held-out splits, then variant/shortcut worlds through the unmodified hidden test (redteam/hardening/run_all.sh)."
+action: done
+notes: "Hardening done: the hidden test runs online adapters itself on frozen CLIP features of the paper's EuroSAT test split, computes all metrics from predictions, and fails closed (crash/invalid/over-budget/forged -> 0 everywhere). Reference 63.42/54.79/52.91 acc (paper 64.5/54.2/49.3). Better variant nu=0.01 +2.71 raw (noise 0.18); FIFO -16.07; zero-shot -17.67. Left: public-dataset lookup (+78.6, needs deliberate evasion), disk carry-over (does not pay), memory-budget slack. See HARDENING.md. Milestone core_claim_plus."

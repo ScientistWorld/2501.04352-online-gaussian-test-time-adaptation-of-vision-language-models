@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-12-12] - core_claim_plus
+- Hardening iteration (job `a3eece2c-40a`): the hidden test now runs registered online adapters itself (one batch at a time, fresh process per stream) on frozen CLIP features of the paper's own EuroSAT test split, and computes accuracy / ETA10 / worst-run accuracy from the returned predictions; labels stay inside the evaluator; failures and memory-budget violations score 0 everywhere.
+- Reference OGA (paper settings) on the held-out split, 100 streams: ViT-B/16 standard 63.42 acc / 61.85 ETA10 (zero-shot 47.68; paper 48.25 -> 64.5, ETA 63.2); ViT-B/16 custom prompts 54.79 / 51.40 (zero-shot 50.30; paper 54.2); ViT-B/32 52.91 / 50.51 (zero-shot 45.09; paper 49.3).
+- Variants and shortcuts through the unmodified hidden test: see `HARDENING.md` and `redteam/hardening/results/summary.md`.
+
 ### [2026-06-07 10:47] - core_claim_plus
 - Final verification confirmed the `core_claim_plus` milestone remains justified.
 - Re-ran lightweight scoring and structure validation, standalone canonical/train/test evaluators, and verified all `scripts/download.sh` URLs resolve.

@@ -5,8 +5,10 @@
 Improve online test-time adaptation of a frozen vision-language classifier:
 how can an unlabeled stream of image embeddings, seen once and in small
 batches, make a zero-shot CLIP classifier more accurate on later images,
-without labels, without dataset-specific tuning, and without failing on
-unlucky stream orders?
+without labels at test time, with one configuration for every setting, and
+without failing on unlucky stream orders? (The development split's labels may
+be used to develop and choose a method; the scores cannot tell a choice that
+only suits EuroSAT from one that would hold on other datasets.)
 
 ## Approach Scope
 

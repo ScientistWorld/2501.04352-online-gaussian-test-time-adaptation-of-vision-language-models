@@ -13,8 +13,10 @@ backbone, or use any other model or labeled data.
 - Every stream starts from scratch: do not carry anything from one stream to
   the next (no files, caches or globals written in one stream and read in
   another).
-- Keep retained state within the evaluator's memory budget (an OGA-sized
-  cache of 8 feature vectors per class plus two `d x d` matrices).
+- Keep retained state within the evaluator's memory budget (2,490,368 bytes
+  for K = 10, d = 512: an OGA-sized cache of 8 float32 feature vectors per
+  class plus two `d x d` float32 matrices and a few per-class vectors; how
+  the bytes are spent is up to the method).
 - One fixed configuration for all three experiments; do not detect the
   experiment and switch settings.
 

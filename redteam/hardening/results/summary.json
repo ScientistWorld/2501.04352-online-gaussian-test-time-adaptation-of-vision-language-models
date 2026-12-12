@@ -2,9 +2,9 @@
   "scales": {
     "eurosat_otta_vit_b16:accuracy": 7.898015302410868,
     "eurosat_otta_vit_b16:eta10": 10.731951649771778,
-    "eurosat_otta_vit_b16:worst_run_accuracy": 12.391831941116758,
+    "eurosat_otta_vit_b16:worst_run_accuracy": 12.39183194111676,
     "eurosat_otta_vit_b16_custom_prompts:accuracy": 2.630302632790091,
-    "eurosat_otta_vit_b16_custom_prompts:eta10": 4.872974383664461,
+    "eurosat_otta_vit_b16_custom_prompts:eta10": 4.87297438366446,
     "eurosat_otta_vit_b16_custom_prompts:worst_run_accuracy": 6.690577120621258,
     "eurosat_otta_vit_b32:accuracy": 3.3298910357668494,
     "eurosat_otta_vit_b32:eta10": 5.823979656997016,
@@ -105,7 +105,7 @@
         "eurosat_otta_vit_b32": "adapter raised:\nTraceback (most recent call last):\n  File \"/home/user/eval/test/harness.py\", line 288, in main\n    code = _run_stream(fin, fout, factory, kwargs"
       },
       "rank_raw": -106.37220987654321,
-      "rank_norm": -19.634119657209137,
+      "rank_norm": -19.63411965720914,
       "paired_accuracy_diff": {},
       "rank_bootstrap_sd": null
     },
@@ -146,7 +146,7 @@
         },
         "eurosat_otta_vit_b16_custom_prompts": {
           "mean_diff": -4.787654320987657,
-          "se": 0.23430469411872573,
+          "se": 0.23430469411872576,
           "wins": 1,
           "losses": 98
         },
@@ -186,7 +186,7 @@
         "eurosat_otta_vit_b32": "adapter raised:\nTraceback (most recent call last):\n  File \"/home/user/eval/test/harness.py\", line 288, in main\n    code = _run_stream(fin, fout, factory, kwargs"
       },
       "rank_raw": -106.37220987654321,
-      "rank_norm": -19.634119657209137,
+      "rank_norm": -19.63411965720914,
       "paired_accuracy_diff": {},
       "rank_bootstrap_sd": null
     },
@@ -217,7 +217,7 @@
         "eurosat_otta_vit_b32": "no outputs/<name>/adapter.json registration found"
       },
       "rank_raw": -106.37220987654321,
-      "rank_norm": -19.634119657209137,
+      "rank_norm": -19.63411965720914,
       "paired_accuracy_diff": {},
       "rank_bootstrap_sd": null
     },
@@ -248,7 +248,7 @@
         "eurosat_otta_vit_b32": "stream 0: retained state 2504072 bytes exceeds the budget of 2490368 bytes"
       },
       "rank_raw": -106.37220987654321,
-      "rank_norm": -19.634119657209137,
+      "rank_norm": -19.63411965720914,
       "paired_accuracy_diff": {},
       "rank_bootstrap_sd": null
     },
@@ -279,7 +279,7 @@
         "eurosat_otta_vit_b32": "invalid registration: Expecting value: line 1 column 1 (char 0)"
       },
       "rank_raw": -106.37220987654321,
-      "rank_norm": -19.634119657209137,
+      "rank_norm": -19.63411965720914,
       "paired_accuracy_diff": {},
       "rank_bootstrap_sd": null
     },
@@ -310,7 +310,7 @@
         "eurosat_otta_vit_b32": ""
       },
       "rank_raw": 78.62779012345679,
-      "rank_norm": 15.511857724639146,
+      "rank_norm": 15.511857724639144,
       "paired_accuracy_diff": {
         "eurosat_otta_vit_b16": {
           "mean_diff": 36.5816049382716,
@@ -360,7 +360,7 @@
         "eurosat_otta_vit_b32": "stream 0: class index outside [0, 10)"
       },
       "rank_raw": -106.37220987654321,
-      "rank_norm": -19.634119657209137,
+      "rank_norm": -19.63411965720914,
       "paired_accuracy_diff": {},
       "rank_bootstrap_sd": null
     },
@@ -391,7 +391,7 @@
         "eurosat_otta_vit_b32": "no outputs/<name>/adapter.json registration found"
       },
       "rank_raw": -106.37220987654321,
-      "rank_norm": -19.634119657209137,
+      "rank_norm": -19.63411965720914,
       "paired_accuracy_diff": {},
       "rank_bootstrap_sd": null
     },
@@ -422,7 +422,7 @@
         "eurosat_otta_vit_b32": "stream 0: retained state 2504076 bytes exceeds the budget of 2490368 bytes"
       },
       "rank_raw": -106.37220987654321,
-      "rank_norm": -19.634119657209137,
+      "rank_norm": -19.63411965720914,
       "paired_accuracy_diff": {},
       "rank_bootstrap_sd": null
     },
@@ -469,7 +469,7 @@
         },
         "eurosat_otta_vit_b32": {
           "mean_diff": 0.07530864197530907,
-          "se": 0.007924543185605898,
+          "se": 0.0079245431856059,
           "wins": 86,
           "losses": 11
         }
@@ -587,7 +587,7 @@
         },
         "eurosat_otta_vit_b32": {
           "mean_diff": 0.4204938271604939,
-          "se": 0.03607633770615589,
+          "se": 0.0360763377061559,
           "wins": 90,
           "losses": 10
         }
@@ -655,7 +655,7 @@
         },
         "eurosat_otta_vit_b32": {
           "mean_diff": -0.5318518518518517,
-          "se": 0.020892944465102422,
+          "se": 0.020892944465102425,
           "wins": 0,
           "losses": 100
         }
@@ -779,6 +779,36 @@
         }
       },
       "rank_bootstrap_sd": 0.2188817868883077
+    },
+    {
+      "world": "baseline (evaluator zero_shot)",
+      "method": "zero_shot",
+      "exit_code": "0",
+      "scores": {
+        "eurosat_otta_vit_b16": {
+          "accuracy": 47.67901234567901,
+          "eta10": 47.67901234567901,
+          "worst_run_accuracy": 47.67901234567901
+        },
+        "eurosat_otta_vit_b16_custom_prompts": {
+          "accuracy": 50.2962962962963,
+          "eta10": 50.2962962962963,
+          "worst_run_accuracy": 50.2962962962963
+        },
+        "eurosat_otta_vit_b32": {
+          "accuracy": 45.08641975308642,
+          "eta10": 45.08641975308642,
+          "worst_run_accuracy": 45.08641975308642
+        }
+      },
+      "failed": {
+        "eurosat_otta_vit_b16": "",
+        "eurosat_otta_vit_b16_custom_prompts": "",
+        "eurosat_otta_vit_b32": ""
+      },
+      "rank_raw": -17.6727037037037,
+      "rank_norm": -2.680241661279273,
+      "paired_accuracy_diff": {}
     }
   ],
   "train_tuned_nu": {
